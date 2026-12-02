@@ -422,3 +422,70 @@ export function qmark(x, y, s, a = 1) {
   ctx.font = '900 110px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = C.shirt; ctx.fillText('?', 0, 6);
   ctx.restore();
 }
+
+// ═════════════════════════ BIG-O KIT (lesson 2) ═════════════════════════
+/** paper list of names. n rows, rowH px each. o = { hi: yellow row, scan: red-outlined row, a: alpha, fade: dots at the bottom } Card is 420 wide */
+export function nameList(x, y, s, n = 10, o = {}) {
+  const rowH = o.rowH || 56, h = 100 + n * rowH, a = o.a ?? 1; if (a <= 0 || s <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.globalAlpha = a;
+  rr(-210, -h / 2, 420, h, 26); ctx.fillStyle = C.white; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = C.ink; ctx.stroke();
+  rr(-210, -h / 2, 420, 70, [26, 26, 0, 0]); ctx.fillStyle = C.shirt; ctx.fill(); ctx.stroke();
+  ctx.font = '900 38px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = C.white; ctx.fillText('CLASS LIST', 0, -h / 2 + 37);
+  for (let i = 0; i < n; i++) {
+    const yy = -h / 2 + 100 + i * rowH + rowH / 2 - 10, on = i === o.hi, sc = i === o.scan;
+    if (on || sc) { rr(-190, yy - rowH / 2 + 5, 380, rowH - 10, 14); ctx.fillStyle = on ? C.yellow : 'rgba(214,40,57,0.18)'; ctx.fill(); if (sc) { ctx.lineWidth = 6; ctx.strokeStyle = C.red; ctx.stroke(); } }
+    circle(-150, yy, Math.min(14, rowH * 0.3), on ? C.ink : '#B9B2A3');
+    rr(-120, yy - Math.min(8, rowH * 0.2), 120 + ((i * 53) % 90), Math.min(16, rowH * 0.4), 8); ctx.fillStyle = on ? C.ink : '#D9D2C3'; ctx.fill();
+  }
+  ctx.restore();
+}
+/** school locker. open 0..1 swings the door. num on the plate. 130x300 at s = 1 */
+export function locker(x, y, s, num, open = 0, hi = false) {
+  if (s <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  rr(-65, -150, 130, 300, 12); ctx.fillStyle = open > 0 ? '#14203A' : C.shirtShade; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = C.ink; ctx.stroke();
+  const dw = 120 * (1 - open * 0.85);
+  rr(-60, -144, dw, 288, 8); ctx.fillStyle = hi ? C.yellow : C.shirt; ctx.fill(); ctx.stroke();
+  if (open < 0.4) {
+    for (let i = 0; i < 3; i++) { rr(-40, -118 + i * 16, 80 * (1 - open * 2), 8, 4); ctx.fillStyle = hi ? '#C9A100' : C.shirtShade; ctx.fill(); }
+    circle(40 * (1 - open * 2), 20, 9, C.ink);
+    rr(-34, -52, 68, 44, 8); ctx.fillStyle = C.white; ctx.fill(); ctx.lineWidth = 5; ctx.stroke();
+    ctx.font = '900 34px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = C.ink; ctx.fillText(String(num), 0, -29);
+  }
+  ctx.restore();
+}
+/** growth chart: axes + curves drawn to progress p. curves = [{ f: u => 0..1, col, p }] (per-curve progress overrides p). Box is w x h centred at x, y */
+export function growthChart(x, y, w, h, p, curves, o = {}) {
+  const x0 = x - w / 2, y0 = y + h / 2;
+  ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  line([[x0, y0 - h - 20], [x0, y0], [x0 + w + 20, y0]], C.ink, 12);
+  ctx.fillStyle = C.ink; ctx.font = '900 40px Inter'; ctx.textBaseline = 'middle';
+  ctx.textAlign = 'center'; ctx.fillText(o.xl || 'LIST SIZE (n)', x0 + w / 2, y0 + 56);
+  ctx.save(); ctx.translate(x0 - 50, y0 - h / 2); ctx.rotate(-Math.PI / 2); ctx.fillText(o.yl || 'WORK', 0, 0); ctx.restore();
+  for (const c of curves) {
+    const pp = c.p ?? p; if (pp <= 0) continue;
+    const pts = []; const N = 60;
+    for (let i = 0; i <= N * pp; i++) { const u = i / N; pts.push([x0 + u * w, y0 - Math.min(1.05, c.f(u)) * h]); }
+    if (pts.length < 2) continue;
+    line(pts, C.ink, 30); line(pts, c.col, 16);
+    const e = pts[pts.length - 1]; circle(e[0], e[1], 22, c.col); ctx.lineWidth = 8; ctx.strokeStyle = C.ink; ctx.beginPath(); ctx.arc(e[0], e[1], 22, 0, TAU); ctx.stroke();
+  }
+  ctx.restore();
+}
+/** n chips on a circle with a line between every pair (k = how many pairs are drawn, of all) */
+export function pairWeb(x, y, r, n, k, col = C.red) {
+  const pts = []; for (let i = 0; i < n; i++) { const a = -Math.PI / 2 + i * TAU / n; pts.push([x + Math.cos(a) * r, y + Math.sin(a) * r]); }
+  const pairs = []; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) pairs.push([i, j]);
+  ctx.save(); ctx.lineCap = 'round';
+  pairs.slice(0, Math.floor(k)).forEach(([i, j]) => line([pts[i], pts[j]], col, 7));
+  ctx.restore();
+  pts.forEach(([px, py], i) => { circle(px, py, 44, C.white); ctx.lineWidth = 8; ctx.strokeStyle = C.ink; ctx.beginPath(); ctx.arc(px, py, 44, 0, TAU); ctx.stroke(); circle(px, py - 8, 12, C.ink); ell(px, py + 18, 22, 11, C.ink); });
+  return pairs.length;
+}
+/** grid of m x m small squares (the n x n work). lit = how many are filled (red) */
+export function workGrid(x, y, m, cell, lit, col = C.red) {
+  const g = m * cell; ctx.save(); ctx.translate(x - g / 2, y - g / 2);
+  for (let r = 0; r < m; r++) for (let c = 0; c < m; c++) { const on = r * m + c < lit; rr(c * cell + 3, r * cell + 3, cell - 6, cell - 6, cell * 0.18); ctx.fillStyle = on ? col : '#D9D2C3'; ctx.fill(); }
+  rr(-6, -6, g + 12, g + 12, 14); ctx.lineWidth = 8; ctx.strokeStyle = C.ink; ctx.stroke();
+  ctx.restore();
+}
