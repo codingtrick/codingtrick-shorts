@@ -1,0 +1,34 @@
+{
+  "title": "What Is an Array?",
+  "voice": "am_michael",
+  "speed": 1.1,
+  "lead": 0.4,
+  "outro": 1.2,
+  "gap": 0.2,
+  "music": "bed",
+  "handle": "@codingtrick",
+  "sources": [
+    "Cormen, Leiserson, Rivest, Stein, Introduction to Algorithms (CLRS): array elements stored contiguously; element i at address a + i*b; constant-time access",
+    "Wikipedia, 'Array (data structure)': contiguous storage, zero-based indexing in C-family languages, address = base + index * element size",
+    "GeeksforGeeks, 'Introduction to Arrays': same-type elements, O(1) access, O(n) insertion due to shifting"
+  ],
+  "lines": [
+    { "text": "What exactly is an array?", "caps": "WHAT IS AN *ARRAY?" },
+    { "text": "Well, say you want to store the marks of five students.", "caps": "SAY YOU WANT TO *STORE | THE MARKS OF *FIVE | *STUDENTS" },
+    { "text": "You could make five separate variables, but that gets messy fast.", "caps": "FIVE *VARIABLES? | THAT GETS *MESSY" },
+    { "text": "An array puts all five values in one row of boxes,", "caps": "AN *ARRAY PUTS | ALL FIVE *VALUES | IN ONE *ROW" },
+    { "text": "sitting right next to each other in memory.", "caps": "RIGHT NEXT TO *EACH | OTHER IN *MEMORY" },
+    { "text": "Every box holds the same type of data, and every box gets a number called its index.", "caps": "SAME *TYPE | OF DATA | AND EVERY *BOX | GETS AN *INDEX" },
+    { "text": "And here's the surprise: counting starts at zero, not one.", "caps": "HERE'S THE *SURPRISE | STARTS AT *ZERO | NOT *ONE" },
+    { "text": "So the first student's marks live at index zero, and the fifth at index four.", "caps": "SO THE *FIRST | LIVE AT *ZERO | AND THE *FIFTH | AT INDEX *FOUR" },
+    { "text": "Now, because the boxes sit side by side,", "caps": "BECAUSE THEY *SIT | SIDE BY *SIDE" },
+    { "text": "the computer can jump straight to any box using simple math:", "caps": "IT CAN *JUMP | STRAIGHT TO ANY *BOX | SIMPLE *MATH" },
+    { "text": "start address, plus index, times box size.", "caps": "START *ADDRESS | PLUS *INDEX | TIMES BOX *SIZE" },
+    { "text": "So grabbing any element is instant, whether it's box two or box two million.", "caps": "GRABBING ANY *ELEMENT | IS *INSTANT | WHETHER IT'S BOX *2 | OR BOX 2 *MILLION" },
+    { "text": "But if you want to squeeze a new value into the middle,", "caps": "BUT *IF... | YOU WANT TO *SQUEEZE | INTO THE *MIDDLE" },
+    { "text": "every box after it has to shift one step to make room,", "caps": "EVERY BOX *AFTER | HAS TO *SHIFT | MAKE *ROOM" },
+    { "text": "and with a huge array, that gets slow.", "caps": "WITH A *HUGE ARRAY | THAT GETS *SLOW" },
+    { "text": "So remember: an array is a row of boxes, fast to read, slow to rearrange.", "caps": "SO *REMEMBER | A *ROW OF BOXES | FAST TO *READ | SLOW TO *REARRANGE" },
+    { "text": "And it all starts at zero.", "caps": "IT ALL STARTS AT *ZERO" }
+  ]
+}
