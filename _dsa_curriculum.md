@@ -1,7 +1,7 @@
 # DSA in 60 Seconds - curriculum (teaching order). Mark a topic [x] when published.
 ## Foundations
 - [x] 1. Array (published 2026-12-02)
-- [ ] 2. Big-O notation (time complexity)
+- [x] 2. Big-O notation (time complexity) (published 2026-12-02)
 - [ ] 3. Space complexity
 - [ ] 4. Strings
 - [ ] 5. Linked list (singly)
