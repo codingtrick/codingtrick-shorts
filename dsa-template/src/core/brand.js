@@ -3,7 +3,7 @@
 import { ctx, W, H, C, clamp, eo, eob, rr, circle } from './lib.js';
 import { T } from './timing.js';
 
-export const BRAND = { name: 'Coding Trick', handle: '@codingtrick', tag: 'New DSA lesson daily', endLen: 1.2 };
+export const BRAND = { name: 'Coding Trick', handle: '@codingtrickes', tag: 'New DSA lesson daily', endLen: 1.2 };
 
 export function drawWatermark() {
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 0.62; ctx.letterSpacing = '0px'; ctx.textBaseline = 'middle';

@@ -276,12 +276,12 @@ export function buildShots() {
   // ── 17 · it all starts at zero + handle ─────────────────────────────────
   {
     const st = cut(16), zero = Wd('zero', 16) - st, hand = Le(16) - st + 0.1;
-    add({ id: 'S17', at: st, cam: [540, 760], note: 'student to camera, finger wag, glowing 0, @codingtrick',
+    add({ id: 'S17', at: st, cam: [540, 760], note: 'student to camera, finger wag, glowing 0, @codingtrickes',
       draw(lt) {
         K.room();
         K.man({ x: 540, y: 1320, s: 1.6, arm: K.armPose(K.ARM.down, K.ARM.point, eio(seg(lt, 0, 0.4))), finger: lt > 0.35 ? Math.sin(lt * 11) * 0.35 : 0, mouth: lt > zero ? 'grin' : 'smirk', smirk: true, brow: 0.3 });
         if (lt > zero) { K.burst(540, 280, 2.6, 0.5 + 0.5 * Math.sin(lt * 8)); bigText('0', 540, 280, 300, C.yellow, 0, pop(lt, zero)); }
-        K.pill('@codingtrick', 540, 1120, 64, C.ink, C.yellow, pop(lt, hand, 0.3));
+        K.pill('@codingtrickes', 540, 1120, 64, C.ink, C.yellow, pop(lt, hand, 0.3));
       } });
     cue(st, 'whoosh'); cue(st + zero, 'slam', { gain: 0.6 }); cue(st + hand, 'pop');
   }

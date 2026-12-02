@@ -6,7 +6,7 @@
   "outro": 1.2,
   "gap": 0.2,
   "music": "bed",
-  "handle": "@codingtrick",
+  "handle": "@codingtrickes",
   "sources": [
     "Cormen, Leiserson, Rivest, Stein, Introduction to Algorithms (CLRS): array elements stored contiguously; element i at address a + i*b; constant-time access",
     "Wikipedia, 'Array (data structure)': contiguous storage, zero-based indexing in C-family languages, address = base + index * element size",
