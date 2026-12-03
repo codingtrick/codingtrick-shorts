@@ -489,3 +489,41 @@ export function workGrid(x, y, m, cell, lit, col = C.red) {
   rr(-6, -6, g + 12, g + 12, 14); ctx.lineWidth = 8; ctx.strokeStyle = C.ink; ctx.stroke();
   ctx.restore();
 }
+
+// ═════════════════════════ INDEX KIT (lesson 3) ═════════════════════════
+/** flat ruler from x0, marks 0..n spaced `gap` px. hi = highlighted mark (yellow circle). p 0..1 draws it in */
+export function ruler(x0, y, n, gap, o = {}) {
+  const p = o.p ?? 1; if (p <= 0) return;
+  const w = n * gap + 100;
+  ctx.save(); ctx.beginPath(); ctx.rect(x0 - 70, y - 40, (w + 40) * p, 320); ctx.clip();
+  rr(x0 - 50, y, w, 190, 22); ctx.fillStyle = C.white; ctx.fill(); ctx.lineWidth = 9; ctx.strokeStyle = C.ink; ctx.stroke();
+  for (let i = 0; i <= n * 4; i++) { const x = x0 + i * gap / 4, big = i % 4 === 0; rr(x - 4, y + 4, 8, big ? 62 : 32, 4); ctx.fillStyle = C.ink; ctx.fill(); }
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = '900 64px Inter';
+  for (let i = 0; i <= n; i++) { const on = i === o.hi; if (on) circle(x0 + i * gap, y + 125, 50, C.yellow); ctx.fillStyle = C.ink; ctx.fillText(String(i), x0 + i * gap, y + 128); }
+  ctx.restore();
+}
+/** flag pole marking the START of something; base at (x, y). s = scale (pole 190 px) */
+export function flag(x, y, s, label = 'START') {
+  if (s <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  rr(-7, -190, 14, 190, 7); ctx.fillStyle = C.ink; ctx.fill();
+  ctx.font = '900 34px Inter'; const w = ctx.measureText(label).width + 44;
+  ctx.beginPath(); ctx.moveTo(0, -190); ctx.lineTo(w + 20, -190); ctx.lineTo(w - 6, -156); ctx.lineTo(w + 20, -122); ctx.lineTo(0, -122); ctx.closePath();
+  ctx.fillStyle = C.yellow; ctx.fill(); ctx.lineWidth = 7; ctx.lineJoin = 'round'; ctx.strokeStyle = C.ink; ctx.stroke();
+  ctx.fillStyle = C.ink; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(label, 18, -154);
+  ctx.restore();
+}
+/** language card: name header + a mini row of three boxes whose first index is `first`. 860x230 at s = 1 */
+export function langCard(x, y, s, name, first, hi = false) {
+  if (s <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  rr(-430, -115, 860, 230, 34); ctx.fillStyle = C.white; ctx.fill(); ctx.lineWidth = 9; ctx.strokeStyle = C.ink; ctx.stroke();
+  ctx.font = '900 58px Inter'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = C.shirt; ctx.fillText(name, -390, 4);
+  for (let i = 0; i < 3; i++) {
+    const bx = 0 + i * 140, on = hi && i === 0;
+    rr(bx, -88, 118, 100, 16); ctx.fillStyle = on ? C.yellow : C.bg; ctx.fill(); ctx.lineWidth = 7; ctx.strokeStyle = C.ink; ctx.stroke();
+    circle(bx + 59, 62, 34, on ? C.yellow : C.ink);
+    ctx.font = '900 42px Inter'; ctx.textAlign = 'center'; ctx.fillStyle = on ? C.ink : C.white; ctx.fillText(String(first + i), bx + 59, 65);
+  }
+  ctx.restore();
+}
