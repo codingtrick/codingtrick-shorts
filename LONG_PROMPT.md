@@ -1,0 +1,3 @@
+# Long chapter video (about 10 min, 1920x1080)
+The scheduled task "Weekly DSA Chapter" follows this file. Template: dsa-long-template/ (copy it to a new project). Worked example: chapters/01-arrays/ (script.json and src/scenes_a/b/c.js, shots.js) built on dsa-long-template/script.example.json.
+Layout: presenter man left (x 270), content right of x 560 (centre RC=1170), banner top centre, watermark top-left, captions y 985. Use helpers in src/core/lk.js (row, code, chart, table, chip, house, pointer, banner). One scene per narration line. Sections have a "section" name on their first line; their start times become the YouTube chapter timestamps.

@@ -1,0 +1,68 @@
+# DSA chapters (one long video + 7 Shorts per chapter). Keep this file up to date.
+# Rules: a chapter's long video (about 10 min, 16:9) goes public Monday or Thursday at 18:00 IST.
+# The 7 Shorts of a chapter are published over the following 3 to 4 days (2 a day, 08:00 and 16:00 IST) and each one links to the long video.
+# Status of long video: planned | uploaded (scheduled/public) . Mark each Short [x] when published. Short numbers (DSA #N) are global and follow publish order.
+# Long video: put its script and scene code in chapters/NN-name/ (script.json, src/scenes_*.js, src/shots.js) so it can be re-rendered.
+
+## Chapter 1: Arrays
+- long: uploaded | https://www.youtube.com/watch?v=nfWMPpOU7z4 | goes public Thu 2026-12-03 18:00 IST | title "Arrays Explained: Complete Beginner Guide | DSA Chapter 1"
+- [x] 1. What is an array (DSA #1) https://www.youtube.com/watch?v=mIShPksPbPE
+- [ ] 2. Why array index starts at zero
+- [ ] 3. Insert into an array
+- [ ] 4. Delete from an array
+- [ ] 5. Linear search in an array
+- [ ] 6. 2D arrays (matrix)
+- [ ] 7. Dynamic arrays (how they grow)
+
+## Chapter 2: Big-O and complexity
+- long: planned | publish Mon 2026-12-07 18:00 IST
+- [x] 1. Big-O notation (DSA #2) https://www.youtube.com/watch?v=jWTntn0zfr4
+- [ ] 2. O(1) constant time
+- [ ] 3. O(n) linear time
+- [ ] 4. O(n squared) quadratic time
+- [ ] 5. O(log n) logarithmic time
+- [ ] 6. Best, average and worst case
+- [ ] 7. Space complexity
+
+## Chapter 3: Strings
+- long: planned | publish Thu 2026-12-10 18:00 IST
+- [ ] 1. What is a string
+- [ ] 2. Reverse a string
+- [ ] 3. Palindrome check
+- [ ] 4. Anagram check
+- [ ] 5. Count characters with a frequency table
+- [ ] 6. Substring vs subsequence
+- [ ] 7. Strings are immutable
+
+## Chapter 4: Linked lists
+- long: planned | publish Mon 2026-12-14 18:00 IST
+- [ ] 1. What is a linked list
+- [ ] 2. Linked list vs array
+- [ ] 3. Insert at head
+- [ ] 4. Delete a node
+- [ ] 5. Reverse a linked list
+- [ ] 6. Doubly linked list
+- [ ] 7. Detect a cycle (fast and slow pointers)
+
+## Chapter 5: Stacks and queues
+- long: planned | publish Thu 2026-12-17 18:00 IST
+- [ ] 1. What is a stack
+- [ ] 2. Stack push and pop
+- [ ] 3. Balanced brackets with a stack
+- [ ] 4. What is a queue
+- [ ] 5. Queue enqueue and dequeue
+- [ ] 6. Deque
+- [ ] 7. Stack vs queue
+
+## Chapter 6: Hash tables
+- long: planned | publish Mon 2026-12-21 18:00 IST
+- [ ] 1. What is a hash table
+- [ ] 2. What is a hash function
+- [ ] 3. Hash collisions
+- [ ] 4. Chaining vs open addressing
+- [ ] 5. Two sum with a hash map
+- [ ] 6. Set vs map
+- [ ] 7. Why hash lookup is O(1)
+
+## Later chapters (plan when reached, in this order)
+7 Recursion; 8 Searching (linear and binary); 9 Two pointers and sliding window; 10 Sorting basics (bubble, selection, insertion); 11 Merge sort and quick sort; 12 Trees and binary trees; 13 Binary search trees; 14 Heaps; 15 Graphs and BFS/DFS; 16 Dynamic programming.
