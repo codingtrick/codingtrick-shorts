@@ -1,0 +1,295 @@
+{
+ "title": "Arrays Explained: Complete Beginner Guide | DSA Chapter 1",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "lead": 0.5,
+ "outro": 1.4,
+ "gap": 0.28,
+ "music": "bed",
+ "handle": "@codingtrickes",
+ "sources": [
+  "CLRS, Introduction to Algorithms: arrays, dynamic tables and amortized analysis",
+  "Wikipedia, Array (data structure) and Dynamic array: contiguous storage, address = base + index*size, row-major order, growth factors differ by implementation",
+  "GeeksforGeeks, Introduction to Arrays; Python docs on list (IndexError); Java docs ArrayIndexOutOfBoundsException; ISO C: out-of-bounds access is undefined behavior"
+ ],
+ "lines": [
+  {
+   "text": "Arrays are the first data structure almost everyone learns, and the idea behind them shows up everywhere in programming.",
+   "section": "Intro"
+  },
+  {
+   "text": "In the next ten minutes, you'll learn what an array is, how it sits inside your computer's memory, and why reading from it is so fast."
+  },
+  {
+   "text": "You'll also see why inserting and deleting can be slow, how growing arrays work, and the mistakes beginners make most often."
+  },
+  {
+   "text": "No experience needed. Let's start with a simple problem."
+  },
+  {
+   "text": "Say you're a teacher, and you need to store the marks of five students.",
+   "section": "The problem arrays solve"
+  },
+  {
+   "text": "You could create five separate variables: mark one, mark two, mark three, and so on."
+  },
+  {
+   "text": "That works for five students. But what if your class has fifty? Or five thousand?"
+  },
+  {
+   "text": "You'd need thousands of variable names, and you could never loop through them with a simple counter."
+  },
+  {
+   "text": "An array solves this. It stores many values of the same type under a single name."
+  },
+  {
+   "text": "One name, many boxes, each box holding one value, lined up in a row."
+  },
+  {
+   "text": "To understand why arrays are so useful, you need to know what's happening inside the computer.",
+   "section": "How arrays live in memory"
+  },
+  {
+   "text": "Memory is like a very long street of numbered houses, and each house has an address."
+  },
+  {
+   "text": "When you create an array, the computer reserves a block of houses that sit right next to each other."
+  },
+  {
+   "text": "We call this contiguous memory: no gaps, one box after another."
+  },
+  {
+   "text": "And because every box holds the same type of data, every box takes the same amount of space."
+  },
+  {
+   "text": "Say each box takes four bytes. If the first box lives at address one thousand, the next one is at one thousand four, then one thousand eight, and so on."
+  },
+  {
+   "text": "Every box in an array has a number called its index, which tells you which box you mean.",
+   "section": "Indexes and the zero rule"
+  },
+  {
+   "text": "Here's the part that surprises almost every beginner: the first box has index zero, not one."
+  },
+  {
+   "text": "So an array with five boxes has indexes zero, one, two, three, and four."
+  },
+  {
+   "text": "Why zero? Because the index is really a distance, an offset from the start of the array."
+  },
+  {
+   "text": "The first box is zero steps away from the start. The second box is one step away. And so on."
+  },
+  {
+   "text": "This gives us the key formula: the address of any box is the start address, plus the index, times the box size."
+  },
+  {
+   "text": "For index three in our example, that's one thousand, plus three times four, which is one thousand twelve."
+  },
+  {
+   "text": "Look at what that formula means. The computer doesn't search for a box. It calculates exactly where it is.",
+   "section": "Reading and updating in constant time"
+  },
+  {
+   "text": "One multiplication, one addition, and it jumps straight there."
+  },
+  {
+   "text": "So reading the element at any index takes the same time, whether the array has ten elements or ten million."
+  },
+  {
+   "text": "In Big-O notation, we write that as O of one, or constant time."
+  },
+  {
+   "text": "Updating a value works the same way: jump to the box, then replace what's inside."
+  },
+  {
+   "text": "In code, you write the array name, then the index in square brackets. Setting marks index two to ninety-five changes just that one box."
+  },
+  {
+   "text": "Often, you need to visit every element, for example to add up all the marks.",
+   "section": "Looping and searching"
+  },
+  {
+   "text": "You do that with a loop. Start at index zero, and move up one index at a time until you reach the end."
+  },
+  {
+   "text": "A loop that visits each of the n elements once takes O of n time, which we call linear time."
+  },
+  {
+   "text": "Now suppose you want to find out whether the mark seventy-eight is in the array, and you don't know where."
+  },
+  {
+   "text": "The simplest way is linear search: check the first box, then the second, then the third, until you find it or run out of boxes."
+  },
+  {
+   "text": "In the worst case, the value is at the end or missing, so you check all n boxes. That's O of n."
+  },
+  {
+   "text": "If the array is sorted, there's a much faster trick called binary search, which we'll cover in a later lesson."
+  },
+  {
+   "text": "Now let's insert a new value into the array.",
+   "section": "Inserting an element"
+  },
+  {
+   "text": "Adding to the end is easy, as long as there's a free box waiting there. The computer just writes the value, one step, O of one."
+  },
+  {
+   "text": "But what if you want to insert a value in the middle, say at index two?"
+  },
+  {
+   "text": "The boxes are packed tightly, so there's no empty space. You have to make room."
+  },
+  {
+   "text": "So every element from index two onward must shift one step to the right, starting from the last one so nothing gets overwritten."
+  },
+  {
+   "text": "Only then can you place the new value into the gap."
+  },
+  {
+   "text": "If you insert at the very start, all n elements have to move. So in the worst case, inserting costs O of n."
+  },
+  {
+   "text": "Deleting works the same way, in reverse.",
+   "section": "Deleting an element"
+  },
+  {
+   "text": "Remove the element at index two, and you leave a hole in the row."
+  },
+  {
+   "text": "To close the gap, every element after it shifts one step to the left."
+  },
+  {
+   "text": "Again, in the worst case that's n minus one moves, so deleting from the middle or the start is O of n."
+  },
+  {
+   "text": "Deleting the last element is easy, though: just forget it. That one is O of one."
+  },
+  {
+   "text": "There's one more catch. In classic arrays, like those in C or Java, the size is fixed when you create the array.",
+   "section": "Fixed size and dynamic arrays"
+  },
+  {
+   "text": "Remember, the boxes sit side by side. The memory right after your array might already belong to something else."
+  },
+  {
+   "text": "So what do Python lists, Java's ArrayList, and C plus plus vectors do when they run out of room?"
+  },
+  {
+   "text": "They use a dynamic array. When it's full, it allocates a larger block of memory, often around double the size, though the exact growth factor differs between languages."
+  },
+  {
+   "text": "Then it copies every element over to the new block and frees the old one."
+  },
+  {
+   "text": "Copying is slow, but it only happens now and then. Spread over many appends, the average cost per append is still constant. We call this amortized O of one."
+  },
+  {
+   "text": "Arrays can also have more than one dimension. A two dimensional array is a grid, like a table or a chessboard.",
+   "section": "Two dimensional arrays"
+  },
+  {
+   "text": "You need two indexes to find a cell: the row, and then the column."
+  },
+  {
+   "text": "Inside memory, though, the computer still stores a single row of boxes. In languages like C, it stores the grid one row after another, which is called row-major order."
+  },
+  {
+   "text": "The address of the cell at row r and column c is the start, plus r times the number of columns plus c, all times the box size."
+  },
+  {
+   "text": "That's still one calculation, so reading any cell of a grid is also O of one."
+  },
+  {
+   "text": "Now, three mistakes that trip up beginners.",
+   "section": "Three common mistakes"
+  },
+  {
+   "text": "Mistake one: the off-by-one error. An array of five elements has a last index of four, not five."
+  },
+  {
+   "text": "Mistake two: going out of bounds. Reading index five in that array asks for a box that isn't yours. Python raises an error, Java throws an exception, and in C, the result is undefined behavior, which can be silently dangerous."
+  },
+  {
+   "text": "Mistake three: forgetting that arrays hold one type. In languages like C and Java, you can't mix numbers and text in the same array."
+  },
+  {
+   "text": "Let's put it all together. Reading or updating by index: O of one.",
+   "section": "Time complexity summary"
+  },
+  {
+   "text": "Inserting or deleting at the end: usually O of one. Inserting or deleting at the start or middle: O of n."
+  },
+  {
+   "text": "Searching an unsorted array: O of n. And the memory an array needs: O of n, one box per element."
+  },
+  {
+   "text": "Arrays are everywhere. The pixels of a photo on your phone are stored in an array, with a value for each colour of each pixel.",
+   "section": "Where arrays are used"
+  },
+  {
+   "text": "A music player keeps your playlist as an array of songs, and the index tells it which song is playing right now."
+  },
+  {
+   "text": "Games store the board for chess, tic tac toe, or a map made of tiles in two dimensional arrays."
+  },
+  {
+   "text": "And many other data structures, like stacks, queues, and hash tables, are often built on top of arrays under the hood."
+  },
+  {
+   "text": "So when should you use an array? Let's weigh the good and the bad.",
+   "section": "Advantages and disadvantages"
+  },
+  {
+   "text": "The big advantage is speed of access. Any element is one calculation away, no matter how large the array is."
+  },
+  {
+   "text": "Arrays are also memory efficient, because there's no extra bookkeeping for each element, and the elements sit together, which modern processors love because of caching."
+  },
+  {
+   "text": "The downsides: in classic arrays the size is fixed, and inserting or deleting in the middle means shifting many elements."
+  },
+  {
+   "text": "So use an array when you read by position a lot and change the middle rarely. If you insert and delete constantly, another structure may fit better."
+  },
+  {
+   "text": "Here's a quick challenge. How would you reverse an array of five numbers without making a second array?",
+   "section": "Practice challenge"
+  },
+  {
+   "text": "Use two pointers: one at the first index, one at the last. Swap the two values, then move the pointers toward each other."
+  },
+  {
+   "text": "Repeat until they meet in the middle. You touch each element once, so the time is O of n, and you only need one extra variable for swapping, so the extra space is O of one."
+  },
+  {
+   "text": "One more challenge. Given an array of marks, how do you find the highest one?",
+   "section": "Second challenge: find the maximum"
+  },
+  {
+   "text": "Keep a variable called max, and start it with the first element. Then loop through the rest of the array."
+  },
+  {
+   "text": "Whenever you see a bigger value, update max. For example, with marks eighty-five, ninety-two, seventy-eight, sixty-four, and ninety, max becomes eighty-five, then ninety-two, and it stays ninety-two to the end."
+  },
+  {
+   "text": "You visit each element once, so it takes O of n time, and it uses only one extra variable, so the extra space is O of one."
+  },
+  {
+   "text": "Let's recap. An array stores same-typed values in one row of contiguous memory.",
+   "section": "Recap and what's next"
+  },
+  {
+   "text": "Indexes start at zero, and the address formula lets the computer jump straight to any box in constant time."
+  },
+  {
+   "text": "That makes reading and updating fast, while inserting and deleting in the middle is slow because elements must shift."
+  },
+  {
+   "text": "In the next chapter, we'll look at linked lists, which make a very different trade: easy insertion, but slower access."
+  },
+  {
+   "text": "If this helped, subscribe, and I'll see you in the next lesson."
+  }
+ ]
+}
