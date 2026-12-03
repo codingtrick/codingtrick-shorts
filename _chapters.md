@@ -8,7 +8,7 @@
 - long: uploaded | https://www.youtube.com/watch?v=nfWMPpOU7z4 | goes public Thu 2026-12-03 18:00 IST | title "Arrays Explained: Complete Beginner Guide | DSA Chapter 1"
 - [x] 1. What is an array (DSA #1) https://www.youtube.com/watch?v=mIShPksPbPE
 - [x] 2. Why array index starts at zero (DSA #3) https://www.youtube.com/watch?v=digJFn97jwc
-- [ ] 3. Insert into an array
+- [x] 3. Insert into an array (DSA #4) https://www.youtube.com/watch?v=OFRxkgoWfkM
 - [ ] 4. Delete from an array
 - [ ] 5. Linear search in an array
 - [ ] 6. 2D arrays (matrix)

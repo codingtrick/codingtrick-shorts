@@ -2,3 +2,4 @@
 2026-12-02 | Lesson 1 | Array | style inside-out | Array Explained in 60 Seconds | DSA #1 #shorts | https://www.youtube.com/watch?v=mIShPksPbPE
 2026-12-02 | Lesson 2 | Big-O notation (time complexity) | style inside-out | Big-O Notation in 60 Seconds | DSA #2 #shorts | https://www.youtube.com/watch?v=jWTntn0zfr4
 2026-12-03 | Lesson 3 | Why array index starts at zero | style inside-out | Why Array Index Starts at Zero? Explained | DSA #3 #shorts | https://www.youtube.com/watch?v=digJFn97jwc (no long-video link yet)
+2026-12-03 | Lesson 4 | Insert into an array | style inside-out | Array Insertion Explained in 60 Seconds | DSA #4 #shorts | https://www.youtube.com/watch?v=OFRxkgoWfkM
