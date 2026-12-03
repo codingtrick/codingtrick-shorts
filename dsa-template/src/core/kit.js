@@ -527,3 +527,36 @@ export function langCard(x, y, s, name, first, hi = false) {
   }
   ctx.restore();
 }
+
+// ═════════════════════════ INSERT KIT (lesson 4) ═════════════════════════
+/** a person sitting (front view). origin = seat point; at s = 1 head top is ~690 px above it, legs 290 below */
+export function sitter(x, y, s, shirt = C.shirt, shade = C.shirtShade, o = {}) {
+  if (s <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  rr(-118, -20, 108, 310, 40); ctx.fillStyle = C.pants; ctx.fill(); rr(10, -20, 108, 310, 40); ctx.fill();
+  rr(-128, 255, 124, 50, 24); ctx.fillStyle = C.ink; ctx.fill(); rr(4, 255, 124, 50, 24); ctx.fill();
+  ctx.translate(0, -205);
+  rr(-36, -250, 72, 60, 20); ctx.fillStyle = C.skin; ctx.fill();
+  torsoPath(); ctx.fillStyle = shirt; ctx.fill();
+  ctx.save(); torsoPath(); ctx.clip(); ctx.beginPath(); ctx.moveTo(95, -220); ctx.quadraticCurveTo(70, 0, 100, 220); ctx.lineTo(200, 220); ctx.lineTo(200, -220); ctx.closePath(); ctx.fillStyle = shade; ctx.fill(); ctx.restore();
+  for (const sd of [-1, 1]) { line([[sd * 130, -150], [sd * 120, 40]], shade, 66); line([[sd * 120, 40], [sd * 60, 165]], C.skin, 44); circle(sd * 60, 168, 30, C.skin); }
+  head(o);
+  ctx.restore();
+}
+/** park bench seen from the front: seat top at y, w wide, centred at x */
+export function bench(x, y, w) {
+  ctx.save(); ctx.lineWidth = 7; ctx.strokeStyle = C.ink;
+  for (const sd of [-1, 1]) { rr(x + sd * (w / 2 - 40) - 14, y - 190, 28, 330, 10); ctx.fillStyle = C.watch; ctx.fill(); }
+  rr(x - w / 2, y - 180, w, 50, 18); ctx.fillStyle = C.pot; ctx.fill(); ctx.stroke();
+  rr(x - w / 2, y - 105, w, 50, 18); ctx.fill(); ctx.stroke();
+  rr(x - w / 2 - 14, y - 8, w + 28, 52, 18); ctx.fill(); ctx.stroke();
+  ctx.restore();
+}
+/** empty (free) array cell: dashed outline, 150x150 at s = 1 */
+export function emptySlot(x, y, s = 1, col = C.ink, hi = false) {
+  if (s <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  rr(-75, -75, 150, 150, 22); if (hi) { ctx.fillStyle = C.yellow; ctx.globalAlpha = 0.35; ctx.fill(); ctx.globalAlpha = 1; }
+  ctx.setLineDash([20, 15]); ctx.lineWidth = 8; ctx.strokeStyle = col; ctx.stroke();
+  ctx.restore();
+}
