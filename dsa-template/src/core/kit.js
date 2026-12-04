@@ -560,3 +560,57 @@ export function emptySlot(x, y, s = 1, col = C.ink, hi = false) {
   ctx.setLineDash([20, 15]); ctx.lineWidth = 8; ctx.strokeStyle = col; ctx.stroke();
   ctx.restore();
 }
+
+// ═════════════════════════ DELETE KIT (lesson 5) ═════════════════════════
+const BOOKS = [[C.shirt, C.shirtShade], [C.pink, C.pinkDark], [C.leaf, '#4A9558'], [C.pot, '#B0603A'], [C.pants, C.pantsShade]];
+/** one book standing; (x, y) = bottom centre. 104x300 at s = 1. k = colour index, hi = yellow */
+export function book(x, y, s, k = 0, hi = false, rot = 0) {
+  if (s <= 0) return;
+  const [c, d] = hi ? [C.yellow, '#E0B520'] : BOOKS[k % BOOKS.length];
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s);
+  rr(-52, -300, 104, 300, 12); ctx.fillStyle = c; ctx.fill();
+  rr(18, -300, 34, 300, [0, 12, 12, 0]); ctx.fillStyle = d; ctx.fill();
+  rr(-52, -300, 104, 300, 12); ctx.lineWidth = 8; ctx.strokeStyle = C.ink; ctx.stroke();
+  for (const yy of [-262, -56]) { rr(-34, yy, 68, 18, 9); ctx.fillStyle = C.white; ctx.fill(); }
+  rr(-28, -200, 56, 100, 10); ctx.fillStyle = C.white; ctx.globalAlpha = 0.9; ctx.fill(); ctx.globalAlpha = 1;
+  ctx.restore();
+}
+/** wooden shelf plank, top at y, w wide, centred at x (two brackets below) */
+export function plank(x, y, w) {
+  ctx.save(); ctx.lineWidth = 8; ctx.strokeStyle = C.ink;
+  for (const sd of [-1, 1]) { ctx.beginPath(); ctx.moveTo(x + sd * (w / 2 - 70), y + 40); ctx.lineTo(x + sd * (w / 2 - 70), y + 110); ctx.lineTo(x + sd * (w / 2 - 140), y + 40); ctx.closePath(); ctx.fillStyle = C.watch; ctx.fill(); }
+  rr(x - w / 2, y, w, 46, 16); ctx.fillStyle = C.pot; ctx.fill(); ctx.stroke();
+  ctx.restore();
+}
+/** "count" card: label on top, big number. 300x230 at s = 1 */
+export function countCard(x, y, s, val, hi = false, label = 'count') {
+  if (s <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  rr(-150, -115, 300, 230, 30); ctx.fillStyle = hi ? C.yellow : C.white; ctx.fill(); ctx.lineWidth = 9; ctx.strokeStyle = C.ink; ctx.stroke();
+  rr(-150, -115, 300, 76, [30, 30, 0, 0]); ctx.fillStyle = C.ink; ctx.fill();
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = '900 46px Inter'; ctx.fillStyle = C.white; ctx.fillText(label, 0, -74);
+  ctx.font = '900 120px Inter'; ctx.fillStyle = C.ink; ctx.fillText(String(val), 0, 43);
+  ctx.restore();
+}
+/** stale (not in use) array cell: a normal box washed out */
+export function staleBox(x, y, s, val, idx, a = 1) {
+  box(x, y, { val, idx, s });
+  if (a <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.globalAlpha = 0.62 * a; rr(-82, -82, 164, 262, 22); ctx.fillStyle = C.bg; ctx.fill();
+  ctx.globalAlpha = a; rr(-75, -75, 150, 150, 22); ctx.setLineDash([20, 15]); ctx.lineWidth = 9; ctx.strokeStyle = C.ink; ctx.stroke(); ctx.restore();
+}
+/** program output card: title bar + values in one column; k rows shown, bad = index drawn in red. 420 wide */
+export function printout(x, y, s, vals, k, bad = -1, badA = 0) {
+  if (s <= 0) return;
+  const rowH = 78, h = 110 + vals.length * rowH;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  rr(-210, 0, 420, h, 28); ctx.fillStyle = C.white; ctx.fill(); ctx.lineWidth = 9; ctx.strokeStyle = C.ink; ctx.stroke();
+  rr(-210, 0, 420, 78, [28, 28, 0, 0]); ctx.fillStyle = C.ink; ctx.fill();
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = '900 42px Inter'; ctx.fillStyle = C.white; ctx.fillText('OUTPUT', 0, 42);
+  for (let i = 0; i < Math.min(k, vals.length); i++) {
+    const yy = 96 + i * rowH + rowH / 2, on = i === bad && badA > 0;
+    if (on) { rr(-180, yy - 36, 360, 72, 16); ctx.fillStyle = C.red; ctx.globalAlpha = badA; ctx.fill(); ctx.globalAlpha = 1; }
+    ctx.font = '900 58px Inter'; ctx.fillStyle = on && badA > 0.5 ? C.white : C.ink; ctx.fillText(String(vals[i]), 0, yy + 3);
+  }
+  ctx.restore();
+}
