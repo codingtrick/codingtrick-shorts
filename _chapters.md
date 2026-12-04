@@ -10,7 +10,7 @@
 - [x] 2. Why array index starts at zero (DSA #3) https://www.youtube.com/watch?v=digJFn97jwc
 - [x] 3. Insert into an array (DSA #4) https://www.youtube.com/watch?v=OFRxkgoWfkM
 - [x] 4. Delete from an array (DSA #5) https://www.youtube.com/watch?v=UkktF4rsoAM
-- [ ] 5. Linear search in an array
+- [x] 5. Linear search in an array (DSA #6) https://www.youtube.com/watch?v=q3NBFbVOpeU
 - [ ] 6. 2D arrays (matrix)
 - [ ] 7. Dynamic arrays (how they grow)
 

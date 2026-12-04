@@ -4,3 +4,4 @@
 2026-12-03 | Lesson 3 | Why array index starts at zero | style inside-out | Why Array Index Starts at Zero? Explained | DSA #3 #shorts | https://www.youtube.com/watch?v=digJFn97jwc (no long-video link yet)
 2026-12-03 | Lesson 4 | Insert into an array | style inside-out | Array Insertion Explained in 60 Seconds | DSA #4 #shorts | https://www.youtube.com/watch?v=OFRxkgoWfkM
 2026-12-04 | Lesson 5 | Delete from an array | style inside-out | Array Deletion Explained in 60 Seconds | DSA #5 #shorts | https://www.youtube.com/watch?v=UkktF4rsoAM
+2026-12-04 | Lesson 6 | Linear search in an array | style inside-out | Linear Search Explained in 60 Seconds | DSA #6 #shorts | https://www.youtube.com/watch?v=q3NBFbVOpeU
