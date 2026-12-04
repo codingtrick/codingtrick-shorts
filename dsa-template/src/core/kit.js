@@ -614,3 +614,75 @@ export function printout(x, y, s, vals, k, bad = -1, badA = 0) {
   }
   ctx.restore();
 }
+
+// ═════════════════════════ SEARCH KIT (linear search) ═════════════════════════
+/** bunch of keys: ring + two keys. s = 1 is about 150x130 */
+export function keys(x, y, s, rot = 0) {
+  if (s <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); ctx.lineCap = 'round';
+  const ring = (w, c) => { ctx.beginPath(); ctx.arc(-40, 0, 34, 0, TAU); ctx.lineWidth = w; ctx.strokeStyle = c; ctx.stroke(); };
+  ring(26, C.ink); ring(12, C.yellow);
+  for (const a of [-0.28, 0.42]) {
+    ctx.save(); ctx.translate(-12, 0); ctx.rotate(a);
+    for (const [w, c] of [[30, C.ink], [16, C.yellow]]) line([[4, 0], [88, 0], [88, 24]], c, w);
+    for (const [w, c] of [[30, C.ink], [16, C.yellow]]) line([[60, 0], [60, 18]], c, w);
+    ctx.restore();
+  }
+  ctx.restore();
+}
+/** chest of five drawers, front view. o = { open: [0..1 x5], keysAt: index holding the keys, hi: yellow drawer }.
+ *  620 wide x 800 tall at s = 1, centred at x, y; drawer i centre is y + drawerY(i) * s */
+export const drawerY = (i) => -300 + i * 150;
+export function chest(x, y, s, o = {}) {
+  if (s <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  for (const lx of [-270, 220]) { rr(lx, 370, 50, 70, 10); ctx.fillStyle = C.ink; ctx.fill(); }
+  rr(-310, -400, 620, 790, 30); ctx.fillStyle = C.pot; ctx.fill(); ctx.lineWidth = 10; ctx.strokeStyle = C.ink; ctx.stroke();
+  const front = (cy, col) => { rr(-278, cy - 66, 556, 132, 18); ctx.fillStyle = col; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = C.ink; ctx.stroke(); rr(-60, cy - 12, 120, 24, 12); ctx.fillStyle = C.ink; ctx.fill(); };
+  const idx = [0, 1, 2, 3, 4], isOpen = (i) => ((o.open && o.open[i]) || 0) > 0;
+  for (const i of idx) if (!isOpen(i)) front(drawerY(i), o.hi === i ? C.yellow : '#E09468');
+  for (const i of idx) if (isOpen(i)) { rr(-278, drawerY(i) - 66, 556, 132, 18); ctx.fillStyle = '#5A2E1D'; ctx.fill(); }
+  for (const i of idx) if (isOpen(i)) {                            // pulled-out drawer: drawn over the others, you can see inside
+    const u = o.open[i], cy = drawerY(i), grow = 42 * u, d = 118 * u;
+    ctx.beginPath(); ctx.moveTo(-278, cy - 60); ctx.lineTo(278, cy - 60); ctx.lineTo(278 + grow, cy - 40 + d); ctx.lineTo(-278 - grow, cy - 40 + d); ctx.closePath();
+    ctx.fillStyle = '#FBE7C8'; ctx.fill(); ctx.lineWidth = 8; ctx.lineJoin = 'round'; ctx.strokeStyle = C.ink; ctx.stroke();
+    if (o.keysAt === i) keys(0, cy - 40 + d * 0.5, 1.15 * u, -0.08);
+    rr(-278 - grow, cy - 40 + d, 556 + 2 * grow, 92, 18); ctx.fillStyle = '#E09468'; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = C.ink; ctx.stroke();
+    rr(-60, cy - 40 + d + 34, 120, 24, 12); ctx.fillStyle = C.ink; ctx.fill();
+  }
+  ctx.restore();
+}
+/** magnifying glass; lens centre at (x, y). s = 1: lens radius 110; rot turns the handle (0 = down-right) */
+export function magnifier(x, y, s, rot = 0) {
+  if (s <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.rotate(rot); ctx.lineCap = 'round';
+  line([[80, 80], [185, 185]], C.ink, 62); line([[100, 100], [180, 180]], C.shirt, 34);
+  ctx.beginPath(); ctx.arc(0, 0, 110, 0, TAU); ctx.fillStyle = 'rgba(191,227,242,0.22)'; ctx.fill();
+  ctx.lineWidth = 34; ctx.strokeStyle = C.ink; ctx.stroke(); ctx.lineWidth = 16; ctx.strokeStyle = C.shirt; ctx.stroke();
+  ctx.beginPath(); ctx.arc(0, 0, 78, 3.5, 4.4); ctx.lineWidth = 12; ctx.strokeStyle = C.white; ctx.stroke();
+  ctx.restore();
+}
+/** "found it" tick on a yellow disc */
+export function tick(x, y, s) {
+  if (s <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  circle(0, 0, 80, C.yellow); ctx.lineWidth = 10; ctx.strokeStyle = C.ink; ctx.beginPath(); ctx.arc(0, 0, 80, 0, TAU); ctx.stroke();
+  line([[-38, 4], [-10, 32], [42, -28]], C.ink, 22);
+  ctx.restore();
+}
+/** code card. rows = [{ t, ind, hi: 'y' | 'r' | null, a (0..1) }], centred at x, top at y */
+export function codeCard(x, y, w, rows, title = 'CODE', sc = 1) {
+  if (sc <= 0) return;
+  const rh = 82, h = 100 + rows.length * rh + 24;
+  ctx.save(); ctx.translate(x, y + h / 2); ctx.scale(sc, sc); ctx.translate(0, -h / 2);
+  rr(-w / 2, 0, w, h, 30); ctx.fillStyle = C.white; ctx.fill(); ctx.lineWidth = 9; ctx.strokeStyle = C.ink; ctx.stroke();
+  rr(-w / 2, 0, w, 82, [30, 30, 0, 0]); ctx.fillStyle = C.ink; ctx.fill();
+  ctx.font = '900 40px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = C.white; ctx.fillText(title, 0, 44);
+  rows.forEach((r, i) => {
+    const yy = 100 + i * rh;
+    if (r.hi && (r.a ?? 1) > 0) { ctx.save(); ctx.globalAlpha = r.a ?? 1; rr(-w / 2 + 18, yy + 4, w - 36, rh - 8, 16); ctx.fillStyle = r.hi === 'y' ? C.yellow : C.red; ctx.fill(); ctx.restore(); }
+    ctx.font = '800 46px Inter'; ctx.textAlign = 'left'; ctx.fillStyle = r.hi === 'r' && (r.a ?? 1) > 0.5 ? C.white : C.ink;
+    ctx.fillText(r.t, -w / 2 + 50 + (r.ind || 0) * 60, yy + rh / 2 + 2);
+  });
+  ctx.restore();
+}
