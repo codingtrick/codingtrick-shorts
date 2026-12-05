@@ -12,7 +12,7 @@
 - [x] 4. Delete from an array (DSA #5) https://www.youtube.com/watch?v=UkktF4rsoAM
 - [x] 5. Linear search in an array (DSA #6) https://www.youtube.com/watch?v=q3NBFbVOpeU
 - [x] 6. 2D arrays (matrix) (DSA #7) https://www.youtube.com/watch?v=_fOfIJaXlOM
-- [ ] 7. Dynamic arrays (how they grow)
+- [x] 7. Dynamic arrays (how they grow) (DSA #8) https://www.youtube.com/watch?v=sJ_Wa3Uabz0
 
 ## Chapter 2: Big-O and complexity
 - long: planned | publish Mon 2026-12-07 18:00 IST
