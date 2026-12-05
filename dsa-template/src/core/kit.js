@@ -686,3 +686,56 @@ export function codeCard(x, y, w, rows, title = 'CODE', sc = 1) {
   });
   ctx.restore();
 }
+
+// ═════════════════════════ GRID KIT (2D arrays) ═════════════════════════
+/** 2D array grid centred at (cx, cy), R x Cn cells of size cs. o = { val(r,c), valA(r,c) 0..1, pop(r,c), hi(r,c), red(r,c),
+ *  tint(r,c), rowA(r) / colA(c) (0..1 pop of the index circles), rowHi, colHi, mem }. Returns { x0, y0, at(r,c) } */
+export function grid2d(cx, cy, R, Cn, cs, o = {}) {
+  const x0 = cx - (Cn * cs) / 2, y0 = cy - (R * cs) / 2, at = (r, c) => [x0 + c * cs + cs / 2, y0 + r * cs + cs / 2];
+  const text = (t, x, y, size, col) => { ctx.font = `900 ${size}px Inter`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = col; ctx.fillText(String(t), x, y); };
+  for (let r = 0; r < R; r++) for (let c = 0; c < Cn; c++) {
+    const s = o.pop ? o.pop(r, c) : 1; if (s <= 0) continue;
+    const hi = o.hi && o.hi(r, c), red = o.red && o.red(r, c), tint = o.tint && o.tint(r, c), h = cs / 2 - 6;
+    ctx.save(); ctx.translate(...at(r, c)); ctx.scale(s, s);
+    rr(-h, -h + 8, 2 * h, 2 * h, cs * 0.14); ctx.fillStyle = o.mem ? '#06131F' : hi ? '#E0B520' : '#D9D2C3'; ctx.fill();
+    rr(-h, -h, 2 * h, 2 * h, cs * 0.14); ctx.fillStyle = hi ? C.yellow : o.mem ? C.xnavy : tint ? '#FFF1B5' : C.white; ctx.fill();
+    ctx.lineWidth = red ? 12 : 7; ctx.strokeStyle = red ? C.red : o.mem ? C.cyan : C.ink; ctx.stroke();
+    const va = o.valA ? o.valA(r, c) : 1;
+    if (o.val && va > 0) { ctx.save(); ctx.scale(va, va); text(o.val(r, c), 0, 3, cs * 0.4, o.mem && !hi ? C.white : C.ink); ctx.restore(); }
+    ctx.restore();
+  }
+  const dot = (n, x, y, a, hi) => { if (a <= 0) return; ctx.save(); ctx.translate(x, y); ctx.scale(a, a); circle(0, 0, 36, hi ? C.yellow : C.ink); text(n, 0, 3, 42, hi ? C.ink : C.white); ctx.restore(); };
+  if (o.rowA) for (let r = 0; r < R; r++) dot(r, x0 - 48, at(r, 0)[1], o.rowA(r), o.rowHi === r);
+  if (o.colA) for (let c = 0; c < Cn; c++) dot(c, at(0, c)[0], y0 - 48, o.colA(c), o.colHi === c);
+  return { x0, y0, at };
+}
+/** cinema seat, front view, centred at (x, y). 150x150 at s = 1 */
+export function seat(x, y, s, hi = false) {
+  if (s <= 0) return;
+  const [c, d] = hi ? [C.yellow, '#E0B520'] : [C.shirt, C.shirtShade];
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineWidth = 7; ctx.strokeStyle = C.ink;
+  rr(-52, -75, 104, 112, [40, 40, 14, 14]); ctx.fillStyle = c; ctx.fill(); ctx.stroke();
+  rr(-58, 18, 116, 44, 18); ctx.fillStyle = d; ctx.fill(); ctx.stroke();
+  for (const sd of [-1, 1]) { rr(sd * 60 - 13, -8, 26, 78, 12); ctx.fillStyle = C.pants; ctx.fill(); ctx.stroke(); }
+  ctx.restore();
+}
+/** cinema screen: curved white screen with ink outline, top edge at y */
+export function screen(x, y, w, label = 'SCREEN') {
+  ctx.save(); ctx.beginPath(); ctx.moveTo(x - w / 2, y + 30); ctx.quadraticCurveTo(x, y - 30, x + w / 2, y + 30); ctx.lineTo(x + w / 2, y + 110); ctx.quadraticCurveTo(x, y + 60, x - w / 2, y + 110); ctx.closePath();
+  ctx.fillStyle = C.white; ctx.fill(); ctx.lineWidth = 9; ctx.lineJoin = 'round'; ctx.strokeStyle = C.ink; ctx.stroke();
+  ctx.font = '900 40px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = C.ink; ctx.fillText(label, x, y + 42); ctx.restore();
+}
+/** a long row of n small memory cells centred at (cx, y), spacing gap. o = { val(i), pop(i), hi(i), pos (show position numbers), posHi } */
+export function memStrip(cx, y, n, gap, o = {}) {
+  const x = (i) => cx + (i - (n - 1) / 2) * gap, w = gap - 6;
+  for (let i = 0; i < n; i++) {
+    const s = o.pop ? o.pop(i) : 1; if (s <= 0) continue;
+    const hi = o.hi && o.hi(i);
+    ctx.save(); ctx.translate(x(i), y); ctx.scale(s, s);
+    rr(-w / 2, -55, w, 110, 14); ctx.fillStyle = hi ? C.yellow : C.xnavy; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = C.cyan; ctx.stroke();
+    ctx.font = '900 38px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = hi ? C.ink : C.white; if (o.val) ctx.fillText(String(o.val(i)), 0, 3);
+    if (o.pos) { ctx.font = '800 32px Inter'; ctx.fillStyle = hi ? C.yellow : C.cyan; ctx.fillText(String(i), 0, 92); }
+    ctx.restore();
+  }
+  return x;
+}
