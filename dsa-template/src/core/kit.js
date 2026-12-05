@@ -739,3 +739,52 @@ export function memStrip(cx, y, n, gap, o = {}) {
   }
   return x;
 }
+
+// ═════════════════════════ GROW KIT (dynamic arrays) ═════════════════════════
+/** flat house, front view; (x, y) = bottom centre. w x h = wall size, windows cols x rows. hi = yellow roof */
+export function house(x, y, w, h, cols = 2, rows = 1, hi = false, sc = 1) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc); ctx.lineWidth = 9; ctx.lineJoin = 'round'; ctx.strokeStyle = C.ink;
+  ctx.beginPath(); ctx.moveTo(-w / 2 - 40, -h); ctx.lineTo(0, -h - w * 0.36); ctx.lineTo(w / 2 + 40, -h); ctx.closePath(); ctx.fillStyle = hi ? C.yellow : C.pot; ctx.fill(); ctx.stroke();
+  rr(-w / 2, -h, w, h, 8); ctx.fillStyle = C.white; ctx.fill(); ctx.stroke();
+  const dw = Math.min(90, w * 0.24), dh = 140;
+  rr(-dw / 2, -dh, dw, dh, [18, 18, 0, 0]); ctx.fillStyle = C.shirt; ctx.fill(); ctx.stroke(); circle(dw * 0.25, -dh / 2, 8, C.ink);
+  const cw = w / cols, rh = (h - dh - 20) / rows;
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { const wx = -w / 2 + cw * (c + 0.5), wy = -h + 20 + rh * (r + 0.5); rr(wx - 38, wy - 38, 76, 76, 12); ctx.fillStyle = C.sky; ctx.fill(); ctx.stroke(); line([[wx, wy - 36], [wx, wy + 36]], C.ink, 6); }
+  ctx.restore();
+}
+/** cardboard moving box; (x, y) = centre. 130x110 at s = 1 */
+export function carton(x, y, s, rot = 0) {
+  if (s <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); ctx.lineWidth = 7; ctx.strokeStyle = C.ink;
+  rr(-65, -55, 130, 110, 10); ctx.fillStyle = C.pot; ctx.fill(); ctx.stroke();
+  rr(-65, -55, 130, 30, [10, 10, 0, 0]); ctx.fillStyle = '#E09468'; ctx.fill(); ctx.stroke();
+  rr(-14, -52, 28, 62, 4); ctx.fillStyle = '#FBE7C8'; ctx.fill();
+  ctx.restore();
+}
+/** a memory cell already used by something else: navy cell with red hatching. 150x150 at s = 1 */
+export function takenCell(x, y, s, hot = false) {
+  if (s <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  rr(-75, -75, 150, 150, 22); ctx.fillStyle = '#2A1B2B'; ctx.fill();
+  ctx.save(); rr(-75, -75, 150, 150, 22); ctx.clip(); for (let k = -200; k < 200; k += 48) line([[k, 90], [k + 180, -90]], C.red, 14); ctx.restore();
+  rr(-75, -75, 150, 150, 22); ctx.lineWidth = hot ? 14 : 9; ctx.strokeStyle = C.red; ctx.stroke();
+  ctx.restore();
+}
+/** numbered step card: yellow/white card, number disc on the left, label. w x 170, centred at x, y */
+export function stepCard(x, y, w, n, label, hi = false, sc = 1) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc); ctx.lineWidth = 9; ctx.strokeStyle = C.ink;
+  rr(-w / 2, -85, w, 170, 34); ctx.fillStyle = hi ? C.yellow : C.white; ctx.fill(); ctx.stroke();
+  circle(-w / 2 + 95, 0, 52, C.ink); ctx.textBaseline = 'middle'; ctx.textAlign = 'center'; ctx.font = '900 62px Inter'; ctx.fillStyle = C.white; ctx.fillText(String(n), -w / 2 + 95, 3);
+  ctx.textAlign = 'left'; ctx.font = '900 62px Inter'; ctx.fillStyle = C.ink; ctx.fillText(label, -w / 2 + 185, 3);
+  ctx.restore();
+}
+/** cost-per-add bar chart: bars rise from baseline y. vals = work per add, k bars shown (fractional), bars over `slowAt` are red */
+export function costBars(cx, y, vals, k, unit = 26, gap = 52, slowAt = 1) {
+  const x = (i) => cx + (i - (vals.length - 1) / 2) * gap;
+  line([[x(0) - 40, y], [x(vals.length - 1) + 40, y]], C.ink, 10);
+  vals.forEach((v, i) => { const a = clamp(k - i); if (a <= 0) return; const h = Math.max(8, v * unit * a);
+    rr(x(i) - gap * 0.36, y - h - 6, gap * 0.72, h, 8); ctx.fillStyle = v > slowAt ? C.red : C.shirt; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = C.ink; ctx.stroke(); });
+  return x;
+}
