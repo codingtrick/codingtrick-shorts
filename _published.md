@@ -5,3 +5,4 @@
 2026-12-03 | Lesson 4 | Insert into an array | style inside-out | Array Insertion Explained in 60 Seconds | DSA #4 #shorts | https://www.youtube.com/watch?v=OFRxkgoWfkM
 2026-12-04 | Lesson 5 | Delete from an array | style inside-out | Array Deletion Explained in 60 Seconds | DSA #5 #shorts | https://www.youtube.com/watch?v=UkktF4rsoAM
 2026-12-04 | Lesson 6 | Linear search in an array | style inside-out | Linear Search Explained in 60 Seconds | DSA #6 #shorts | https://www.youtube.com/watch?v=q3NBFbVOpeU
+2026-12-05 | Lesson 7 | 2D arrays (matrix) | style inside-out | 2D Array Explained in 60 Seconds | DSA #7 #shorts | https://www.youtube.com/watch?v=_fOfIJaXlOM

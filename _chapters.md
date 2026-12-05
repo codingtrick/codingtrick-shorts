@@ -11,7 +11,7 @@
 - [x] 3. Insert into an array (DSA #4) https://www.youtube.com/watch?v=OFRxkgoWfkM
 - [x] 4. Delete from an array (DSA #5) https://www.youtube.com/watch?v=UkktF4rsoAM
 - [x] 5. Linear search in an array (DSA #6) https://www.youtube.com/watch?v=q3NBFbVOpeU
-- [ ] 6. 2D arrays (matrix)
+- [x] 6. 2D arrays (matrix) (DSA #7) https://www.youtube.com/watch?v=_fOfIJaXlOM
 - [ ] 7. Dynamic arrays (how they grow)
 
 ## Chapter 2: Big-O and complexity
