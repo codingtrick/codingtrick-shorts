@@ -430,7 +430,7 @@ export function nameList(x, y, s, n = 10, o = {}) {
   ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.globalAlpha = a;
   rr(-210, -h / 2, 420, h, 26); ctx.fillStyle = C.white; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = C.ink; ctx.stroke();
   rr(-210, -h / 2, 420, 70, [26, 26, 0, 0]); ctx.fillStyle = C.shirt; ctx.fill(); ctx.stroke();
-  ctx.font = '900 38px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = C.white; ctx.fillText('CLASS LIST', 0, -h / 2 + 37);
+  ctx.font = '900 38px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = C.white; ctx.fillText(o.title || 'CLASS LIST', 0, -h / 2 + 37);
   for (let i = 0; i < n; i++) {
     const yy = -h / 2 + 100 + i * rowH + rowH / 2 - 10, on = i === o.hi, sc = i === o.scan;
     if (on || sc) { rr(-190, yy - rowH / 2 + 5, 380, rowH - 10, 14); ctx.fillStyle = on ? C.yellow : 'rgba(214,40,57,0.18)'; ctx.fill(); if (sc) { ctx.lineWidth = 6; ctx.strokeStyle = C.red; ctx.stroke(); } }
@@ -589,7 +589,7 @@ export function countCard(x, y, s, val, hi = false, label = 'count') {
   rr(-150, -115, 300, 230, 30); ctx.fillStyle = hi ? C.yellow : C.white; ctx.fill(); ctx.lineWidth = 9; ctx.strokeStyle = C.ink; ctx.stroke();
   rr(-150, -115, 300, 76, [30, 30, 0, 0]); ctx.fillStyle = C.ink; ctx.fill();
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = '900 46px Inter'; ctx.fillStyle = C.white; ctx.fillText(label, 0, -74);
-  ctx.font = '900 120px Inter'; ctx.fillStyle = C.ink; ctx.fillText(String(val), 0, 43);
+  { const vs = String(val); ctx.font = '900 120px Inter'; const fw = ctx.measureText(vs).width, fs = Math.min(120, 120 * 260 / fw); ctx.font = `900 ${fs}px Inter`; ctx.fillStyle = C.ink; ctx.fillText(vs, 0, 43); }
   ctx.restore();
 }
 /** stale (not in use) array cell: a normal box washed out */
