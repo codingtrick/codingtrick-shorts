@@ -788,3 +788,41 @@ export function costBars(cx, y, vals, k, unit = 26, gap = 52, slowAt = 1) {
     rr(x(i) - gap * 0.36, y - h - 6, gap * 0.72, h, 8); ctx.fillStyle = v > slowAt ? C.red : C.shirt; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = C.ink; ctx.stroke(); });
   return x;
 }
+
+// ═════════════════════════ CONSTANT TIME KIT (O(1)) ═════════════════════════
+const SNACKS = [C.pink, C.pot, C.leaf, C.sky];
+/** one snack bag, centred at x, y. 70x84 at s = 1. k = colour index, hi = yellow */
+export function snack(x, y, s, k = 0, hi = false, rot = 0) {
+  if (s <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s);
+  rr(-35, -42, 70, 84, 14); ctx.fillStyle = hi ? C.yellow : SNACKS[k % 4]; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = C.ink; ctx.stroke();
+  rr(-25, -30, 50, 10, 5); ctx.fillStyle = C.white; ctx.fill(); circle(0, 10, 14, C.white);
+  ctx.restore();
+}
+/** vending machine, centred at x, y; 600x820 at s = 1. o = { rows, cols, hi: [r, c] yellow snack, gone (hide the hi snack),
+ *  code: display text, press: lit keypad key index, labels (row letters), drop: 0..1 (hi snack falls into the tray) } */
+export function vending(x, y, s, o = {}) {
+  if (s <= 0) return;
+  const R = o.rows || 3, Cn = o.cols || 4;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineJoin = 'round'; ctx.strokeStyle = C.ink;
+  for (const lx of [-255, 205]) { rr(lx, 400, 50, 40, 8); ctx.fillStyle = C.ink; ctx.fill(); }
+  rr(-300, -410, 600, 820, 40); ctx.fillStyle = C.shirt; ctx.fill(); ctx.lineWidth = 11; ctx.stroke();
+  rr(-270, -378, 370, 600, 22); ctx.fillStyle = C.white; ctx.fill(); ctx.lineWidth = 9; ctx.stroke();
+  const lab = o.labels ? 52 : 14, cw = (356 - lab) / Cn, ch = 580 / R, k = Math.min(1.15, cw / 84, ch / 120);
+  const at = (r, c) => [-270 + lab + cw * (c + 0.5), -368 + ch * (r + 0.5) - 6];
+  for (let r = 0; r < R; r++) {
+    rr(-262, -368 + ch * (r + 1) - Math.min(18, ch * 0.2), 354, Math.min(12, ch * 0.14), 4); ctx.fillStyle = C.shirtShade; ctx.fill();
+    if (o.labels) { ctx.font = '900 40px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = C.ink; ctx.fillText('ABCDEFGHIJ'[r], -240, at(r, 0)[1]); }
+    for (let c = 0; c < Cn; c++) {
+      const hi = o.hi && o.hi[0] === r && o.hi[1] === c; if (hi && ((o.drop || 0) > 0 || o.gone)) continue;
+      snack(...at(r, c), k * (hi ? 1.12 : 1), r + c, hi);
+    }
+  }
+  rr(130, -378, 142, 600, 20); ctx.fillStyle = C.shirtShade; ctx.fill(); ctx.lineWidth = 8; ctx.stroke();
+  rr(144, -356, 114, 92, 14); ctx.fillStyle = C.xnavy; ctx.fill(); ctx.stroke();
+  ctx.font = '900 54px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = C.yellow; ctx.fillText(o.code || '', 201, -308);
+  for (let i = 0; i < 8; i++) { const kx = 171 + (i % 2) * 60, ky = -210 + Math.floor(i / 2) * 66; circle(kx, ky, o.press === i ? 30 : 25, o.press === i ? C.yellow : C.white); ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(kx, ky, o.press === i ? 30 : 25, 0, TAU); ctx.stroke(); ctx.font = '900 28px Inter'; ctx.fillStyle = C.ink; ctx.fillText(['A', '1', 'B', '2', 'C', '3', 'D', '4'][i], kx, ky + 2); }
+  rr(-270, 252, 370, 122, 22); ctx.fillStyle = C.xnavy; ctx.fill(); ctx.lineWidth = 9; ctx.stroke();
+  if (o.hi && (o.drop || 0) > 0) { const a = at(...o.hi), u = clamp(o.drop); snack(lerp(a[0], -85, u), lerp(a[1], 318, u * u), k * 1.12 * lerp(1, 1.15, u), 0, true, u * 1.45); }
+  ctx.restore();
+}
