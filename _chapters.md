@@ -18,7 +18,7 @@
 - long: planned | publish Mon 2026-12-07 18:00 IST
 - [x] 1. Big-O notation (DSA #2) https://www.youtube.com/watch?v=jWTntn0zfr4
 - [x] 2. O(1) constant time (DSA #9) https://www.youtube.com/watch?v=jLgTHfJ2K8U
-- [ ] 3. O(n) linear time
+- [x] 3. O(n) linear time (DSA #10) https://www.youtube.com/watch?v=2eegTEpA7kw
 - [ ] 4. O(n squared) quadratic time
 - [ ] 5. O(log n) logarithmic time
 - [ ] 6. Best, average and worst case

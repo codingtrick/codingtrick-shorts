@@ -8,3 +8,4 @@
 2026-12-05 | Lesson 7 | 2D arrays (matrix) | style inside-out | 2D Array Explained in 60 Seconds | DSA #7 #shorts | https://www.youtube.com/watch?v=_fOfIJaXlOM
 2026-12-05 | Lesson 8 | Dynamic arrays (how they grow) | style inside-out | Dynamic Array Explained in 60 Seconds | DSA #8 #shorts | https://www.youtube.com/watch?v=sJ_Wa3Uabz0
 2026-12-06 | Lesson 9 | O(1) constant time | style inside-out | O(1) Constant Time Explained in 60 Seconds | DSA #9 #shorts | https://www.youtube.com/watch?v=jLgTHfJ2K8U (no long-video link yet)
+2026-12-06 | Lesson 10 | O(n) linear time | style inside-out | O(n) Linear Time Explained in 60 Seconds | DSA #10 #shorts | https://www.youtube.com/watch?v=2eegTEpA7kw (no long-video link yet)
