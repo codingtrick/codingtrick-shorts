@@ -11,3 +11,4 @@
 2026-12-06 | Lesson 10 | O(n) linear time | style inside-out | O(n) Linear Time Explained in 60 Seconds | DSA #10 #shorts | https://www.youtube.com/watch?v=2eegTEpA7kw (no long-video link yet)
 2026-12-07 | Chapter 02 | Big-O and complexity | long video | Big-O Notation Explained: Complete Beginner Guide | DSA Chapter 2 | https://www.youtube.com/watch?v=tvu7VWXD5zY (private, goes public 2026-12-07 18:00 IST)
 2026-12-07 | Lesson 11 | O(n squared) quadratic time | style inside-out | O(n²) Time Explained in 60 Seconds | DSA #11 #shorts | https://www.youtube.com/watch?v=Y1F_wVL_fg4 (no long-video link yet)
+2026-12-07 | Lesson 12 | O(log n) logarithmic time | style inside-out | O(log n) Time Explained in 60 Seconds | DSA #12 #shorts | https://www.youtube.com/watch?v=V40FxM66BGw

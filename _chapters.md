@@ -20,7 +20,7 @@
 - [x] 2. O(1) constant time (DSA #9) https://www.youtube.com/watch?v=jLgTHfJ2K8U
 - [x] 3. O(n) linear time (DSA #10) https://www.youtube.com/watch?v=2eegTEpA7kw
 - [x] 4. O(n squared) quadratic time (DSA #11) https://www.youtube.com/watch?v=Y1F_wVL_fg4
-- [ ] 5. O(log n) logarithmic time
+- [x] 5. O(log n) logarithmic time (DSA #12) https://www.youtube.com/watch?v=V40FxM66BGw
 - [ ] 6. Best, average and worst case
 - [ ] 7. Space complexity
 
