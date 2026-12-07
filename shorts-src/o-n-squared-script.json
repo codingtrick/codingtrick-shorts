@@ -1,0 +1,87 @@
+{
+ "title": "O(n squared) Quadratic Time Explained in 60 Seconds",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "lead": 0.4,
+ "outro": 1.2,
+ "gap": 0.2,
+ "music": "bed",
+ "handle": "@codingtrickes",
+ "sources": [
+  "CLRS, Introduction to Algorithms, ch. 3 (asymptotic notation) and ch. 2 (insertion sort: nested loops give a quadratic running time)",
+  "Wikipedia, 'Time complexity', Quadratic time: O(n^2) usually comes from two nested loops over the input; doubling n multiplies the work by four",
+  "GeeksforGeeks, 'Analysis of Algorithms (Big-O)': nested loops over n items run n x n times",
+  "Python docs, TimeComplexity wiki: 'x in list' is O(n), so using it inside a loop makes the code O(n^2)",
+  "Handshake count between n people is n(n-1)/2: 10 people = 45, 100 people = 4,950 (same example as the Chapter 2 long video). The loop count n x n = 100 for n = 10 differs from this by a constant factor, which Big-O ignores."
+ ],
+ "lines": [
+  {
+   "text": "What is quadratic time, or O of n squared?",
+   "caps": "WHAT IS *QUADRATIC TIME? | O OF N *SQUARED"
+  },
+  {
+   "text": "Picture a class where every student shakes every other student's hand.",
+   "caps": "PICTURE A *CLASS | EVERY STUDENT *SHAKES | EVERY *OTHER HAND"
+  },
+  {
+   "text": "With ten students, that's forty-five handshakes,",
+   "caps": "WITH *TEN STUDENTS | *FORTY-FIVE | HANDSHAKES"
+  },
+  {
+   "text": "but with a hundred students, it's nearly five thousand.",
+   "caps": "BUT WITH A *HUNDRED | NEARLY *FIVE THOUSAND"
+  },
+  {
+   "text": "In code, that usually means a loop inside a loop.",
+   "caps": "IN *CODE | A *LOOP | INSIDE A *LOOP"
+  },
+  {
+   "text": "The outer loop picks each item,",
+   "caps": "THE *OUTER LOOP | PICKS EACH *ITEM"
+  },
+  {
+   "text": "and the inner loop walks through all of them again.",
+   "caps": "THE *INNER LOOP | WALKS THROUGH *ALL | OF THEM *AGAIN"
+  },
+  {
+   "text": "So with ten items, that's ten times ten: one hundred steps.",
+   "caps": "SO WITH *TEN ITEMS | TEN TIMES *TEN | ONE *HUNDRED STEPS"
+  },
+  {
+   "text": "Here's the surprise: double the input, and the work quadruples.",
+   "caps": "HERE'S THE *SURPRISE | *DOUBLE THE INPUT | THE WORK *QUADRUPLES"
+  },
+  {
+   "text": "Ten items become twenty, and one hundred steps become four hundred.",
+   "caps": "TEN BECOMES *TWENTY | ONE HUNDRED *STEPS | BECOMES *FOUR HUNDRED"
+  },
+  {
+   "text": "A common mistake is a hidden loop.",
+   "caps": "A COMMON *MISTAKE | A *HIDDEN LOOP"
+  },
+  {
+   "text": "In Python, checking if a value is in a list scans the whole list,",
+   "caps": "IN *PYTHON | CHECKING IF A VALUE | IS IN A *LIST | SCANS THE *WHOLE LIST"
+  },
+  {
+   "text": "so doing that inside a loop quietly makes your code quadratic.",
+   "caps": "SO DOING THAT *INSIDE | A LOOP *QUIETLY | MAKES YOUR CODE *QUADRATIC"
+  },
+  {
+   "text": "That time grows like n times n,",
+   "caps": "THAT TIME *GROWS | LIKE N TIMES *N"
+  },
+  {
+   "text": "fine for small lists, painfully slow for big ones.",
+   "caps": "FINE FOR *SMALL LISTS | PAINFULLY *SLOW | FOR BIG *ONES"
+  },
+  {
+   "text": "So remember: a loop inside a loop is O of n squared.",
+   "caps": "SO *REMEMBER | A LOOP INSIDE A *LOOP | O OF N *SQUARED"
+  },
+  {
+   "text": "Next time someone asks, just say: a loop inside a loop.",
+   "caps": "NEXT TIME *SOMEONE ASKS | JUST SAY | A *LOOP INSIDE A LOOP"
+  }
+ ]
+}
