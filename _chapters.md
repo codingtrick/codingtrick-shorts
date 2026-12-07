@@ -15,7 +15,7 @@
 - [x] 7. Dynamic arrays (how they grow) (DSA #8) https://www.youtube.com/watch?v=sJ_Wa3Uabz0
 
 ## Chapter 2: Big-O and complexity
-- long: planned | publish Mon 2026-12-07 18:00 IST
+- long: uploaded | https://www.youtube.com/watch?v=tvu7VWXD5zY | goes public Mon 2026-12-07 18:00 IST | title "Big-O Notation Explained: Complete Beginner Guide | DSA Chapter 2"
 - [x] 1. Big-O notation (DSA #2) https://www.youtube.com/watch?v=jWTntn0zfr4
 - [x] 2. O(1) constant time (DSA #9) https://www.youtube.com/watch?v=jLgTHfJ2K8U
 - [x] 3. O(n) linear time (DSA #10) https://www.youtube.com/watch?v=2eegTEpA7kw
