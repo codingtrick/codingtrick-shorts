@@ -127,3 +127,50 @@ export function banner(num, name, lt) {
   circle(L0 + 44, 94, 28, C.yellow); txt(String(num), L0 + 44, 96, 34, C.ink, {});
   txt(name, L0 + 88, 96, 40, C.white, { align: 'left' }); ctx.restore();
 }
+
+// ---------- chapter 2 additions (same flat look) ----------
+/** list card: white rounded card with a coloured number disc and text */
+export function card(text, x, y, n, sc, col = C.shirt, w = 840) {
+  if (sc <= 0) return; ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
+  rr(-w / 2, -54, w, 108, 30); ctx.fillStyle = '#D9D2C3'; ctx.fill();
+  rr(-w / 2, -62, w, 108, 30); ctx.fillStyle = C.white; ctx.fill(); ctx.lineWidth = 7; ctx.strokeStyle = C.ink; ctx.stroke();
+  if (n != null) { circle(-w / 2 + 70, -8, 40, col); txt(String(n), -w / 2 + 70, -5, 46, C.white, {}); }
+  txt(text, -w / 2 + (n != null ? 130 : 40), -8, 44, C.ink, { align: 'left', w: 800 }); ctx.restore();
+}
+/** growth curves: f(u) for u in 0..1 gives height 0..1 (clipped) */
+export const CURVE = {
+  o1: () => 0.08, log: (u) => 0.08 + 0.2 * Math.log2(1 + 15 * u) / 4, n: (u) => 0.08 + 0.5 * u,
+  nlogn: (u) => 0.08 + 0.9 * u * Math.log2(1 + 7 * u) / 3, n2: (u) => 0.08 + 1.3 * u * u, exp: (u) => 0.08 + 1.3 * (Math.pow(2, 8 * u) - 1) / 255,
+};
+export const CCOL = { o1: C.leaf, log: C.cyan, n: C.yellow, nlogn: C.pink, n2: C.red, exp: '#8B3FBF' };
+/** chart frame + growth curves. list: [{ k, col?, label?, p? }] drawn up to progress p (0..1) */
+export function curves(x, y, w, h, list, p = 1) {
+  ctx.save(); rr(x - 30, y - 30, w + 60, h + 100, 30); ctx.fillStyle = C.white; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = C.ink; ctx.stroke();
+  line([[x, y], [x, y + h], [x + w, y + h]], C.ink, 8);
+  txt('steps', x + 4, y - 6, 28, C.ink, { w: 800, align: 'left' }); txt('input size n', x + w, y + h + 40, 28, C.ink, { w: 800, align: 'right' });
+  list.forEach((o) => {
+    const f = CURVE[o.k], pp = clamp(o.p ?? p), pts = [];
+    for (let i = 0; i <= 60 * pp; i++) { const u = i / 60; pts.push([x + u * w, y + h - Math.min(1, f(u)) * h]); }
+    if (pts.length > 1) line(pts, o.col || CCOL[o.k], 12);
+    if (o.label && pp > 0.97) { const e = pts[pts.length - 1]; txt(o.label, Math.min(e[0] + 10, x + w + 10), Math.max(y + 10, Math.min(e[1] - 30, y + h - 20)), 34, o.col || CCOL[o.k], { stroke: true, align: 'right' }); }
+  });
+  ctx.restore();
+}
+/** a labelled horizontal bar: frac of width wmax */
+export function bar(x, y, wmax, h, frac, col, label = '') {
+  const wv = Math.max(h, wmax * clamp(frac)); rr(x, y - h / 2, wv, h, h / 2); ctx.fillStyle = col; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = C.ink; ctx.stroke();
+  if (label) txt(label, x + wv + 20, y, 40, C.ink, { align: 'left' });
+}
+/** phone-shaped rectangle for the Shorts mention */
+export function phone(x, y, s, label, col, a = 1) {
+  if (a <= 0) return; ctx.save(); ctx.translate(x, y); ctx.scale(a * s, a * s);
+  rr(-90, -150, 180, 300, 28); ctx.fillStyle = C.ink; ctx.fill(); rr(-76, -128, 152, 256, 18); ctx.fillStyle = col; ctx.fill();
+  txt('60 s', 0, -50, 52, C.white, {}); txt(label, 0, 30, 34, C.white, {}); ctx.restore();
+}
+/** book with n pages hint */
+export function book(x, y, s, label, a = 1) {
+  if (a <= 0) return; ctx.save(); ctx.translate(x, y); ctx.scale(s * a, s * a);
+  rr(-110, -130, 220, 260, 14); ctx.fillStyle = C.shirt; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = C.ink; ctx.stroke();
+  rr(-90, -112, 190, 224, 8); ctx.fillStyle = C.white; ctx.fill(); line([[-110, -130], [-110, 130]], C.ink, 14);
+  if (label) txt(label, 0, 176, 40, C.ink, { w: 800 }); ctx.restore();
+}

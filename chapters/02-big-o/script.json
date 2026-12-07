@@ -1,0 +1,299 @@
+{
+ "title": "Big-O Notation Explained: Complete Beginner Guide | DSA Chapter 2",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "lead": 0.5,
+ "outro": 1.4,
+ "gap": 0.28,
+ "music": "bed",
+ "handle": "@codingtrickes",
+ "sources": [
+  "CLRS, Introduction to Algorithms, ch. 3 Growth of Functions: asymptotic notation, O-notation as an upper bound",
+  "Wikipedia, Big O notation, Time complexity and Binary search algorithm: log2(1,000,000) is about 20; n(n-1)/2 pairs; dropping constants and lower-order terms",
+  "GeeksforGeeks, Analysis of Algorithms (Big-O Notation) and Space Complexity; Python docs TimeComplexity wiki: 'x in list' is O(n)",
+  "Merge sort is O(n log n); bubble sort is O(n^2); subsets of n items number 2^n (2^30 is 1,073,741,824)"
+ ],
+ "lines": [
+  {
+   "text": "Big-O notation is how programmers describe how fast an algorithm is, and it shows up in almost every coding interview.",
+   "section": "Intro"
+  },
+  {
+   "text": "In the next ten minutes, you'll learn what Big-O really means, and the growth rates you'll meet most often."
+  },
+  {
+   "text": "You'll also learn how to count steps in simple code, what best case and worst case mean, and how to measure the memory an algorithm uses."
+  },
+  {
+   "text": "No experience needed. Let's start with a simple question."
+  },
+  {
+   "text": "Say you wrote two programs that solve the same problem, and you want to know which one is better.",
+   "section": "Why we count steps"
+  },
+  {
+   "text": "You could time them with a stopwatch. But the answer depends on your computer, and on what else is running."
+  },
+  {
+   "text": "So instead of seconds, we count steps: how many simple operations the code does."
+  },
+  {
+   "text": "And the key question is this: what happens to that number when the input gets bigger?"
+  },
+  {
+   "text": "Big-O notation describes how the number of steps grows as the input grows. We call the size of the input n.",
+   "section": "What Big-O means"
+  },
+  {
+   "text": "Think of a delivery driver. One house takes a minute. A hundred houses take much longer,"
+  },
+  {
+   "text": "and how much longer depends on the route."
+  },
+  {
+   "text": "It usually describes the worst case, which is the slowest the algorithm can ever be."
+  },
+  {
+   "text": "We write it as a capital O, followed by a formula in brackets, like O of n."
+  },
+  {
+   "text": "Let's start with the best growth rate: constant time, written O of one.",
+   "section": "Constant time: O of one"
+  },
+  {
+   "text": "Constant means the work does not change, no matter how big the input is."
+  },
+  {
+   "text": "Think of opening the first page of a book. It takes the same effort whether the book has ten pages or ten thousand."
+  },
+  {
+   "text": "In code, reading marks at index three is one step. Checking whether a number is even is one step too."
+  },
+  {
+   "text": "Reading an array element by its index is O of one, because the computer calculates the address directly."
+  },
+  {
+   "text": "Constant does not mean exactly one step. Even ten fixed steps is still O of one."
+  },
+  {
+   "text": "Next is linear time, written O of n. The work grows in a straight line with the input.",
+   "section": "Linear time: O of n"
+  },
+  {
+   "text": "Imagine reading a list of names from the top to find yours. Twice as many names means twice as much reading."
+  },
+  {
+   "text": "In code, a single loop that visits each element once is O of n, for example adding up all the marks in an array."
+  },
+  {
+   "text": "Linear search is another example. In the worst case, you check every single box."
+  },
+  {
+   "text": "Now things get slower. Quadratic time, written O of n squared, usually comes from a loop inside a loop.",
+   "section": "Quadratic time: O of n squared"
+  },
+  {
+   "text": "Picture a class where every student shakes hands with every other student. With ten students that's forty-five handshakes. With a hundred students, it's nearly five thousand."
+  },
+  {
+   "text": "In code, that's a loop over all items, and inside it another loop over all items again. With n equal to ten,"
+  },
+  {
+   "text": "the inner code runs about one hundred times."
+  },
+  {
+   "text": "With n equal to a thousand, it runs about a million times. Doubling the input makes the work four times bigger."
+  },
+  {
+   "text": "So nested loops are a warning sign. When you see one, ask yourself if there's a faster way."
+  },
+  {
+   "text": "Now the opposite: logarithmic time, written O of log n. It is very fast, because it grows incredibly slowly.",
+   "section": "Logarithmic time: O of log n"
+  },
+  {
+   "text": "Think of guessing a number between one and a hundred. If you always guess the middle,"
+  },
+  {
+   "text": "each answer cuts the possibilities in half."
+  },
+  {
+   "text": "Fifty, then twenty-five, then thirteen, and so on. In at most seven guesses, you find it."
+  },
+  {
+   "text": "That is the idea behind binary search: on a sorted array, check the middle, then throw away half."
+  },
+  {
+   "text": "With one thousand items, you need about ten checks. With one million items, only about twenty."
+  },
+  {
+   "text": "When you see a loop where a value is halved or doubled each time, think of log n."
+  },
+  {
+   "text": "Two more rates you will meet. O of n log n sits between linear and quadratic, and good sorting algorithms like merge sort run in this time.",
+   "section": "Other common growth rates"
+  },
+  {
+   "text": "And exponential time, like O of two to the n,"
+  },
+  {
+   "text": "doubles with every extra item. Listing every possible subset of a list is an example."
+  },
+  {
+   "text": "Exponential is so slow that even thirty items means more than a billion steps."
+  },
+  {
+   "text": "Compare them with n equal to one thousand: one step, about ten,"
+  },
+  {
+   "text": "one thousand, about ten thousand, and one million for n squared."
+  },
+  {
+   "text": "So from fastest to slowest: constant, log n, linear, n log n, quadratic, and then exponential."
+  },
+  {
+   "text": "How do you find the Big-O of real code? There are three simple rules.",
+   "section": "How to count steps"
+  },
+  {
+   "text": "Rule one: drop the constants. If a loop does three steps per item, that's three n steps, but we simply say O of n."
+  },
+  {
+   "text": "Rule two: keep only the biggest term. If code does n squared steps plus n steps, we write O of n squared, because for large n the smaller part hardly matters."
+  },
+  {
+   "text": "Rule three: loops one after another add up, but a loop inside a loop multiplies."
+  },
+  {
+   "text": "Let's try it. One loop of n steps, then a nested loop of n times n steps. The total is n plus n squared,"
+  },
+  {
+   "text": "and the biggest term wins: O of n squared."
+  },
+  {
+   "text": "The same algorithm can behave differently on different inputs, so we talk about three cases.",
+   "section": "Best, average and worst case"
+  },
+  {
+   "text": "The best case is the luckiest input. Searching for a value that sits in the very first box takes one step."
+  },
+  {
+   "text": "The worst case is the unluckiest input. The value is last, or missing, so you check all n boxes."
+  },
+  {
+   "text": "The average case is what you'd expect on a typical input. For linear search, that's roughly half of the boxes."
+  },
+  {
+   "text": "Big-O is usually quoted for the worst case, because it gives a guarantee: the algorithm will never be slower than that."
+  },
+  {
+   "text": "Speed is only half the story. Space complexity measures how much extra memory an algorithm needs as the input grows.",
+   "section": "Space complexity"
+  },
+  {
+   "text": "If your code uses just a few variables, like a counter and a total, the extra space is O of one."
+  },
+  {
+   "text": "If it builds a new array as big as the input, like a copy, the extra space is O of n."
+  },
+  {
+   "text": "Now, three mistakes that trip up beginners.",
+   "section": "Three common mistakes"
+  },
+  {
+   "text": "Mistake one: thinking Big-O gives the exact running time. It does not. It describes how the work grows, not how many seconds it takes."
+  },
+  {
+   "text": "Mistake two: missing a hidden loop. In Python, checking whether a value is in a list is O of n,"
+  },
+  {
+   "text": "so doing it inside a loop quietly makes your code quadratic."
+  },
+  {
+   "text": "Mistake three: mixing up the inputs. If a function loops over two lists of sizes n and m,"
+  },
+  {
+   "text": "one after the other, the time is O of n plus m, not just O of n."
+  },
+  {
+   "text": "So where does this matter? Almost everywhere.",
+   "section": "Where Big-O is used"
+  },
+  {
+   "text": "A search engine has to find results among a huge number of pages in a fraction of a second,"
+  },
+  {
+   "text": "so it can't rely on anything slow."
+  },
+  {
+   "text": "And in job interviews, you are often asked: what is the time complexity of your solution?"
+  },
+  {
+   "text": "So what are the strengths of Big-O thinking, and what are its limits?",
+   "section": "Advantages and disadvantages"
+  },
+  {
+   "text": "The big advantage is that you can compare algorithms without running them, and the answer is the same on any computer."
+  },
+  {
+   "text": "The downside is that it ignores constants, so on tiny inputs an O of n squared algorithm can beat an O of n one."
+  },
+  {
+   "text": "It also ignores hardware details. So use Big-O to choose the idea, then measure real code when speed truly matters."
+  },
+  {
+   "text": "Here's a challenge. A loop runs from one to n, and inside it another loop runs from one to n,",
+   "section": "Practice challenge"
+  },
+  {
+   "text": "printing a star. What is the time complexity? Pause the video and think."
+  },
+  {
+   "text": "Here's the answer. The outer loop runs n times,"
+  },
+  {
+   "text": "and each time the inner loop runs n times, so that's n times n steps: O of n squared."
+  },
+  {
+   "text": "One more challenge. You have a sorted list of one million numbers, and you want to know if forty-two is in it. About how many checks do you need at most? Pause and think.",
+   "section": "Second challenge: halving"
+  },
+  {
+   "text": "About twenty. Each check cuts the list in half: a million becomes five hundred thousand,"
+  },
+  {
+   "text": "then two hundred fifty thousand, and so on, until one box is left."
+  },
+  {
+   "text": "So binary search is O of log n,"
+  },
+  {
+   "text": "while checking the boxes one by one could take up to a million steps, which is O of n."
+  },
+  {
+   "text": "Let's recap. Big-O describes how the number of steps grows as the input grows.",
+   "section": "Recap and what's next"
+  },
+  {
+   "text": "From fastest to slowest: O of one, O of log n, O of n,"
+  },
+  {
+   "text": "O of n log n, O of n squared, and O of two to the n."
+  },
+  {
+   "text": "Drop the constants, keep the biggest term, add loops that follow each other, multiply loops inside loops, and remember best, average and worst case, plus space."
+  },
+  {
+   "text": "In the next chapter, we'll look at strings: how text is stored, and how to reverse it and check for palindromes."
+  },
+  {
+   "text": "Our 60-second Shorts cover these ideas one by one,"
+  },
+  {
+   "text": "and more follow this week, like O of n squared and O of log n."
+  },
+  {
+   "text": "If this helped, subscribe, and I'll see you in the next lesson."
+  }
+ ]
+}
