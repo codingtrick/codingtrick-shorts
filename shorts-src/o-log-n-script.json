@@ -1,0 +1,83 @@
+{
+ "title": "O(log n) Logarithmic Time Explained in 60 Seconds",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "lead": 0.4,
+ "outro": 1.2,
+ "gap": 0.2,
+ "music": "bed",
+ "handle": "@codingtrickes",
+ "sources": [
+  "CLRS, Introduction to Algorithms, ch. 2 and 3: binary search halves the remaining range each step, so it runs in O(log n); logarithms in asymptotic analysis",
+  "Wikipedia, 'Binary search algorithm': worst case floor(log2(n)+1) comparisons; requires a sorted array; 1,000,000 items need at most 20 comparisons",
+  "Wikipedia, 'Time complexity', Logarithmic time: O(log n) arises when the problem size is cut by a constant factor each step; doubling n adds one step",
+  "GeeksforGeeks, 'Binary Search': needs a sorted array, O(log n) time",
+  "Arithmetic: 2^7 = 128 >= 100, so seven guesses always suffice for 1 to 100; log2(1,000,000) = 19.93, so at most 20 checks. Simplification: halving ranges are rounded (100, 50, 25, 13...)."
+ ],
+ "lines": [
+  {
+   "text": "What is logarithmic time, or O of log n?",
+   "caps": "WHAT IS *LOGARITHMIC TIME? | O OF *LOG N"
+  },
+  {
+   "text": "Imagine I'm thinking of a number between one and a hundred.",
+   "caps": "IMAGINE I'M *THINKING | OF A *NUMBER | ONE TO A *HUNDRED"
+  },
+  {
+   "text": "You could guess one, two, three, up to a hundred tries.",
+   "caps": "YOU COULD *GUESS | ONE, TWO, *THREE | A *HUNDRED TRIES"
+  },
+  {
+   "text": "But if you always guess the middle, fifty,",
+   "caps": "BUT IF YOU *ALWAYS | GUESS THE *MIDDLE | *FIFTY"
+  },
+  {
+   "text": "and I say higher, you throw away the lower half.",
+   "caps": "AND I SAY *HIGHER | YOU *THROW AWAY | THE LOWER *HALF"
+  },
+  {
+   "text": "Every guess cuts what's left in half: a hundred, fifty, twenty-five, and so on.",
+   "caps": "EVERY GUESS *CUTS | WHAT'S LEFT IN *HALF | A HUNDRED, *FIFTY | *TWENTY-FIVE"
+  },
+  {
+   "text": "In the end, seven guesses are always enough.",
+   "caps": "IN THE *END | *SEVEN GUESSES | ALWAYS *ENOUGH"
+  },
+  {
+   "text": "That halving trick powers binary search on a sorted list.",
+   "caps": "THAT *HALVING TRICK | POWERS *BINARY SEARCH | ON A *SORTED LIST"
+  },
+  {
+   "text": "Here's the surprise: with a million sorted items, you need only about twenty checks,",
+   "caps": "HERE'S THE *SURPRISE | A *MILLION ITEMS | ONLY ABOUT *TWENTY | *CHECKS"
+  },
+  {
+   "text": "while checking one by one could take a million.",
+   "caps": "WHILE ONE BY *ONE | COULD TAKE A *MILLION"
+  },
+  {
+   "text": "Each check halves it: a million, five hundred thousand, two hundred fifty thousand, and so on.",
+   "caps": "EACH CHECK *HALVES IT | A *MILLION | FIVE HUNDRED *THOUSAND | TWO HUNDRED *FIFTY"
+  },
+  {
+   "text": "And if the list doubles, you add just one more check.",
+   "caps": "AND IF IT *DOUBLES | JUST *ONE | MORE *CHECK"
+  },
+  {
+   "text": "A common mistake is forgetting the list must be sorted first.",
+   "caps": "A COMMON *MISTAKE | *FORGETTING THE LIST | MUST BE *SORTED"
+  },
+  {
+   "text": "So remember: halve the problem each step, and that's O of log n.",
+   "caps": "SO *REMEMBER | *HALVE THE PROBLEM | EACH *STEP | O OF *LOG N"
+  },
+  {
+   "text": "So the time grows very slowly, even when the input gets huge.",
+   "caps": "SO IT GROWS *SLOWLY | EVEN WHEN THE *INPUT | GETS *HUGE"
+  },
+  {
+   "text": "Next time someone asks about log n, just say: keep halving.",
+   "caps": "NEXT TIME *SOMEONE ASKS | ABOUT *LOG N | *JUST SAY | KEEP *HALVING"
+  }
+ ]
+}

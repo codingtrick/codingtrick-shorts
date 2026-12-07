@@ -826,3 +826,29 @@ export function vending(x, y, s, o = {}) {
   if (o.hi && (o.drop || 0) > 0) { const a = at(...o.hi), u = clamp(o.drop); snack(lerp(a[0], -85, u), lerp(a[1], 318, u * u), k * 1.12 * lerp(1, 1.15, u), 0, true, u * 1.45); }
   ctx.restore();
 }
+
+// ═════════════════════════ LOGARITHMIC TIME KIT (O(log n)) ═════════════════════════
+/**
+ * range bar for halving: a rounded bar of width w centred at x, y. The ALIVE part (lo..hi, in 0..total units) is yellow,
+ * the thrown-away rest is a washed-out grey. o = { a (alpha), guess (position in 0..total, draws a marker), gl (marker label),
+ *   dead (colour of the thrown part), ends: [leftText, rightText] shown under the bar }
+ */
+export function rangeBar(x, y, w, lo, hi, total = 100, o = {}) {
+  const a = o.a ?? 1; if (a <= 0) return;
+  const x0 = x - w / 2, fx = (v) => x0 + (v / total) * w;
+  ctx.save(); ctx.globalAlpha = a;
+  rr(x0, y - 45, w, 90, 24); ctx.fillStyle = o.dead || '#D9D2C3'; ctx.fill();
+  ctx.save(); rr(x0, y - 45, w, 90, 24); ctx.clip();
+  ctx.fillStyle = C.yellow; ctx.fillRect(fx(lo), y - 45, Math.max(0, fx(hi) - fx(lo)), 90);
+  ctx.fillStyle = 'rgba(255,255,255,0.55)'; ctx.fillRect(fx(lo), y - 38, Math.max(0, fx(hi) - fx(lo)), 12);
+  ctx.restore();
+  rr(x0, y - 45, w, 90, 24); ctx.lineWidth = 9; ctx.strokeStyle = C.ink; ctx.stroke();
+  if (o.ends) { ctx.font = '900 40px Inter'; ctx.textBaseline = 'middle'; ctx.fillStyle = C.ink; ctx.textAlign = 'left'; ctx.fillText(o.ends[0], x0 + 6, y + 82); ctx.textAlign = 'right'; ctx.fillText(o.ends[1], x0 + w - 6, y + 82); }
+  if (o.guess != null) {
+    const gx = fx(o.guess);
+    line([[gx, y - 64], [gx, y + 64]], C.ink, 12);
+    circle(gx, y - 84, 38, C.white); ctx.lineWidth = 8; ctx.strokeStyle = C.ink; ctx.beginPath(); ctx.arc(gx, y - 84, 38, 0, TAU); ctx.stroke();
+    ctx.font = '900 38px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = C.ink; ctx.fillText(o.gl ?? '?', gx, y - 82);
+  }
+  ctx.restore();
+}
