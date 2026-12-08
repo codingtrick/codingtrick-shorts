@@ -1,0 +1,86 @@
+{
+ "title": "Best, Average and Worst Case Explained in 60 Seconds",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "lead": 0.4,
+ "outro": 1.2,
+ "gap": 0.2,
+ "music": "bed",
+ "handle": "@codingtrickes",
+ "sources": [
+  "CLRS, Introduction to Algorithms, ch. 2.2 Analyzing algorithms: best-case, worst-case and average-case running time; worst case is a guarantee",
+  "Wikipedia, 'Linear search' (https://en.wikipedia.org/wiki/Linear_search): best 1 comparison, worst n comparisons (last or absent), average (n+1)/2 when each item is equally likely",
+  "GeeksforGeeks, 'Worst, Average and Best Case Analysis of Algorithms' (https://www.geeksforgeeks.org/?p=17020): linear search best O(1), worst and average O(n)",
+  "Arithmetic: (1+2+3+4+5)/5 = 3. Simplification stated on screen and in speech: the average of three assumes the value is present and every position is equally likely."
+ ],
+ "lines": [
+  {
+   "text": "What are best, average and worst case in code?",
+   "caps": "WHAT ARE *BEST | *AVERAGE | AND *WORST CASE?"
+  },
+  {
+   "text": "Think of hunting for your keys in five drawers.",
+   "caps": "THINK OF *HUNTING | FOR YOUR *KEYS | IN FIVE *DRAWERS"
+  },
+  {
+   "text": "They might be in the first one, or the very last.",
+   "caps": "THEY *MIGHT BE | IN THE *FIRST | OR THE VERY *LAST"
+  },
+  {
+   "text": "Now run a linear search on these five marks, one box at a time.",
+   "caps": "NOW *RUN | A *LINEAR SEARCH | ON THESE *FIVE | MARKS, ONE *BOX | AT A *TIME"
+  },
+  {
+   "text": "Looking for eighty-five? It's first, so just one check.",
+   "caps": "LOOKING FOR *85? | IT'S *FIRST | JUST *ONE CHECK"
+  },
+  {
+   "text": "That's the best case: the luckiest input.",
+   "caps": "*THAT'S THE | *BEST CASE | THE *LUCKIEST INPUT"
+  },
+  {
+   "text": "Looking for ninety? It's last, so five checks.",
+   "caps": "LOOKING FOR *90? | IT'S *LAST | *FIVE CHECKS"
+  },
+  {
+   "text": "A missing value takes five too. That's the worst case.",
+   "caps": "A *MISSING VALUE | TAKES *FIVE TOO | *THAT'S THE | *WORST CASE"
+  },
+  {
+   "text": "The average case is a typical search.",
+   "caps": "THE *AVERAGE CASE | IS A *TYPICAL SEARCH"
+  },
+  {
+   "text": "If it's there, and every box is equally likely, you average three checks.",
+   "caps": "IF IT'S *THERE | AND EVERY *BOX | IS EQUALLY *LIKELY | YOU AVERAGE *THREE"
+  },
+  {
+   "text": "A common mistake: best case does not mean a small list.",
+   "caps": "A COMMON *MISTAKE | *BEST CASE | DOES *NOT MEAN | A *SMALL LIST"
+  },
+  {
+   "text": "With a million boxes, finding the first one still takes one check.",
+   "caps": "WITH A *MILLION | BOXES, *FINDING | THE *FIRST ONE | STILL *TAKES | *ONE CHECK"
+  },
+  {
+   "text": "In Big-O, the best case here is O of one.",
+   "caps": "IN *BIG-O | THE *BEST CASE | *HERE IS | O OF *ONE"
+  },
+  {
+   "text": "The worst is O of n, and so is the average, since half of n still grows with n.",
+   "caps": "THE *WORST IS | O OF *N | AND SO *IS | THE *AVERAGE | SINCE *HALF | OF N *STILL | *GROWS WITH N"
+  },
+  {
+   "text": "We usually quote the worst case, because it's a guarantee.",
+   "caps": "WE USUALLY *QUOTE | THE *WORST CASE | IT'S A *GUARANTEE"
+  },
+  {
+   "text": "So remember: lucky, typical, unlucky.",
+   "caps": "SO *REMEMBER | *LUCKY | *TYPICAL | *UNLUCKY"
+  },
+  {
+   "text": "So, which case are your keys today?",
+   "caps": "SO, WHICH *CASE | ARE YOUR *KEYS | *TODAY?"
+  }
+ ]
+}
