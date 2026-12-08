@@ -12,3 +12,4 @@
 2026-12-07 | Chapter 02 | Big-O and complexity | long video | Big-O Notation Explained: Complete Beginner Guide | DSA Chapter 2 | https://www.youtube.com/watch?v=tvu7VWXD5zY (private, goes public 2026-12-07 18:00 IST)
 2026-12-07 | Lesson 11 | O(n squared) quadratic time | style inside-out | O(n²) Time Explained in 60 Seconds | DSA #11 #shorts | https://www.youtube.com/watch?v=Y1F_wVL_fg4 (no long-video link yet)
 2026-12-07 | Lesson 12 | O(log n) logarithmic time | style inside-out | O(log n) Time Explained in 60 Seconds | DSA #12 #shorts | https://www.youtube.com/watch?v=V40FxM66BGw
+2026-12-08 | Lesson 13 | Best, average and worst case | style inside-out | Best, Average and Worst Case Explained | DSA #13 #shorts | https://www.youtube.com/watch?v=z0TgoaF2a7M
