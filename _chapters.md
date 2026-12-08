@@ -22,7 +22,7 @@
 - [x] 4. O(n squared) quadratic time (DSA #11) https://www.youtube.com/watch?v=Y1F_wVL_fg4
 - [x] 5. O(log n) logarithmic time (DSA #12) https://www.youtube.com/watch?v=V40FxM66BGw
 - [x] 6. Best, average and worst case (DSA #13) https://www.youtube.com/watch?v=z0TgoaF2a7M
-- [ ] 7. Space complexity
+- [x] 7. Space complexity (DSA #14) https://www.youtube.com/watch?v=N-y4fgIJC04
 
 ## Chapter 3: Strings
 - long: planned | publish Thu 2026-12-10 18:00 IST
