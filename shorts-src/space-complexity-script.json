@@ -1,0 +1,82 @@
+{
+ "title": "Space Complexity Explained in 60 Seconds",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "lead": 0.4,
+ "outro": 1.2,
+ "gap": 0.2,
+ "music": "bed",
+ "handle": "@codingtrickes",
+ "sources": [
+  "GeeksforGeeks, 'What does Space Complexity mean?' (https://www.geeksforgeeks.org/?p=9921) and 'Auxiliary Space vs Space Complexity' (https://www.geeksforgeeks.org/what-is-the-difference-between-auxiliary-space-and-space-complexity/): auxiliary space is the extra memory an algorithm uses; strict space complexity also counts the input",
+  "GeeksforGeeks, 'Auxiliary Space with Recursive Functions' (https://www.geeksforgeeks.org/?p=142018): each pending recursive call holds a stack frame, so recursion depth n costs O(n) space",
+  "CLRS, Introduction to Algorithms: asymptotic notation applies to memory use as well as running time; recursion uses the call stack",
+  "Arithmetic: 85+92+78+64+90 = 409. Simplifications: only extra (auxiliary) memory is counted, stated in speech; a number such as the total is treated as taking fixed space; recursion claim limited to most languages (some optimise tail calls)."
+ ],
+ "lines": [
+  {
+   "text": "What is space complexity in programming?",
+   "caps": "WHAT IS *SPACE | *COMPLEXITY | IN *PROGRAMMING?"
+  },
+  {
+   "text": "Think of cooking: your ingredients are the input,",
+   "caps": "THINK OF *COOKING | YOUR *INGREDIENTS | ARE THE *INPUT"
+  },
+  {
+   "text": "and every extra bowl you grab is extra space.",
+   "caps": "AND EVERY *EXTRA | *BOWL YOU GRAB | IS EXTRA *SPACE"
+  },
+  {
+   "text": "Space complexity asks how that extra memory grows as the input grows.",
+   "caps": "SPACE *COMPLEXITY | ASKS *HOW | THAT EXTRA *MEMORY | *GROWS AS | THE *INPUT GROWS"
+  },
+  {
+   "text": "Say you add up these five marks using one total.",
+   "caps": "SAY YOU *ADD UP | THESE *FIVE MARKS | USING ONE *TOTAL"
+  },
+  {
+   "text": "Five marks or five million, it's still one total,",
+   "caps": "*FIVE MARKS | OR FIVE *MILLION | IT'S STILL *ONE TOTAL"
+  },
+  {
+   "text": "so the extra space is O of one.",
+   "caps": "SO THE *EXTRA | SPACE IS | O OF *ONE"
+  },
+  {
+   "text": "Now copy those marks into a new array.",
+   "caps": "NOW *COPY | THOSE *MARKS | INTO A *NEW ARRAY"
+  },
+  {
+   "text": "Five marks need five new boxes, and a million need a million, so that's O of n.",
+   "caps": "FIVE *MARKS | NEED *FIVE | NEW *BOXES | AND A *MILLION | NEED A *MILLION | SO THAT'S | O OF *N"
+  },
+  {
+   "text": "Here we count only extra memory, not the input itself.",
+   "caps": "HERE WE *COUNT | ONLY *EXTRA MEMORY | NOT THE *INPUT"
+  },
+  {
+   "text": "The surprise? Recursion uses memory too.",
+   "caps": "THE *SURPRISE? | *RECURSION | USES *MEMORY TOO"
+  },
+  {
+   "text": "In most languages, every waiting call sits on a stack,",
+   "caps": "IN MOST *LANGUAGES | EVERY *WAITING CALL | SITS ON A *STACK"
+  },
+  {
+   "text": "so n calls deep means O of n space, even without a new array.",
+   "caps": "SO *N CALLS DEEP | MEANS | O OF *N SPACE | EVEN WITHOUT | A *NEW ARRAY"
+  },
+  {
+   "text": "As for time, adding and copying both visit every mark: O of n.",
+   "caps": "AS FOR *TIME | *ADDING AND COPYING | BOTH *VISIT | EVERY *MARK | O OF *N"
+  },
+  {
+   "text": "Remember: time counts steps, space counts extra memory.",
+   "caps": "*REMEMBER | TIME COUNTS *STEPS | SPACE COUNTS | EXTRA *MEMORY"
+  },
+  {
+   "text": "So, how much room does your code really need?",
+   "caps": "SO, HOW MUCH *ROOM | DOES YOUR *CODE | REALLY *NEED?"
+  }
+ ]
+}

@@ -852,3 +852,47 @@ export function rangeBar(x, y, w, lo, hi, total = 100, o = {}) {
   }
   ctx.restore();
 }
+
+// ═════════════════════════ SPACE KIT (space complexity) ═════════════════════════
+/** mixing bowl, front view, rim centre at (x, y). 220x130 at s = 1. hi = yellow */
+export function bowl(x, y, s, hi = false) {
+  if (s <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineWidth = 8; ctx.strokeStyle = C.ink; ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.moveTo(-110, 0); ctx.bezierCurveTo(-100, 130, -50, 130, 0, 130); ctx.bezierCurveTo(50, 130, 100, 130, 110, 0); ctx.closePath();
+  ctx.fillStyle = hi ? C.yellow : C.white; ctx.fill(); ctx.stroke();
+  ell(0, 0, 110, 24, hi ? '#E0B520' : '#D9D2C3'); ctx.beginPath(); ctx.ellipse(0, 0, 110, 24, 0, 0, TAU); ctx.stroke();
+  rr(-62, 58, 124, 18, 9); ctx.fillStyle = C.shirt; ctx.fill();
+  ctx.restore();
+}
+/** simple vegetable ingredient: k 0 = tomato, 1 = carrot, 2 = onion. (x, y) = bottom centre */
+export function veg(x, y, s, k = 0) {
+  if (s <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineWidth = 8; ctx.strokeStyle = C.ink; ctx.lineJoin = 'round';
+  if (k === 1) {
+    for (const r of [-0.5, 0, 0.5]) ell(Math.sin(r) * 40, -178, 14, 38, C.leaf, r);
+    ctx.beginPath(); ctx.moveTo(-42, -140); ctx.quadraticCurveTo(0, -165, 42, -140); ctx.lineTo(6, -2); ctx.quadraticCurveTo(0, 6, -6, -2); ctx.closePath(); ctx.fillStyle = C.pot; ctx.fill(); ctx.stroke();
+  } else {
+    ctx.beginPath(); ctx.ellipse(0, -68, 76, 68, 0, 0, TAU); ctx.fillStyle = k === 0 ? C.red : C.pinkLight; ctx.fill(); ctx.stroke();
+    ell(-28, -94, 18, 11, C.white, -0.5);
+    if (k === 0) for (const r of [-0.9, 0, 0.9]) ell(Math.sin(r) * 22, -138, 9, 24, C.leaf, r); else line([[0, -136], [10, -170]], C.leaf, 14);
+  }
+  ctx.restore();
+}
+/** kitchen counter: top edge at y, w wide, centred at x. plain = no door handles (room for a label) */
+export function counter(x, y, w, plain = false) {
+  ctx.save(); ctx.lineWidth = 8; ctx.strokeStyle = C.ink;
+  rr(x - w / 2 + 30, y + 40, w - 60, 190, 18); ctx.fillStyle = C.floor; ctx.fill(); ctx.stroke();
+  if (!plain) { line([[x, y + 70], [x, y + 200]], C.ink, 8); circle(x - 40, y + 130, 13, C.ink); circle(x + 40, y + 130, 13, C.ink); }
+  rr(x - w / 2, y, w, 46, 16); ctx.fillStyle = C.pot; ctx.fill(); ctx.stroke();
+  ctx.restore();
+}
+/** one call-stack frame (memory view): cyan outline slab with a label; hi = yellow (the active call). w x 112, centred */
+export function stackFrame(x, y, w, label, hi = false, sc = 1, empty = false) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
+  if (empty) { rr(-w / 2, -56, w, 112, 24); ctx.setLineDash([22, 16]); ctx.lineWidth = 6; ctx.strokeStyle = C.cyan; ctx.globalAlpha = 0.6; ctx.stroke(); ctx.restore(); return; }
+  rr(-w / 2, -48, w, 112, 24); ctx.fillStyle = hi ? '#E0B520' : '#06131F'; ctx.fill();
+  rr(-w / 2, -56, w, 112, 24); ctx.fillStyle = hi ? C.yellow : C.xnavy; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = C.cyan; ctx.stroke();
+  ctx.font = '900 50px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = hi ? C.ink : C.white; ctx.fillText(label, 0, 3);
+  ctx.restore();
+}
