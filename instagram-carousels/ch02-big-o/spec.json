@@ -1,0 +1,9 @@
+{"tag":"DSA CHEAT SHEET","title":"BIG-O","subtitle":"time complexity in 1 minute",
+"slides":[
+{"heading":"What is Big-O?","color":"yellow","body":["How your code's work grows as the input grows","Not seconds: steps","We usually look at the worst case"]},
+{"heading":"O(1) constant","color":"green","body":["Same work for 10 or 10 million items","Example: read arr[3]"],"code":"x = arr[3]   # one jump"},
+{"heading":"O(log n) logarithmic","color":"cyan","body":["Cut the problem in half every step","1 million sorted items ≈ 20 checks"],"code":"binary_search(arr, 78)"},
+{"heading":"O(n) linear","color":"yellow","body":["Double the input, double the work","Example: check every item once"],"code":"for x in arr:\n    if x == 78: ..."},
+{"heading":"O(n²) quadratic","color":"red","body":["A loop inside a loop","1,000 items → 1,000,000 steps"],"code":"for a in arr:\n    for b in arr: ..."},
+{"heading":"Fast → slow","color":"white","body":["O(1)  <  O(log n)  <  O(n)  <  O(n²)","Pick the lowest one that solves the problem"]}],
+"question":"What's the Big-O of finding the biggest number in an array?"}
