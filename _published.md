@@ -14,3 +14,4 @@
 2026-12-07 | Lesson 12 | O(log n) logarithmic time | style inside-out | O(log n) Time Explained in 60 Seconds | DSA #12 #shorts | https://www.youtube.com/watch?v=V40FxM66BGw
 2026-12-08 | Lesson 13 | Best, average and worst case | style inside-out | Best, Average and Worst Case Explained | DSA #13 #shorts | https://www.youtube.com/watch?v=z0TgoaF2a7M
 2026-12-08 | Lesson 14 | Space complexity | style inside-out | Space Complexity Explained in 60 Seconds | DSA #14 #shorts | https://www.youtube.com/watch?v=N-y4fgIJC04
+2026-12-09 | Lesson 15 | What is a string | style inside-out | What Is a String? Explained in 60 Seconds | DSA #15 #shorts | https://www.youtube.com/watch?v=xCLPalXDA4g (no long-video link yet)
