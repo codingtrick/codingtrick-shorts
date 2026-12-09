@@ -1,0 +1,34 @@
+{
+ "title": "How to Reverse a String Explained in 60 Seconds",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "lead": 0.4,
+ "outro": 1.2,
+ "gap": 0.2,
+ "music": "bed",
+ "handle": "@codingtrickes",
+ "sources": [
+  "GeeksforGeeks, 'Program to Reverse a String using Pointers' and 'String Reverse in C/C++/Java/Python/JavaScript': swap the first and last characters, then move inward until the pointers meet; one pass, O(n) time",
+  "Interview/LeetCode 344 'Reverse String': two-pointer in-place swap on a character array is O(n) time and O(1) extra space; the middle element of an odd-length array stays in place",
+  "Python docs (str is an immutable sequence), Java docs (String objects are constant), MDN (JavaScript strings are immutable primitives): strings cannot be changed in place, so reversing builds a new string or works on a copied list/array of characters",
+  "Worked example: hello -> swap h,o -> oellh -> swap e,l -> olleh; middle l stays. Simplification: examples use simple single-letter characters; the immutability claim is about Python, Java and JavaScript, not C-style character arrays"
+ ],
+ "lines": [
+  { "text": "How do you reverse a string in programming?", "caps": "HOW DO YOU *REVERSE | A *STRING | IN *PROGRAMMING?" },
+  { "text": "Picture five kids on a bench, spelling the word hello.", "caps": "PICTURE FIVE *KIDS | ON A *BENCH | SPELLING *HELLO" },
+  { "text": "To flip the line, the two kids at the ends swap seats,", "caps": "TO *FLIP THE LINE | THE TWO AT THE *ENDS | SWAP *SEATS" },
+  { "text": "then the next pair swaps, working toward the middle.", "caps": "THEN THE *NEXT PAIR | WORKING TOWARD | THE *MIDDLE" },
+  { "text": "In code, two pointers do this job.", "caps": "IN *CODE | TWO *POINTERS | DO THIS *JOB" },
+  { "text": "Left starts at index zero, and right starts at index four.", "caps": "*LEFT STARTS | AT INDEX *ZERO | RIGHT AT INDEX *FOUR" },
+  { "text": "Swap h and o, then move both pointers one step inward.", "caps": "*SWAP H AND O | THEN MOVE *INWARD" },
+  { "text": "Swap e and l, and now the word reads olleh.", "caps": "*SWAP E AND L | NOW IT READS *OLLEH" },
+  { "text": "The middle letter has no partner, so it just stays,", "caps": "THE *MIDDLE LETTER | HAS NO *PARTNER | SO IT *STAYS" },
+  { "text": "and we stop as soon as left meets right.", "caps": "WE *STOP | AS SOON AS | LEFT *MEETS RIGHT" },
+  { "text": "Common mistake: looping over every pair swaps each one twice, and you get hello back.", "caps": "COMMON *MISTAKE | EVERY PAIR *TWICE | YOU GET *HELLO BACK" },
+  { "text": "Another catch: in Python, Java and JavaScript, strings can't change in place,", "caps": "ANOTHER *CATCH | IN *PYTHON | JAVA AND *JAVASCRIPT | STRINGS CAN'T *CHANGE" },
+  { "text": "so copy the letters into a list, swap there, and join them back.", "caps": "SO *COPY THE LETTERS | SWAP IN A *LIST | AND *JOIN THEM BACK" },
+  { "text": "Each letter is touched once, so the time is O of n.", "caps": "EACH LETTER *ONCE | SO THE TIME IS | O OF *N" },
+  { "text": "Remember: swap the ends, move inward, stop at the middle.", "caps": "*REMEMBER | SWAP THE *ENDS | MOVE *INWARD | STOP AT THE *MIDDLE" },
+  { "text": "So, how do you reverse a string? Start from both ends.", "caps": "HOW DO YOU *REVERSE | A *STRING | START FROM *BOTH ENDS" }
+ ]
+}

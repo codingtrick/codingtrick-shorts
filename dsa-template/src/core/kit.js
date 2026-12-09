@@ -87,11 +87,11 @@ export function redX(x, y, s, a = 1) {
   ctx.restore();
 }
 /** flat red arrow pointing along ang (radians). len in px */
-export function arrow(x, y, len, ang = 0, a = 1) {
+export function arrow(x, y, len, ang = 0, a = 1, col = C.red) {
   if (a <= 0) return;
   ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.globalAlpha = a;
   ctx.beginPath(); ctx.moveTo(-len / 2, -28); ctx.lineTo(len / 2 - 110, -28); ctx.lineTo(len / 2 - 110, -80); ctx.lineTo(len / 2, 0);
-  ctx.lineTo(len / 2 - 110, 80); ctx.lineTo(len / 2 - 110, 28); ctx.lineTo(-len / 2, 28); ctx.closePath(); ctx.fillStyle = C.red; ctx.fill();
+  ctx.lineTo(len / 2 - 110, 80); ctx.lineTo(len / 2 - 110, 28); ctx.lineTo(-len / 2, 28); ctx.closePath(); ctx.fillStyle = col; ctx.fill(); if (col !== C.red) { ctx.lineWidth = 8; ctx.strokeStyle = C.ink; ctx.lineJoin = 'round'; ctx.stroke(); }
   ctx.restore();
 }
 /** red warning triangle with "!" */
@@ -912,5 +912,16 @@ export function bead(x, y, s, letter, hi = false) {
   ctx.beginPath(); ctx.arc(0, 0, 85, 0, TAU); ctx.stroke();
   ell(-34, -46, 20, 11, hi ? '#FFE680' : '#FFFFFF', -0.6);
   ctx.font = '900 100px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = C.ink; ctx.fillText(letter, 0, 6);
+  ctx.restore();
+}
+
+// ═════════════════════════ POINTER KIT (two pointers) ═════════════════════════
+/** pointer marker above a cell: label pill on top, flat triangle pointing down to the cell (tip at y + 70). col = triangle colour */
+export function ptr(x, y, label, sc = 1, col = C.yellow, fg = C.ink) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
+  ctx.beginPath(); ctx.moveTo(-46, 8); ctx.lineTo(46, 8); ctx.lineTo(0, 78); ctx.closePath();
+  ctx.fillStyle = col; ctx.fill(); ctx.lineWidth = 9; ctx.strokeStyle = C.ink; ctx.lineJoin = 'round'; ctx.stroke();
+  pill(label, 0, -44, 52, C.ink, col === C.yellow ? C.yellow : C.white, 1);
   ctx.restore();
 }
