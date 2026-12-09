@@ -1,0 +1,183 @@
+{
+ "title": "React Components for Beginners: Button, Props, Card and Lists | React in 5 Minutes #1",
+ "voice": "am_fenrir",
+ "speed": 0.95,
+ "lead": 0.5,
+ "outro": 1.6,
+ "gap": 0.45,
+ "music": "bed",
+ "handle": "@codingtrickes",
+ "sources": [
+  "react.dev: Your First Component; Writing Markup with JSX; Passing Props to a Component; Rendering Lists (keys); Importing and Exporting Components",
+  "vite.dev Getting Started"
+ ],
+ "lines": [
+  {
+   "text": "Every React app you've ever used, from Instagram to Netflix, is built from small pieces.",
+   "section": "Intro"
+  },
+  {
+   "text": "And those pieces? They're called components."
+  },
+  {
+   "text": "Today, you'll build three things. A button you can reuse anywhere. A product card. And a full list of products, from just a few lines of code."
+  },
+  {
+   "text": "No experience needed. Just a little HTML. So, let's build it."
+  },
+  {
+   "text": "First, make sure Node is installed on your computer.",
+   "section": "Setup"
+  },
+  {
+   "text": "Then open a terminal, and type: NPM create veet. When it asks for a framework, pick React.",
+   "caps": "THEN OPEN A *TERMINAL | AND TYPE | *NPM CREATE VITE | WHEN IT ASKS | FOR A *FRAMEWORK | PICK *REACT"
+  },
+  {
+   "text": "Now run NPM install, and then NPM run dev. Your app opens in the browser.",
+   "caps": "NOW RUN | *NPM INSTALL | AND THEN | NPM RUN *DEV | YOUR APP *OPENS | IN THE BROWSER"
+  },
+  {
+   "text": "Look at any shopping website. You'll see the same pieces again and again.",
+   "section": "What is a component"
+  },
+  {
+   "text": "Buttons. Product cards. Menus. Same shape, different content."
+  },
+  {
+   "text": "In plain HTML, you'd copy and paste that code every single time. And to change it, you'd fix every copy by hand."
+  },
+  {
+   "text": "A component fixes this. You write it once, give it a name, and reuse it anywhere."
+  },
+  {
+   "text": "Think of a cookie cutter. One cutter, as many cookies as you want."
+  },
+  {
+   "text": "In React, a component is just a JavaScript function.",
+   "section": "Your first component"
+  },
+  {
+   "text": "Create a new file called Button dot JSX, and write a function named Button. Notice the capital B.",
+   "caps": "CREATE A *NEW FILE | CALLED *BUTTON.JSX | AND WRITE A *FUNCTION | NAMED BUTTON | NOTICE THE | *CAPITAL B"
+  },
+  {
+   "text": "Inside, we return what should appear on the screen. A button tag that says, Click me."
+  },
+  {
+   "text": "This HTML looking code? It's called JSX. React turns it into real HTML for the browser.",
+   "caps": "THIS *HTML LOOKING CODE? | IT'S CALLED *JSX | REACT TURNS IT | INTO *REAL HTML | FOR THE BROWSER"
+  },
+  {
+   "text": "Finally, export the function, so other files can use it."
+  },
+  {
+   "text": "Now open App dot JSX. This is the main component of your app.",
+   "section": "Use it in your app",
+   "caps": "NOW OPEN *APP.JSX | THIS IS THE | *MAIN COMPONENT | OF YOUR APP"
+  },
+  {
+   "text": "At the top, import Button from the file we just made."
+  },
+  {
+   "text": "Then use it just like an HTML tag. Capital B, and a slash at the end."
+  },
+  {
+   "text": "Save, and there it is in the browser. Your first component."
+  },
+  {
+   "text": "Copy that line two more times, and you get three buttons. One component, used three times."
+  },
+  {
+   "text": "But there's a problem. Every button says the same thing: Click me.",
+   "section": "Props"
+  },
+  {
+   "text": "This is where props come in. Props are like arguments you pass to a function."
+  },
+  {
+   "text": "In Button dot JSX, we take two props: text, and color.",
+   "caps": "IN *BUTTON.JSX | WE TAKE | TWO *PROPS | *TEXT | AND *COLOR"
+  },
+  {
+   "text": "Inside the JSX, we put text in curly braces. Curly braces mean: run this as JavaScript."
+  },
+  {
+   "text": "And we set the background to the color prop, using a style object. That's why you see double curly braces."
+  },
+  {
+   "text": "Now in App, we pass different props to each button. Buy now, in light green. Cancel, in salmon. Sign up, in sky blue."
+  },
+  {
+   "text": "Same component, three different buttons. That's the power of props."
+  },
+  {
+   "text": "Now let's build something bigger. A product card.",
+   "section": "Product card"
+  },
+  {
+   "text": "Create Product Card dot JSX. It takes two props: a name, and a price.",
+   "caps": "CREATE | *PRODUCTCARD.JSX | IT TAKES | TWO PROPS | A *NAME | AND A *PRICE"
+  },
+  {
+   "text": "It returns a div, with the name in a heading, and the price below it."
+  },
+  {
+   "text": "And here's the cool part. Inside the card, we use our Button component. Components can live inside other components."
+  },
+  {
+   "text": "A tiny bit of CSS for the border, and our card is ready."
+  },
+  {
+   "text": "But a real shop has many products. Writing every card by hand would be slow.",
+   "section": "Lists with map"
+  },
+  {
+   "text": "So, let's keep our products in an array. Each one has an id, a name, and a price."
+  },
+  {
+   "text": "Then, inside App, we call products dot map.",
+   "caps": "THEN | INSIDE *APP | WE CALL | *PRODUCTS.MAP"
+  },
+  {
+   "text": "Map goes through the array, and for each product, it returns a Product Card."
+  },
+  {
+   "text": "We also give each card a key, using the product's id. React uses the key to keep track of every item in a list."
+  },
+  {
+   "text": "Save it, and boom. Three product cards, from one array. Add a fourth product, and a fourth card appears."
+  },
+  {
+   "text": "Before we finish, four mistakes almost every beginner makes.",
+   "section": "Common mistakes"
+  },
+  {
+   "text": "One. Component names must start with a capital letter. Lowercase button is just a plain HTML button."
+  },
+  {
+   "text": "Two. A component must return one parent element. Wrap sibling tags in a div, or an empty fragment."
+  },
+  {
+   "text": "Three. In JSX, write class name, not class. Class is a reserved word in JavaScript.",
+   "caps": "THREE | IN JSX | WRITE *CLASSNAME | NOT *CLASS | CLASS IS A | *RESERVED WORD | IN JAVASCRIPT"
+  },
+  {
+   "text": "Four. When you use map, don't forget the key. Without it, React shows a warning in the console."
+  },
+  {
+   "text": "Let's recap. A component is a function that returns JSX.",
+   "section": "Recap"
+  },
+  {
+   "text": "Props let one component show different data. And map turns an array into a list of components."
+  },
+  {
+   "text": "In the next episode, we'll make things interactive, with use State. A counter, a like button, and a dark mode switch.",
+   "caps": "IN THE *NEXT EPISODE | WE'LL MAKE THINGS | *INTERACTIVE | WITH *USESTATE | A *COUNTER | A LIKE BUTTON | AND A *DARK MODE SWITCH"
+  },
+  {
+   "text": "Subscribe so you don't miss it. See you there."
+  }
+ ]
+}
