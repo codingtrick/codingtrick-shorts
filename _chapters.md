@@ -27,7 +27,7 @@
 ## Chapter 3: Strings
 - long: planned | publish Thu 2026-12-10 18:00 IST
 - [x] 1. What is a string (DSA #15) https://www.youtube.com/watch?v=xCLPalXDA4g
-- [ ] 2. Reverse a string
+- [x] 2. Reverse a string (DSA #16) https://www.youtube.com/watch?v=HafCei-_Hno
 - [ ] 3. Palindrome check
 - [ ] 4. Anagram check
 - [ ] 5. Count characters with a frequency table
