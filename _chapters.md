@@ -65,4 +65,4 @@
 - [ ] 7. Why hash lookup is O(1)
 
 ## Later chapters (plan when reached, in this order)
-7 Recursion; 8 Searching (linear and binary); 9 Two pointers and sliding window; 10 Sorting basics (bubble, selection, insertion); 11 Merge sort and quick sort; 12 Trees and binary trees; 13 Binary search trees; 14 Heaps; 15 Graphs and BFS/DFS; 16 Dynamic programming.
+7 Recursion; 8 Searching (linear and binary); 9 Two pointers and sliding window; 10 Sorting basics (bubble, selection, insertion); 11 Merge sort and quick sort; 12 Trees and binary trees; 13 Binary search trees; 14 Heaps; 15 Graphs and BFS/DFS; 16 Dynamic programming; 17 Prefix sums and bit manipulation; 18 Tries and balanced trees (trie, AVL idea, segment tree intro); 19 Topological sort and shortest paths (Dijkstra, Bellman-Ford); 20 Union-Find and minimum spanning trees (Kruskal, Prim); 21 Greedy algorithms; 22 Backtracking; 23 Dynamic programming problems (memoization vs tabulation, knapsack, LCS, Kadane's algorithm); 24 Top interview patterns (monotonic stack, matrix traversal, LRU cache, two sum, valid parentheses).
