@@ -16,3 +16,4 @@
 2026-12-08 | Lesson 14 | Space complexity | style inside-out | Space Complexity Explained in 60 Seconds | DSA #14 #shorts | https://www.youtube.com/watch?v=N-y4fgIJC04
 2026-12-09 | Lesson 15 | What is a string | style inside-out | What Is a String? Explained in 60 Seconds | DSA #15 #shorts | https://www.youtube.com/watch?v=xCLPalXDA4g (no long-video link yet)
 2026-12-09 | Lesson 16 | Reverse a string | style inside-out | Reverse a String Explained in 60 Seconds | DSA #16 #shorts | https://www.youtube.com/watch?v=HafCei-_Hno (no long-video link yet)
+2026-12-09 | React Ep 1 | Components + Props + ProductCard + lists with map | long video (4:27) | React Components for Beginners: Props, Cards and Lists | React in 5 Minutes #1 | https://www.youtube.com/watch?v=ugnPFmUVbko (private, goes public 2026-12-11 18:00 IST; playlist PLL5HDdnllji4)

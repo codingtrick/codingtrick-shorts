@@ -1,4 +1,5 @@
 # React in 5 Minutes (Coding Trick)
 Long videos (under ~5 min, 16:9), posted Tue and Fri 18:00 IST. Each episode folder holds the video project (script.json, src/, tools/; render with node tools/capture.mjs, voice with tools/voice_fix.py, voice am_fenrir x0.95) and `code/` with the code shown in the video.
-- ep01-components-props-lists: Components + Props + ProductCard + lists with map
+- ep01-components-props-lists: Components + Props + ProductCard + lists with map | https://www.youtube.com/watch?v=ugnPFmUVbko | public Fri 2026-12-11 18:00 IST
+Playlist: https://www.youtube.com/playlist?list=PLL5HDdnllji4
 - ep02 (planned): useState: counter, like button, dark mode
