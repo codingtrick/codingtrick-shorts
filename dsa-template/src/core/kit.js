@@ -896,3 +896,21 @@ export function stackFrame(x, y, w, label, hi = false, sc = 1, empty = false) {
   ctx.font = '900 50px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = hi ? C.ink : C.white; ctx.fillText(label, 0, 3);
   ctx.restore();
 }
+
+// ═════════════════════════ STRING KIT (what is a string) ═════════════════════════
+/** bracelet thread: a gentle sag from (x0, y) to (x1, y), with a knot at each end */
+export function thread(x0, x1, y, sag = 40) {
+  ctx.save(); ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x0, y - sag); ctx.quadraticCurveTo((x0 + x1) / 2, y + sag, x1, y - sag);
+  ctx.strokeStyle = C.ink; ctx.lineWidth = 14; ctx.stroke(); ctx.restore();
+  circle(x0, y - sag, 18, C.ink); circle(x1, y - sag, 18, C.ink);
+}
+/** letter bead, centred at (x, y). 170 round at s = 1. hi = yellow */
+export function bead(x, y, s, letter, hi = false) {
+  if (s <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineWidth = 9; ctx.strokeStyle = C.ink;
+  circle(0, 8, 85, hi ? '#E0B520' : '#D9D2C3'); circle(0, 0, 85, hi ? C.yellow : C.white);
+  ctx.beginPath(); ctx.arc(0, 0, 85, 0, TAU); ctx.stroke();
+  ell(-34, -46, 20, 11, hi ? '#FFE680' : '#FFFFFF', -0.6);
+  ctx.font = '900 100px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = C.ink; ctx.fillText(letter, 0, 6);
+  ctx.restore();
+}

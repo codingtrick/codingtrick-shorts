@@ -1,0 +1,86 @@
+{
+ "title": "What Is a String? Explained in 60 Seconds",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "lead": 0.4,
+ "outro": 1.2,
+ "gap": 0.2,
+ "music": "bed",
+ "handle": "@codingtrickes",
+ "sources": [
+  "Wikipedia, 'String (computer science)': a string is a sequence of characters, commonly implemented as an array of bytes or code units; some strings store their length, others use a terminator",
+  "GNU C Library manual, 'Representation of Strings' (https://www.gnu.org/s/hello/manual/libc/Representation-of-Strings.html): a C string is an array of bytes ending with a null byte, so it needs one byte more than its length; length is found by looking for the null",
+  "Wikipedia, 'Null-terminated string' (https://en.wikipedia.org/wiki/Null-terminated_string): finding the length is O(n); a missing terminator leads code to read past the buffer",
+  "Simplifications, said in speech or stated here: the terminator claim is for classic C; constant-time access by index is for simple single-byte letters (variable-width encodings such as UTF-8 differ)"
+ ],
+ "lines": [
+  {
+   "text": "What is a string in programming?",
+   "caps": "WHAT IS A *STRING | IN *PROGRAMMING?"
+  },
+  {
+   "text": "Think of a name bracelet, with letter beads on one thread,",
+   "caps": "THINK OF A | NAME *BRACELET | WITH LETTER *BEADS | ON ONE *THREAD"
+  },
+  {
+   "text": "where changing the order changes the name.",
+   "caps": "WHERE *CHANGING | THE *ORDER | CHANGES THE *NAME"
+  },
+  {
+   "text": "A string is the same idea: characters kept in order.",
+   "caps": "A *STRING IS | THE SAME *IDEA | *CHARACTERS | KEPT IN *ORDER"
+  },
+  {
+   "text": "Take the word hello, stored like an array of five boxes.",
+   "caps": "TAKE THE WORD | *HELLO | STORED LIKE | AN *ARRAY | OF FIVE *BOXES"
+  },
+  {
+   "text": "H sits at index zero, and O at index four.",
+   "caps": "*H SITS AT | INDEX *ZERO | AND *O | AT INDEX *FOUR"
+  },
+  {
+   "text": "Spaces, digits and symbols are characters too.",
+   "caps": "*SPACES | DIGITS AND *SYMBOLS | ARE *CHARACTERS TOO"
+  },
+  {
+   "text": "Even forty two, inside quotes, is text and not a number.",
+   "caps": "EVEN *42 | INSIDE *QUOTES | IS *TEXT | AND NOT | A *NUMBER"
+  },
+  {
+   "text": "Now the surprise: in classic C, hello needs six boxes.",
+   "caps": "NOW THE *SURPRISE | IN CLASSIC *C | HELLO NEEDS | SIX *BOXES"
+  },
+  {
+   "text": "A hidden null character at the end marks where it stops.",
+   "caps": "A HIDDEN *NULL | CHARACTER | AT THE *END | MARKS WHERE | IT *STOPS"
+  },
+  {
+   "text": "Forget its box, and C may read into other memory.",
+   "caps": "*FORGET ITS BOX | AND C MAY *READ | INTO OTHER *MEMORY"
+  },
+  {
+   "text": "Reading one simple letter by index is instant: O of one.",
+   "caps": "READING ONE | SIMPLE *LETTER | BY *INDEX | IS *INSTANT | O OF *ONE"
+  },
+  {
+   "text": "But C finds the length by counting up to that marker,",
+   "caps": "BUT C FINDS | THE *LENGTH | BY *COUNTING | UP TO THAT *MARKER"
+  },
+  {
+   "text": "so a longer string takes longer: O of n.",
+   "caps": "SO A *LONGER STRING | TAKES *LONGER | O OF *N"
+  },
+  {
+   "text": "Many other languages save the length, so they can skip that count.",
+   "caps": "MANY OTHER | *LANGUAGES | SAVE THE *LENGTH | SO THEY CAN | *SKIP THAT COUNT"
+  },
+  {
+   "text": "Remember: a string is just a row of characters, kept in order.",
+   "caps": "*REMEMBER | A STRING IS | JUST A *ROW | OF *CHARACTERS | KEPT IN *ORDER"
+  },
+  {
+   "text": "So when you type your name, what is that, really?",
+   "caps": "SO WHEN YOU *TYPE | YOUR *NAME | WHAT IS THAT | *REALLY?"
+  }
+ ]
+}
