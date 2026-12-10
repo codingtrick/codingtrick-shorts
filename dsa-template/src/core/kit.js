@@ -1,6 +1,6 @@
 // Inside Out engine: the COMPONENT ZOO. Every reusable thing on screen lives here.
 // All functions draw immediately with the shared ctx, in 1080x1920 canvas pixels unless a scale is given.
-import { ctx, C, W, H, TAU, lerp, clamp, rnd, rr, circle, ell, line, fillAll } from './lib.js';
+import { ctx, C, W, H, TAU, lerp, clamp, rnd, rr, circle, ell, line, fillAll, bigText } from './lib.js';
 
 // ═════════════════════════ PROPS ═════════════════════════
 /** a piece of gum (pill shape). s = scale (1 = 80x52 px) */
@@ -947,4 +947,44 @@ export function matchLink(x0, x1, y, p, col = C.yellow, h = 110, sym = '=') {
   jump(x0, y, x1, y, Math.min(1, p), col, -h);
   if (p >= 1) { const mx = (x0 + x1) / 2, my = y + h; circle(mx, my, 40, col); ctx.save(); ctx.lineWidth = 7; ctx.strokeStyle = C.ink; ctx.beginPath(); ctx.arc(mx, my, 40, 0, TAU); ctx.stroke();
     ctx.font = '900 54px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = col === C.red ? C.white : C.ink; ctx.fillText(sym, mx, my + 3); ctx.restore(); }
+}
+
+// ═════════════════════════ ANAGRAM KIT (frequency table) ═════════════════════════
+/** flat letter tile (word-game tile): cream face, darker slab under it, ink outline. 150 at s = 1. hi = yellow */
+export function tile(x, y, s, letter, hi = false, rot = 0) {
+  if (s <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); ctx.lineWidth = 9; ctx.strokeStyle = C.ink;
+  rr(-75, -65, 150, 150, 18); ctx.fillStyle = hi ? '#E0B520' : '#C9B48E'; ctx.fill();
+  rr(-75, -75, 150, 150, 18); ctx.fillStyle = hi ? C.yellow : '#F2DFB8'; ctx.fill(); ctx.stroke();
+  rr(-56, -58, 46, 12, 6); ctx.fillStyle = '#FFF6E0'; ctx.fill();
+  ctx.font = '900 92px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = C.ink; ctx.fillText(letter.toUpperCase(), 0, 6);
+  ctx.restore();
+}
+/** frequency table (memory view): one navy cell per letter, cyan letter label above, count inside.
+ *  letters[], counts[] (numbers), o = { gap, s, hi(i) yellow cell, pop(i) 0..1, delta: [i, '+1'|'-1', a] floating badge }. Returns x(i) */
+export function freqTable(cx, y, letters, counts, o = {}) {
+  const gap = o.gap || 150, s = o.s || 0.8, n = letters.length, x = (i) => cx + (i - (n - 1) / 2) * gap;
+  letters.forEach((l, i) => {
+    const p = o.pop ? o.pop(i) : 1; if (p <= 0) return;
+    box(x(i), y, { val: counts[i], s, sc: p, mode: o.hi && o.hi(i) ? 'light' : 'mem', hi: o.hi && o.hi(i) });
+    ctx.save(); ctx.globalAlpha = clamp(p); ctx.font = '900 54px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = C.cyan; ctx.fillText(l, x(i), y - 112 * s - 10); ctx.restore();
+  });
+  if (o.delta && o.delta[2] > 0) {
+    const [i, txt, a] = o.delta; ctx.save(); ctx.globalAlpha = clamp(a * 2);
+    bigText(txt, x(i) + 40, y - 150 - 70 * a, 70, txt[0] === '+' ? C.yellow : C.cyan); ctx.restore();
+  }
+  return x;
+}
+/** 26-slot table (a..z) in two rows of 13, memory view. lit(i) 0..1 pops a slot, hi(i) = yellow */
+export function slots26(cx, y, cs = 72, o = {}) {
+  for (let i = 0; i < 26; i++) {
+    const r = Math.floor(i / 13), c = i % 13, x = cx + (c - 6) * cs, yy = y + r * (cs + 56);
+    const p = o.lit ? o.lit(i) : 1; if (p <= 0) continue;
+    ctx.save(); ctx.translate(x, yy); ctx.scale(p, p);
+    rr(-cs / 2 + 5, -cs / 2 + 5, cs - 10, cs - 10, 10); ctx.fillStyle = o.hi && o.hi(i) ? C.yellow : C.xnavy; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = C.cyan; ctx.stroke();
+    ctx.font = '900 34px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = o.hi && o.hi(i) ? C.ink : C.white; ctx.fillText('0', 0, 2);
+    ctx.fillStyle = C.cyan; ctx.font = '800 28px Inter'; ctx.fillText(String.fromCharCode(97 + i), 0, -cs / 2 - 18);
+    ctx.restore();
+  }
 }
