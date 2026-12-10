@@ -1,0 +1,309 @@
+{
+ "title": "Strings Explained: Complete Beginner Guide | DSA Chapter 3",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "lead": 0.5,
+ "outro": 1.4,
+ "gap": 0.28,
+ "music": "bed",
+ "handle": "@codingtrickes",
+ "sources": [
+  "Python docs, Text Sequence Type (str): strings are immutable sequences of Unicode code points; str.join; slicing with step -1",
+  "Python wiki TimeComplexity: indexing O(1), len O(1), 'x in s' and comparison O(n); repeated concatenation copies (use join)",
+  "Wikipedia, ASCII ('A' = 65, 'a' = 97), Unicode, Null-terminated string (C strings end with '\\0'; strlen is O(n))",
+  "Wikipedia, Substring and Subsequence: n(n+1)/2 non-empty substrings, 2^n subsequences; Palindrome; Anagram",
+  "GeeksforGeeks, Check if a string is palindrome (two pointers, O(n) time, O(1) space), Check whether two strings are anagrams (count O(n), sort O(n log n)), Reverse a string",
+  "CLRS, Introduction to Algorithms, ch. 32 String Matching: naive matcher is O((n-m+1)m)"
+ ],
+ "lines": [
+  {
+   "text": "Strings are how computers store text, from your name to every message you send, and they show up in almost every coding interview.",
+   "section": "Intro"
+  },
+  {
+   "text": "In the next ten minutes, you'll learn what a string really is, and how it is stored in memory."
+  },
+  {
+   "text": "You'll also learn the key operations and their speed, plus classic problems: reversing a string, and checking palindromes and anagrams."
+  },
+  {
+   "text": "No experience needed. Let's start at the very beginning."
+  },
+  {
+   "text": "A string is a sequence of characters, kept in order. Letters, digits, spaces and symbols are all characters.",
+   "section": "What is a string"
+  },
+  {
+   "text": "Think of a necklace of letter beads. Each bead holds one character, and the order of the beads spells the word."
+  },
+  {
+   "text": "In Python, you write a string inside quotes. For example, the word cat in quotes is a string of three characters."
+  },
+  {
+   "text": "A string can even be empty, with zero characters. That is still a valid string."
+  },
+  {
+   "text": "So how does a computer store text? It can only store numbers, so every character gets a number code.",
+   "section": "How strings are stored"
+  },
+  {
+   "text": "In the ASCII table, a capital A is sixty-five, and a small a is ninety-seven."
+  },
+  {
+   "text": "So the word Hi is stored as the numbers seventy-two and one hundred five."
+  },
+  {
+   "text": "Modern languages use Unicode, which gives a code to characters from almost every language, and even to emojis."
+  },
+  {
+   "text": "In memory, the codes sit side by side, just like the boxes of an array. That's why a string behaves a lot like an array of characters."
+  },
+  {
+   "text": "In classic C, a string ends with a special zero character, so the computer knows where the text stops."
+  },
+  {
+   "text": "Because the characters sit side by side, each one has an index, starting from zero.",
+   "section": "Indexing and length"
+  },
+  {
+   "text": "In the word code, c is at index zero, o at index one, d at index two, and e at index three."
+  },
+  {
+   "text": "Reading a character by its index is O of one, because the computer jumps straight to its address."
+  },
+  {
+   "text": "The length is the number of characters. Code has a length of four, so the last index is three, which is length minus one."
+  },
+  {
+   "text": "In Python, you can also count from the end: index minus one gives the last character."
+  },
+  {
+   "text": "In Python, the length is stored, so asking for it is O of one. In C, finding the length means walking to the end: O of n."
+  },
+  {
+   "text": "Here's something that surprises beginners. In Python and Java, strings are immutable, which means they can't be changed after they're made.",
+   "section": "Strings are immutable"
+  },
+  {
+   "text": "If you try to change the first letter of cat by its index, Python gives you an error."
+  },
+  {
+   "text": "To change it, you build a brand new string, like b plus the rest of the word, which gives bat."
+  },
+  {
+   "text": "Think of a printed name tag. You can't erase one letter, so you print a new tag."
+  },
+  {
+   "text": "Immutability makes strings safe to share, because nothing can change them behind your back."
+  },
+  {
+   "text": "Joining two strings together is called concatenation. Hello plus world gives one longer string.",
+   "section": "Joining strings"
+  },
+  {
+   "text": "But since strings can't change, each plus makes a new string and copies every character into it. That is O of n for each join."
+  },
+  {
+   "text": "It's like rewriting a whole letter by hand every time you want to add one word."
+  },
+  {
+   "text": "So adding one character at a time inside a loop keeps copying a longer and longer string, and that can grow to O of n squared."
+  },
+  {
+   "text": "The better way: collect the pieces in a list, then join them once at the end. That is O of n in total."
+  },
+  {
+   "text": "Now a classic problem: reverse a string. For example, stressed reversed is desserts.",
+   "section": "Reverse a string"
+  },
+  {
+   "text": "Here's the idea. Put one pointer on the first character, and another on the last."
+  },
+  {
+   "text": "Swap the two characters, then move both pointers one step toward the middle."
+  },
+  {
+   "text": "For the word cat: swap c and t to get tac. The pointers meet at a, and we're done."
+  },
+  {
+   "text": "Keep going until the pointers meet. Since strings are immutable, in Python we do this on a list of characters, then join it back."
+  },
+  {
+   "text": "Each character is visited once, so reversing is O of n. Python's one-line shortcut, a slice with a step of minus one, is O of n too."
+  },
+  {
+   "text": "A palindrome is a word that reads the same forwards and backwards, like level or racecar.",
+   "section": "Palindrome check"
+  },
+  {
+   "text": "To check one, use the same two pointers. Compare the first and last characters. If they match, move both inward."
+  },
+  {
+   "text": "Racecar: r and r match, a and a match, c and c match, and the pointers meet at e. It's a palindrome."
+  },
+  {
+   "text": "In the word rocket, r and t are different, so we can stop right away. Not a palindrome."
+  },
+  {
+   "text": "This takes O of n time and only O of one extra space, because we only keep two pointers."
+  },
+  {
+   "text": "Many string problems need to know how often each character appears. For that, we use a frequency table.",
+   "section": "Counting characters"
+  },
+  {
+   "text": "Picture a tally sheet. Walk through the word, and for every letter, add one mark next to it."
+  },
+  {
+   "text": "For hello: h appears once, e once, l twice, and o once."
+  },
+  {
+   "text": "Once the table is built, looking up the count of any letter is O of one on average."
+  },
+  {
+   "text": "In Python, a dictionary works as the tally sheet. It's one pass over the string, so it's O of n."
+  },
+  {
+   "text": "Two words are anagrams if they use exactly the same letters, the same number of times, in any order. Listen and silent are anagrams.",
+   "section": "Anagram check"
+  },
+  {
+   "text": "Both have one l, one i, one s, one t, one e and one n."
+  },
+  {
+   "text": "The simple way: count the letters of both words with frequency tables, and compare the two tables."
+  },
+  {
+   "text": "If every count matches, they're anagrams. Counting both words is O of n."
+  },
+  {
+   "text": "Another way is to sort both words and compare them. That works too, but sorting costs O of n log n."
+  },
+  {
+   "text": "Quick shortcut: if the lengths differ, they can't be anagrams, so stop at once."
+  },
+  {
+   "text": "Now two words that sound alike but mean different things: substring and subsequence.",
+   "section": "Substring vs subsequence"
+  },
+  {
+   "text": "A substring is a continuous piece of the string. In planet, plan and net are substrings."
+  },
+  {
+   "text": "For the word cat, the substrings are c, a, t, ca, at and cat: six in total."
+  },
+  {
+   "text": "A subsequence keeps the order, but can skip characters. In planet, pant is a subsequence: p, a, n, t, in order."
+  },
+  {
+   "text": "So every substring is a subsequence, but not every subsequence is a substring."
+  },
+  {
+   "text": "A string of length n has about n squared over two substrings, but two to the n subsequences, which grows much, much faster."
+  },
+  {
+   "text": "Finding a short word inside a long text the simple way compares it at every position, which can take O of n times m."
+  },
+  {
+   "text": "Now, four mistakes that trip up beginners.",
+   "section": "Common mistakes"
+  },
+  {
+   "text": "Mistake one: going past the end. The last index is length minus one, so the index equal to the length gives an error."
+  },
+  {
+   "text": "Mistake two: forgetting about case. Capital A and small a have different codes, so apple and Apple are not equal. Convert to lowercase first if needed."
+  },
+  {
+   "text": "Mistake three: thinking that comparing two strings is O of one. The computer checks them character by character, so it can be O of n."
+  },
+  {
+   "text": "And mistake four, which we've already seen: building a long string with plus inside a loop. Use a list and join instead."
+  },
+  {
+   "text": "Strings are everywhere. Every search box, chat message and web address is a string.",
+   "section": "Where strings are used"
+  },
+  {
+   "text": "Spell checkers and autocomplete compare what you type with the words in a dictionary."
+  },
+  {
+   "text": "Even the code you write is read by the computer as one long string of text before it runs."
+  },
+  {
+   "text": "Even DNA is written as a string of four letters, A, C, G and T, and scientists search it for patterns."
+  },
+  {
+   "text": "And passwords are strings, so websites check their length and the kinds of characters they contain."
+  },
+  {
+   "text": "So what are the strengths and weaknesses of strings?",
+   "section": "Advantages and disadvantages"
+  },
+  {
+   "text": "Advantages: reading any character by its index is O of one, and strings are easy to read, print and share."
+  },
+  {
+   "text": "Immutable strings are also safe to pass around, because nothing can change them."
+  },
+  {
+   "text": "Disadvantages: every change creates a new copy, which costs time and memory."
+  },
+  {
+   "text": "And searching, comparing and counting take O of n, because the characters are checked one by one."
+  },
+  {
+   "text": "Here's a challenge. Count how many vowels are in the word education, and give the time complexity. Pause the video and think.",
+   "section": "Practice challenge",
+   "gap": 3.2
+  },
+  {
+   "text": "Here's the answer. Walk through the nine letters, and add one each time you see a, e, i, o or u."
+  },
+  {
+   "text": "E, u, a, i and o. That's five vowels."
+  },
+  {
+   "text": "We visit each letter once, so it's O of n, with O of one extra space for the counter."
+  },
+  {
+   "text": "One more challenge. Take the word chocolate. Is cat a substring of it? And is it a subsequence? Pause and think.",
+   "section": "Second challenge: subsequence",
+   "gap": 3.2
+  },
+  {
+   "text": "Here's the answer. Cat is not a substring, because the letters c, a and t never sit side by side in chocolate."
+  },
+  {
+   "text": "But it is a subsequence: the first c, then skip ahead to a, then t right after it. The order is kept."
+  },
+  {
+   "text": "To check, move one pointer through chocolate, and step forward in cat each time the letters match. That's O of n."
+  },
+  {
+   "text": "Let's recap. A string is a sequence of characters, stored as number codes side by side, like an array.",
+   "section": "Recap and what's next"
+  },
+  {
+   "text": "Reading by index is O of one. In Python and Java, strings are immutable, so every change creates a new string."
+  },
+  {
+   "text": "Build long strings with a list and join. Two pointers reverse a string and check palindromes in O of n."
+  },
+  {
+   "text": "Frequency tables count characters and check anagrams. A substring is continuous, while a subsequence can skip."
+  },
+  {
+   "text": "In the next chapter, we'll meet linked lists: chains of nodes that can grow and shrink easily."
+  },
+  {
+   "text": "Seven sixty-second Shorts follow this week, one for each key idea,"
+  },
+  {
+   "text": "like palindrome check and anagram check."
+  },
+  {
+   "text": "If this helped, subscribe, and I'll see you in the next lesson."
+  }
+ ]
+}

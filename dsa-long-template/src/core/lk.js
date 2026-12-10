@@ -165,7 +165,8 @@ export function bar(x, y, wmax, h, frac, col, label = '') {
 export function phone(x, y, s, label, col, a = 1) {
   if (a <= 0) return; ctx.save(); ctx.translate(x, y); ctx.scale(a * s, a * s);
   rr(-90, -150, 180, 300, 28); ctx.fillStyle = C.ink; ctx.fill(); rr(-76, -128, 152, 256, 18); ctx.fillStyle = col; ctx.fill();
-  txt('60 s', 0, -50, 52, C.white, {}); txt(label, 0, 30, 34, C.white, {}); ctx.restore();
+  ctx.font = '900 34px Inter'; const fs = Math.min(34, 34 * 136 / Math.max(1, ctx.measureText(label).width)); // shrink long labels to fit the screen
+  txt('60 s', 0, -50, 52, C.white, {}); txt(label, 0, 30, fs, C.white, {}); ctx.restore();
 }
 /** book with n pages hint */
 export function book(x, y, s, label, a = 1) {
@@ -173,4 +174,82 @@ export function book(x, y, s, label, a = 1) {
   rr(-110, -130, 220, 260, 14); ctx.fillStyle = C.shirt; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = C.ink; ctx.stroke();
   rr(-90, -112, 190, 224, 8); ctx.fillStyle = C.white; ctx.fill(); line([[-110, -130], [-110, 130]], C.ink, 14);
   if (label) txt(label, 0, 176, 40, C.ink, { w: 800 }); ctx.restore();
+}
+
+// ---------- chapter 3 additions (strings; same flat look) ----------
+const BEAD = [C.yellow, C.cyan, C.pink, C.leaf, C.shirt, C.red];
+/** necklace: chars on a sagging cord; k = number of beads shown (fractional = pop of the next) */
+export function beads(cx, y, chars, k = chars.length, gap = 150) {
+  const n = chars.length, x0 = cx - (n - 1) / 2 * gap, sag = (i) => Math.sin((i + 0.5) / n * Math.PI) * 60;
+  const pts = []; for (let u = -0.5; u <= n - 0.5; u += 0.1) pts.push([x0 + u * gap, y + Math.sin((u + 0.5) / n * Math.PI) * 60 - 0]);
+  line([[x0 - gap * 0.9, y - 90], ...pts, [x0 + (n - 0.1) * gap, y - 90]], C.ink, 6);
+  chars.forEach((ch, i) => {
+    const sc = clamp(k - i, 0, 1) > 0 ? eob(clamp(k - i)) : 0; if (sc <= 0) return;
+    ctx.save(); ctx.translate(x0 + i * gap, y + sag(i) - 0); ctx.scale(sc, sc);
+    circle(0, 6, 62, '#D9D2C3'); circle(0, 0, 62, BEAD[i % BEAD.length]); ctx.lineWidth = 7; ctx.strokeStyle = C.ink; ctx.stroke();
+    txt(ch, 0, 3, 66, i % BEAD.length === 4 || i % BEAD.length === 5 ? C.white : C.ink, {}); ctx.restore();
+  });
+}
+/** flat padlock */
+export function lock(x, y, s = 1, a = 1) {
+  if (a <= 0 || s <= 0) return; ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.globalAlpha = clamp(a);
+  ctx.lineWidth = 22; ctx.strokeStyle = C.ink; ctx.beginPath(); ctx.arc(0, -40, 52, Math.PI, 0); ctx.lineTo(52, 0); ctx.moveTo(-52, 0); ctx.lineTo(-52, -40); ctx.stroke();
+  rr(-80, -10, 160, 130, 22); ctx.fillStyle = C.yellow; ctx.fill(); ctx.lineWidth = 8; ctx.stroke();
+  circle(0, 40, 16, C.ink); rr(-6, 40, 12, 40, 6); ctx.fillStyle = C.ink; ctx.fill(); ctx.restore();
+}
+/** printed name tag: red band + big name */
+export function nameTag(x, y, name, sc = 1, o = {}) {
+  if (sc <= 0) return; ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc); ctx.rotate(o.rot || 0);
+  rr(-220, -136, 440, 272, 30); ctx.fillStyle = '#D9D2C3'; ctx.fill();
+  rr(-220, -144, 440, 272, 30); ctx.fillStyle = C.white; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = C.ink; ctx.stroke();
+  rr(-220, -144, 440, 84, [30, 30, 0, 0]); ctx.fillStyle = C.red; ctx.fill(); ctx.stroke();
+  txt('MY NAME IS', 0, -100, 40, C.white, {}); txt(name, 0, 40, 110, C.ink, {}); ctx.restore();
+}
+/** sheet of paper with k (0..n) scribbled lines */
+export function page(x, y, s, k, n = 7, a = 1) {
+  if (a <= 0) return; ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.globalAlpha = clamp(a);
+  rr(-150, -200, 300, 400, 18); ctx.fillStyle = '#D9D2C3'; ctx.fill(); rr(-150, -208, 300, 400, 18); ctx.fillStyle = C.white; ctx.fill(); ctx.lineWidth = 7; ctx.strokeStyle = C.ink; ctx.stroke();
+  for (let i = 0; i < n; i++) { const f = clamp(k - i); if (f <= 0) break; const wl = (i % 3 === 2 ? 160 : 220) * f; line([[-110, -150 + i * 48], [-110 + wl, -150 + i * 48]], C.shirt, 12); }
+  ctx.restore();
+}
+/** tally sheet. rows: [[letter, count]] ; counts may be fractional-free ints; o = { hi: row index, nums: show numbers 0..1 } */
+export function tally(x, y, rows, o = {}) {
+  const h = rows.length * 86 + 50, w = o.w || 460; ctx.save(); ctx.translate(x, y); if (o.s) ctx.scale(o.s, o.s);
+  rr(-w / 2, -h / 2 + 8, w, h, 26); ctx.fillStyle = '#D9D2C3'; ctx.fill(); rr(-w / 2, -h / 2, w, h, 26); ctx.fillStyle = C.white; ctx.fill(); ctx.lineWidth = 7; ctx.strokeStyle = C.ink; ctx.stroke();
+  rows.forEach(([ch, n], i) => {
+    const ry = -h / 2 + 68 + i * 86;
+    if (o.hi === i) { rr(-w / 2 + 14, ry - 38, w - 28, 76, 20); ctx.fillStyle = C.yellow; ctx.fill(); }
+    circle(-w / 2 + 64, ry, 32, C.ink); txt(ch, -w / 2 + 64, ry + 2, 40, C.white, {});
+    for (let m = 0; m < n; m++) line([[-w / 2 + 130 + m * 30, ry - 26], [-w / 2 + 130 + m * 30, ry + 26]], C.ink, 9);
+    if (o.nums > 0) txt(String(n), w / 2 - 50, ry + 2, 50, C.shirt, { a: clamp(o.nums) });
+  });
+  ctx.restore();
+}
+/** square bracket under boxes from x0 to x1 at y, with a label chip below */
+export function bracket(x0, x1, y, col, label, a = 1) {
+  if (a <= 0) return; ctx.save(); ctx.globalAlpha = clamp(a); line([[x0, y - 22], [x0, y], [x1, y], [x1, y - 22]], col, 10); ctx.restore();
+  if (label) chip(label, (x0 + x1) / 2, y + 52, 38, col, col === C.yellow || col === C.cyan ? C.ink : C.white, clamp(a));
+}
+/** round pause icon (two bars) */
+export function pauseIcon(x, y, s = 1, a = 1) {
+  if (a <= 0 || s <= 0) return; ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.globalAlpha = clamp(a);
+  circle(0, 0, 70, C.ink); rr(-30, -36, 22, 72, 8); ctx.fillStyle = C.yellow; ctx.fill(); rr(8, -36, 22, 72, 8); ctx.fill(); ctx.restore();
+}
+/** flat smiley face (stands in for an emoji) */
+export function smiley(x, y, r, a = 1) {
+  if (a <= 0) return; ctx.save(); ctx.globalAlpha = clamp(a); circle(x, y, r, C.yellow); ctx.lineWidth = r * 0.12; ctx.strokeStyle = C.ink; ctx.stroke();
+  circle(x - r * 0.33, y - r * 0.2, r * 0.12, C.ink); circle(x + r * 0.33, y - r * 0.2, r * 0.12, C.ink);
+  ctx.beginPath(); ctx.arc(x, y + r * 0.05, r * 0.5, 0.2 * Math.PI, 0.8 * Math.PI); ctx.lineWidth = r * 0.12; ctx.lineCap = 'round'; ctx.stroke(); ctx.restore();
+}
+/** linked-list teaser: value nodes joined by arrows; k = nodes shown (fractional pops the next) */
+export function nodes(cx, y, vals, k = vals.length, gap = 300) {
+  const n = vals.length, x0 = cx - (n - 1) / 2 * gap;
+  vals.forEach((v, i) => {
+    const sc = eob(clamp(k - i)); if (sc <= 0) return; const x = x0 + i * gap;
+    ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
+    rr(-100, -56, 200, 120, 22); ctx.fillStyle = '#D9D2C3'; ctx.fill(); rr(-100, -64, 200, 120, 22); ctx.fillStyle = C.white; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = C.ink; ctx.stroke();
+    line([[40, -64], [40, 56]], C.ink, 6); txt(String(v), -30, -2, 60, C.ink, {}); circle(70, -4, 12, C.red); ctx.restore();
+    if (i < n - 1 && k - i > 1) { const p = clamp(k - i - 1); line([[x + 70, y - 4], [x + 70 + (gap - 170) * p, y - 4]], C.red, 10);
+      if (p > 0.9) { ctx.beginPath(); ctx.moveTo(x + gap - 96, y - 4); ctx.lineTo(x + gap - 124, y - 24); ctx.lineTo(x + gap - 124, y + 16); ctx.closePath(); ctx.fillStyle = C.red; ctx.fill(); } }
+  });
 }
