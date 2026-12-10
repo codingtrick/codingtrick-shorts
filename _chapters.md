@@ -25,7 +25,7 @@
 - [x] 7. Space complexity (DSA #14) https://www.youtube.com/watch?v=N-y4fgIJC04
 
 ## Chapter 3: Strings
-- long: planned | publish Thu 2026-12-10 18:00 IST
+- long: uploaded | https://www.youtube.com/watch?v=chrgjDTLWPQ | goes public Thu 2026-12-10 18:00 IST | title "Strings Explained: Complete Beginner Guide | DSA Chapter 3"
 - [x] 1. What is a string (DSA #15) https://www.youtube.com/watch?v=xCLPalXDA4g
 - [x] 2. Reverse a string (DSA #16) https://www.youtube.com/watch?v=HafCei-_Hno
 - [ ] 3. Palindrome check
