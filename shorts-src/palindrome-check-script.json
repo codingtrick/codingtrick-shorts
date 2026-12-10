@@ -1,0 +1,86 @@
+{
+ "title": "Palindrome Check Explained in 60 Seconds",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "lead": 0.4,
+ "outro": 1.2,
+ "gap": 0.2,
+ "music": "bed",
+ "handle": "@codingtrickes",
+ "sources": [
+  "Wikipedia, 'Palindrome': a word, number or phrase that reads the same backwards as forwards (examples: racecar, level)",
+  "GeeksforGeeks, 'Check if a string is palindrome' (two-pointer method): compare characters at the start and end, move both inward, stop at the first mismatch; O(n) time, O(1) auxiliary space",
+  "Python docs, str.lower() and string comparison: comparison is by code point, so 'R' == 'r' is False; Java String.equals and JavaScript === are also case-sensitive, so case is normalised first for a case-insensitive check",
+  "Worked example: racecar (7 letters) -> r/r, a/a, c/c match, pointers meet at the middle e (3 comparisons, about n/2); rocket -> r vs t differ on the first comparison. Simplification: plain lowercase words with no spaces or punctuation; same racecar and rocket examples as the Chapter 3 long video"
+ ],
+ "lines": [
+  {
+   "text": "What is a palindrome, and how do you check one?",
+   "caps": "WHAT IS A *PALINDROME | AND *HOW DO | YOU *CHECK ONE?"
+  },
+  {
+   "text": "Think of a mirror: a palindrome reads the same forwards and backwards.",
+   "caps": "THINK OF A *MIRROR | A *PALINDROME | READS THE *SAME | FORWARDS AND *BACKWARDS"
+  },
+  {
+   "text": "Level and noon work the same way.",
+   "caps": "*LEVEL AND | *NOON | WORK THE *SAME WAY"
+  },
+  {
+   "text": "Take the word racecar, seven letters in a row.",
+   "caps": "TAKE THE WORD *RACECAR | SEVEN *LETTERS | IN A *ROW"
+  },
+  {
+   "text": "Put one pointer on the first letter, and one on the last.",
+   "caps": "PUT ONE *POINTER | ON THE *FIRST LETTER | AND ONE ON | THE *LAST"
+  },
+  {
+   "text": "Compare them: r and r match, so both pointers step inward.",
+   "caps": "*COMPARE THEM | R AND R *MATCH | SO BOTH *POINTERS | STEP *INWARD"
+  },
+  {
+   "text": "A and a match, c and c match,",
+   "caps": "A AND A *MATCH | C AND C *MATCH"
+  },
+  {
+   "text": "and now the pointers meet at e, the middle.",
+   "caps": "AND NOW | THE *POINTERS | *MEET AT E | THE *MIDDLE"
+  },
+  {
+   "text": "Every pair matched, so racecar is a palindrome.",
+   "caps": "EVERY PAIR *MATCHED | SO *RACECAR | IS A *PALINDROME"
+  },
+  {
+   "text": "Now try rocket: r and t are different,",
+   "caps": "NOW TRY *ROCKET | R AND *T | ARE *DIFFERENT"
+  },
+  {
+   "text": "so we stop right away. Not a palindrome.",
+   "caps": "SO WE *STOP | RIGHT *AWAY | NOT A *PALINDROME"
+  },
+  {
+   "text": "Common mistake: capital R and small r are different in code,",
+   "caps": "COMMON *MISTAKE | *CAPITAL R | AND SMALL *R | ARE *DIFFERENT | IN *CODE"
+  },
+  {
+   "text": "so lowercase the word first, or the check fails.",
+   "caps": "SO *LOWERCASE | THE WORD *FIRST | OR THE CHECK *FAILS"
+  },
+  {
+   "text": "We only walk halfway, about n over two checks, so racecar needs just three,",
+   "caps": "WE ONLY WALK *HALFWAY | ABOUT *N | OVER TWO *CHECKS | SO *RACECAR | NEEDS JUST *THREE"
+  },
+  {
+   "text": "so the time is O of n, with O of one extra space.",
+   "caps": "SO THE *TIME | IS O OF *N | WITH O OF *ONE | EXTRA *SPACE"
+  },
+  {
+   "text": "Remember: two pointers, compare, step inward, stop on a mismatch.",
+   "caps": "*REMEMBER | TWO *POINTERS | *COMPARE | STEP *INWARD | *STOP ON | A *MISMATCH"
+  },
+  {
+   "text": "So, what is a palindrome? A word that matches its mirror.",
+   "caps": "SO, *WHAT IS | A *PALINDROME? | A WORD THAT *MATCHES | ITS *MIRROR"
+  }
+ ]
+}

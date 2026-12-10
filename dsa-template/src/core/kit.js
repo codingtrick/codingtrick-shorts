@@ -925,3 +925,26 @@ export function ptr(x, y, label, sc = 1, col = C.yellow, fg = C.ink) {
   pill(label, 0, -44, 52, C.ink, col === C.yellow ? C.yellow : C.white, 1);
   ctx.restore();
 }
+
+// ═════════════════════════ PALINDROME KIT ═════════════════════════
+/** flat hand mirror (oval glass + handle), centred on the glass. s = 1 → glass 220 x 280. a = pop scale */
+export function mirror(x, y, s = 1, rot = 0) {
+  if (s <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); ctx.lineJoin = 'round';
+  rr(-26, 130, 52, 190, 22); ctx.fillStyle = C.pot; ctx.fill(); ctx.lineWidth = 9; ctx.strokeStyle = C.ink; ctx.stroke();
+  ell(0, 8, 125, 155, '#A85E3A'); ell(0, 0, 125, 155, C.pot);
+  ctx.beginPath(); ctx.ellipse(0, 0, 125, 155, 0, 0, TAU); ctx.lineWidth = 9; ctx.stroke();
+  ell(0, 0, 100, 128, C.sky);
+  ctx.beginPath(); ctx.ellipse(0, 0, 100, 128, 0, 0, TAU); ctx.lineWidth = 7; ctx.stroke();
+  ctx.save(); ctx.beginPath(); ctx.ellipse(0, 0, 100, 128, 0, 0, TAU); ctx.clip();
+  ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.beginPath(); ctx.moveTo(-60, -140); ctx.lineTo(-20, -140); ctx.lineTo(-110, 20); ctx.lineTo(-150, 20); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(10, -140); ctx.lineTo(30, -140); ctx.lineTo(-60, 20); ctx.lineTo(-80, 20); ctx.closePath(); ctx.fill();
+  ctx.restore(); ctx.restore();
+}
+/** "match" link under two cells: a flat arc from (x0,y) to (x1,y) bowing down by h, drawn to progress p, with "=" badge in the middle */
+export function matchLink(x0, x1, y, p, col = C.yellow, h = 110, sym = '=') {
+  if (p <= 0) return;
+  jump(x0, y, x1, y, Math.min(1, p), col, -h);
+  if (p >= 1) { const mx = (x0 + x1) / 2, my = y + h; circle(mx, my, 40, col); ctx.save(); ctx.lineWidth = 7; ctx.strokeStyle = C.ink; ctx.beginPath(); ctx.arc(mx, my, 40, 0, TAU); ctx.stroke();
+    ctx.font = '900 54px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = col === C.red ? C.white : C.ink; ctx.fillText(sym, mx, my + 3); ctx.restore(); }
+}
