@@ -2,6 +2,7 @@
 # Rules: a chapter's long video (about 10 min, 16:9) goes public Monday or Thursday at 18:00 IST.
 # The 7 Shorts of a chapter are published over the following 3 to 4 days (2 a day, 08:00 and 16:00 IST) and each one links to the long video.
 # Status of long video: planned | uploaded (scheduled/public) . Mark each Short [x] when published. Short numbers (DSA #N) are global and follow publish order.
+# RACE SHORTS: every chapter has exactly ONE Short marked [race]: two methods race on the SAME input, viewer picks the winner in the comments (approved 10 Dec 2026). When planning a new chapter, make one of its 7 Shorts an "A vs B" race and mark it [race]. Planned races for later chapters: 8 Binary search vs linear search; 10 Bubble sort vs insertion sort; 11 Merge sort vs quick sort; 15 BFS vs DFS; 23 Memoization vs tabulation.
 # Long video: put its script and scene code in chapters/NN-name/ (script.json, src/scenes_*.js, src/shots.js) so it can be re-rendered.
 
 ## Chapter 1: Arrays
@@ -37,7 +38,7 @@
 ## Chapter 4: Linked lists
 - long: planned | publish Mon 2026-12-14 18:00 IST
 - [ ] 1. What is a linked list
-- [ ] 2. Linked list vs array
+- [ ] 2. Linked list vs array [race]
 - [ ] 3. Insert at head
 - [ ] 4. Delete a node
 - [ ] 5. Reverse a linked list
@@ -52,7 +53,7 @@
 - [ ] 4. What is a queue
 - [ ] 5. Queue enqueue and dequeue
 - [ ] 6. Deque
-- [ ] 7. Stack vs queue
+- [ ] 7. Stack vs queue [race]
 
 ## Chapter 6: Hash tables
 - long: planned | publish Mon 2026-12-21 18:00 IST
@@ -62,7 +63,7 @@
 - [ ] 4. Chaining vs open addressing
 - [ ] 5. Two sum with a hash map
 - [ ] 6. Set vs map
-- [ ] 7. Why hash lookup is O(1)
+- [ ] 7. Hash lookup vs linear search: why hash lookup is O(1) [race]
 
 ## Later chapters (plan when reached, in this order)
 7 Recursion; 8 Searching (linear and binary); 9 Two pointers and sliding window; 10 Sorting basics (bubble, selection, insertion); 11 Merge sort and quick sort; 12 Trees and binary trees; 13 Binary search trees; 14 Heaps; 15 Graphs and BFS/DFS; 16 Dynamic programming; 17 Prefix sums and bit manipulation; 18 Tries and balanced trees (trie, AVL idea, segment tree intro); 19 Topological sort and shortest paths (Dijkstra, Bellman-Ford); 20 Union-Find and minimum spanning trees (Kruskal, Prim); 21 Greedy algorithms; 22 Backtracking; 23 Dynamic programming problems (memoization vs tabulation, knapsack, LCS, Kadane's algorithm); 24 Top interview patterns (monotonic stack, matrix traversal, LRU cache, two sum, valid parentheses).
