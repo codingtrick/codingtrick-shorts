@@ -28,7 +28,7 @@
 - long: uploaded | https://www.youtube.com/watch?v=chrgjDTLWPQ | goes public Thu 2026-12-10 18:00 IST | title "Strings Explained: Complete Beginner Guide | DSA Chapter 3"
 - [x] 1. What is a string (DSA #15) https://www.youtube.com/watch?v=xCLPalXDA4g
 - [x] 2. Reverse a string (DSA #16) https://www.youtube.com/watch?v=HafCei-_Hno
-- [ ] 3. Palindrome check
+- [x] 3. Palindrome check (DSA #17) https://www.youtube.com/watch?v=UicHhDm8BBg
 - [ ] 4. Anagram check
 - [ ] 5. Count characters with a frequency table
 - [ ] 6. Substring vs subsequence
