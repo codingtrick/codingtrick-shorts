@@ -1,0 +1,74 @@
+{
+ "title": "Count Characters: One Pass, Every Count",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "lead": 0.4,
+ "outro": 1.2,
+ "gap": 0.2,
+ "music": "bed",
+ "handle": "@codingtrickes",
+ "sources": [
+  "GeeksforGeeks, 'Count occurrences of each character in a string' / 'Frequency of each character in String': one pass with a hash map (dictionary), O(n) time; the naive approach counts each character by scanning the whole string again, O(n^2) time",
+  "Python documentation, 'Mapping Types - dict' and collections.Counter: keys map to values; dict.get(key, default); dict lookup is average-case O(1) (Python wiki, 'TimeComplexity': dict get item average O(1), amortized worst case O(n))",
+  "CLRS, Introduction to Algorithms, ch. 11 (Hash tables): search takes O(1) time on average under simple uniform hashing",
+  "Worked example (same as the Chapter 3 long video): hello -> h 1, e 1, l 2, o 1, checked by running the Python code shown ({'h': 1, 'e': 1, 'l': 2, 'o': 1}). Nested-loop count for n letters = n x n checks: 5 x 5 = 25 for hello, 1,000 x 1,000 = 1,000,000 for 1,000 letters. Simplification: lookup is O(1) on average (stated in the narration)"
+ ],
+ "lines": [
+  {
+   "text": "Most beginners count characters with nested loops, but a frequency table does it in one pass.",
+   "caps": "MOST *BEGINNERS | COUNT *CHARACTERS | WITH NESTED *LOOPS | BUT A *FREQUENCY TABLE | DOES IT IN | ONE *PASS"
+  },
+  {
+   "text": "Think of a tally sheet: for every letter you see, you add one mark next to that letter.",
+   "caps": "THINK OF A | *TALLY SHEET | FOR EVERY *LETTER | YOU *SEE | YOU *ADD | ONE *MARK | NEXT TO | THAT *LETTER"
+  },
+  {
+   "text": "Let's try it on the word hello.",
+   "caps": "LET'S *TRY IT | ON THE WORD | *HELLO"
+  },
+  {
+   "text": "H gets a count of one, then e gets one.",
+   "caps": "*H GETS | A *COUNT | OF *ONE | THEN *E | GETS *ONE"
+  },
+  {
+   "text": "L gets one, and the second l bumps it to two.",
+   "caps": "*L GETS ONE | AND THE *SECOND L | BUMPS IT TO *TWO"
+  },
+  {
+   "text": "Then o gets one. Done, in one single pass.",
+   "caps": "THEN *O GETS ONE | *DONE | IN *ONE | SINGLE *PASS"
+  },
+  {
+   "text": "So h one, e one, l two, and o one.",
+   "caps": "SO *H ONE | *E ONE | *L TWO | AND *O ONE"
+  },
+  {
+   "text": "In Python, a dictionary is that table: the letter is the key, and the count is the value.",
+   "caps": "IN *PYTHON | A *DICTIONARY | IS THAT *TABLE | THE *LETTER | IS THE *KEY | AND THE *COUNT | IS THE *VALUE"
+  },
+  {
+   "text": "The common mistake: picking each letter, then rescanning the whole word to count it.",
+   "caps": "THE COMMON *MISTAKE | PICKING EACH *LETTER | THEN *RESCANNING | THE WHOLE *WORD | TO *COUNT IT"
+  },
+  {
+   "text": "That's n letters times n checks: O of n squared.",
+   "caps": "THAT'S *N LETTERS | TIMES *N CHECKS | O OF N *SQUARED"
+  },
+  {
+   "text": "The table reads each letter once, so it's O of n time,",
+   "caps": "THE *TABLE READS | EACH LETTER *ONCE | SO IT'S O OF *N | *TIME"
+  },
+  {
+   "text": "and after that, looking up any letter's count is O of one on average.",
+   "caps": "AND AFTER *THAT | *LOOKING UP | ANY LETTER'S *COUNT | IS O OF *ONE | ON *AVERAGE"
+  },
+  {
+   "text": "Remember: one pass, add one per letter, instant lookups. Follow for DSA in order, one idea a day.",
+   "caps": "*REMEMBER | ONE *PASS | ADD *ONE | PER *LETTER | *INSTANT LOOKUPS | *FOLLOW FOR DSA | IN *ORDER | ONE IDEA A *DAY"
+  },
+  {
+   "text": "It sounds obvious, and yet,",
+   "caps": "IT SOUNDS *OBVIOUS | AND *YET"
+  }
+ ]
+}

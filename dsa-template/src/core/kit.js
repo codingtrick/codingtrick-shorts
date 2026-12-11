@@ -988,3 +988,54 @@ export function slots26(cx, y, cs = 72, o = {}) {
     ctx.restore();
   }
 }
+
+// ═════════════════════════ CHARACTER COUNT KIT (frequency table) ═════════════════════════
+/** paper tally sheet on a clipboard, centred at (x, y). 560 x 640 at s = 1. letters[] rows, marks[i] = tally strokes
+ *  (fractional = the last stroke drawing in), o = { hi(i) yellow row, title } */
+export function tallySheet(x, y, s, letters, marks, o = {}) {
+  if (s <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  rr(-280, -312, 560, 640, 34); ctx.fillStyle = '#A85E3A'; ctx.fill();
+  rr(-280, -320, 560, 640, 34); ctx.fillStyle = C.pot; ctx.fill(); ctx.lineWidth = 9; ctx.strokeStyle = C.ink; ctx.stroke();
+  rr(-240, -270, 480, 560, 16); ctx.fillStyle = C.white; ctx.fill(); ctx.lineWidth = 7; ctx.stroke();
+  rr(-90, -345, 180, 70, 18); ctx.fillStyle = '#9AA3AF'; ctx.fill(); ctx.lineWidth = 8; ctx.stroke();
+  ctx.font = '900 40px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = C.ink; ctx.fillText(o.title || 'TALLY', 0, -215);
+  const n = letters.length, rh = Math.min(110, 420 / n);
+  letters.forEach((l, i) => {
+    const yy = -140 + rh * (i + 0.5);
+    if (o.hi && o.hi(i)) { rr(-225, yy - rh / 2 + 6, 450, rh - 12, 14); ctx.fillStyle = C.yellow; ctx.fill(); }
+    line([[-225, yy + rh / 2], [225, yy + rh / 2]], '#D9D2C3', 4);
+    ctx.font = '900 66px Inter'; ctx.textAlign = 'center'; ctx.fillStyle = C.ink; ctx.fillText(l, -170, yy + 3);
+    line([[-120, yy - rh / 2 + 14], [-120, yy + rh / 2 - 14]], '#D9D2C3', 4);
+    const m = marks[i] || 0;
+    for (let k = 0; k < Math.ceil(m); k++) {
+      const p = clamp(m - k), g = Math.floor(k / 5), j = k % 5, bx = -80 + g * 150 + j * 26;
+      if (j < 4) line([[bx, yy - 32], [bx, lerp(yy - 32, yy + 32, p)]], C.ink, 9);
+      else line([[bx - 112, yy + 26], [lerp(bx - 112, bx + 4, p), lerp(yy + 26, yy - 26, p)]], C.ink, 9);
+    }
+  });
+  ctx.restore();
+}
+/** flat pencil, tip at (x, y), body leaning up-right at rot 0 */
+export function pencil(x, y, s = 1, rot = 0) {
+  if (s <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(0.6 + rot); ctx.scale(s, s); ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(26, -60); ctx.lineTo(-26, -60); ctx.closePath(); ctx.fillStyle = C.skin; ctx.fill(); ctx.lineWidth = 7; ctx.strokeStyle = C.ink; ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(8, -18); ctx.lineTo(-8, -18); ctx.closePath(); ctx.fillStyle = C.ink; ctx.fill();
+  rr(-26, -300, 52, 240, 6); ctx.fillStyle = C.yellow; ctx.fill(); ctx.stroke();
+  rr(-26, -330, 52, 34, 8); ctx.fillStyle = C.pink; ctx.fill(); ctx.stroke();
+  ctx.restore();
+}
+/** key -> value table (a dictionary), centred at cx, top row at y. rows = [[key, value]], o = { keyHi, valHi, pop(i) 0..1, mem } */
+export function kvTable(cx, y, rows, o = {}) {
+  const cw = 260, rh = 120, x0 = cx - cw;
+  const head = (t, x, hi) => { rr(x + 8, y - 70, cw - 16, 84, 22); ctx.fillStyle = hi ? C.yellow : C.ink; ctx.fill(); ctx.font = '900 46px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = hi ? C.ink : C.white; ctx.fillText(t, x + cw / 2, y - 26); };
+  head('KEY', x0, o.keyHi); head('VALUE', cx, o.valHi);
+  rows.forEach(([k, v], i) => {
+    const p = o.pop ? o.pop(i) : 1; if (p <= 0) return;
+    const yy = y + 40 + i * rh + rh / 2;
+    box(x0 + cw / 2, yy, { val: k, s: 0.68, sc: p, hi: o.keyHi, mode: o.mem && !o.keyHi ? 'mem' : 'light' });
+    box(cx + cw / 2, yy, { val: v, s: 0.68, sc: p, hi: o.valHi, mode: o.mem && !o.valHi ? 'mem' : 'light' });
+    if (p >= 1) { ctx.font = '900 54px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = o.mem ? C.cyan : C.ink; ctx.fillText('→', cx, yy + 2); }
+  });
+}
