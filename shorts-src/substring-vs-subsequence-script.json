@@ -1,0 +1,75 @@
+{
+ "title": "Substring vs Subsequence: Pant Hides in Planet",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "lead": 0.4,
+ "outro": 1.2,
+ "gap": 0.2,
+ "music": "bed",
+ "handle": "@codingtrickes",
+ "sources": [
+  "Wikipedia, 'Substring': a substring is a contiguous sequence of characters within a string; a string of length n has n(n+1)/2 non-empty substrings (counted by position); every substring is a subsequence",
+  "Wikipedia, 'Subsequence': derived by deleting some or no elements without changing the order of the remaining elements; a sequence of n distinct elements has 2^n subsequences including the empty one (each element is either in or out)",
+  "GeeksforGeeks, 'Check if a string is a subsequence of another string' (two-pointer method, O(n) time, O(1) space) and 'Substring vs Subsequence'",
+  "Chapter 3 long video (chapters/03-strings/script.json): same example, planet -> plan and net are substrings, pant is a subsequence",
+  "Worked numbers: planet has 6 distinct letters, so 6*7/2 = 21 non-empty substrings and 2^6 = 64 subsequences (63 non-empty + the empty one). pant = p(index 0), a(2), n(3), t(5), skipping l(1) and e(4). Simplification: O(n) where n is the length of the longer word"
+ ],
+ "lines": [
+  {
+   "text": "Pant is hiding inside planet, but it's not a substring, it's a subsequence.",
+   "caps": "*PANT IS HIDING | INSIDE *PLANET | BUT IT'S NOT A | *SUBSTRING | IT'S A | *SUBSEQUENCE"
+  },
+  {
+   "text": "Picture the word planet as a train of letter cars.",
+   "caps": "*PICTURE | THE WORD *PLANET | AS A *TRAIN | OF LETTER *CARS"
+  },
+  {
+   "text": "A substring is a piece you cut out in one block,",
+   "caps": "A *SUBSTRING | IS A *PIECE | YOU CUT OUT | IN ONE *BLOCK"
+  },
+  {
+   "text": "with every car still touching, like plan, or net.",
+   "caps": "WITH EVERY CAR | STILL *TOUCHING | LIKE *PLAN | OR *NET"
+  },
+  {
+   "text": "A subsequence picks cars in the same order, but it may skip some,",
+   "caps": "A *SUBSEQUENCE | *PICKS CARS | IN THE SAME *ORDER | BUT IT MAY | *SKIP SOME"
+  },
+  {
+   "text": "so p, a, n, t gives pant.",
+   "caps": "SO *P | *A | *N | *T | GIVES *PANT"
+  },
+  {
+   "text": "The one rule: skip as many letters as you want, but never go backwards.",
+   "caps": "THE ONE *RULE | *SKIP AS MANY | LETTERS AS | YOU *WANT | BUT NEVER GO | *BACKWARDS"
+  },
+  {
+   "text": "So every substring is also a subsequence, but not the other way round.",
+   "caps": "SO EVERY *SUBSTRING | IS ALSO A | *SUBSEQUENCE | BUT *NOT | THE OTHER | WAY *ROUND"
+  },
+  {
+   "text": "Here's the surprise: planet has twenty one substrings,",
+   "caps": "HERE'S THE *SURPRISE | *PLANET HAS | *21 SUBSTRINGS"
+  },
+  {
+   "text": "but sixty four subsequences, counting the empty one, because each letter is either in or out.",
+   "caps": "BUT *64 | SUBSEQUENCES | COUNTING THE | *EMPTY ONE | BECAUSE EACH *LETTER | IS EITHER *IN | OR *OUT"
+  },
+  {
+   "text": "To check a subsequence, one finger walks the word once, matching letters in order,",
+   "caps": "TO *CHECK | A SUBSEQUENCE | ONE *FINGER | WALKS THE WORD *ONCE | *MATCHING LETTERS | IN *ORDER"
+  },
+  {
+   "text": "so it takes O of n time, where n is the length of the word.",
+   "caps": "SO IT TAKES | O OF *N | *TIME | WHERE N IS | THE *LENGTH | OF THE *WORD"
+  },
+  {
+   "text": "Remember: substring means no gaps, subsequence means gaps, same order. Follow for DSA in order, one idea a day.",
+   "caps": "*REMEMBER | SUBSTRING | MEANS NO *GAPS | SUBSEQUENCE | MEANS *GAPS | SAME *ORDER | *FOLLOW FOR DSA | IN *ORDER | ONE IDEA A *DAY"
+  },
+  {
+   "text": "So take one more look:",
+   "caps": "SO TAKE | ONE MORE *LOOK"
+  }
+ ]
+}

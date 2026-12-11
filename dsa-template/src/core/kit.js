@@ -772,12 +772,12 @@ export function takenCell(x, y, s, hot = false) {
   ctx.restore();
 }
 /** numbered step card: yellow/white card, number disc on the left, label. w x 170, centred at x, y */
-export function stepCard(x, y, w, n, label, hi = false, sc = 1) {
+export function stepCard(x, y, w, n, label, hi = false, sc = 1, fs = 62) {
   if (sc <= 0) return;
   ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc); ctx.lineWidth = 9; ctx.strokeStyle = C.ink;
   rr(-w / 2, -85, w, 170, 34); ctx.fillStyle = hi ? C.yellow : C.white; ctx.fill(); ctx.stroke();
   circle(-w / 2 + 95, 0, 52, C.ink); ctx.textBaseline = 'middle'; ctx.textAlign = 'center'; ctx.font = '900 62px Inter'; ctx.fillStyle = C.white; ctx.fillText(String(n), -w / 2 + 95, 3);
-  ctx.textAlign = 'left'; ctx.font = '900 62px Inter'; ctx.fillStyle = C.ink; ctx.fillText(label, -w / 2 + 185, 3);
+  ctx.textAlign = 'left'; ctx.font = `900 ${fs}px Inter`; ctx.fillStyle = C.ink; ctx.fillText(label, -w / 2 + 185, 3);
   ctx.restore();
 }
 /** cost-per-add bar chart: bars rise from baseline y. vals = work per add, k bars shown (fractional), bars over `slowAt` are red */
@@ -1038,4 +1038,61 @@ export function kvTable(cx, y, rows, o = {}) {
     box(cx + cw / 2, yy, { val: v, s: 0.68, sc: p, hi: o.valHi, mode: o.mem && !o.valHi ? 'mem' : 'light' });
     if (p >= 1) { ctx.font = '900 54px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = o.mem ? C.cyan : C.ink; ctx.fillText('→', cx, yy + 2); }
   });
+}
+
+// ═════════════════════════ SUBSEQUENCE KIT (substring vs subsequence) ═════════════════════════
+/** one train car with a letter. (x, y) = body centre; 140 x 110 body at s = 1, wheels below (to y + 78).
+ *  o = { hi (yellow body), fade (0..1 washed out), red (red outline) } */
+export function trainCar(x, y, s, letter, o = {}) {
+  if (s <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.globalAlpha = 1 - 0.65 * (o.fade || 0);
+  ctx.lineWidth = 8; ctx.strokeStyle = o.red ? C.red : C.ink; ctx.lineJoin = 'round';
+  rr(-70, -48, 140, 110, 16); ctx.fillStyle = o.hi ? '#E0B520' : C.shirtShade; ctx.fill();
+  rr(-70, -58, 140, 110, 16); ctx.fillStyle = o.hi ? C.yellow : C.shirt; ctx.fill(); ctx.stroke();
+  rr(-50, -42, 100, 74, 12); ctx.fillStyle = C.white; ctx.fill(); ctx.lineWidth = 6; ctx.stroke();
+  rr(-60, -70, 120, 18, 9); ctx.fillStyle = C.ink; ctx.fill();
+  for (const wx of [-40, 40]) { circle(wx, 62, 22, C.ink); circle(wx, 62, 8, '#D9D2C3'); }
+  ctx.font = '900 66px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = C.ink; ctx.fillText(letter, 0, -2);
+  ctx.restore();
+}
+/** a train of letter cars on a rail. letters[], o = { gap (165), s, lift(i) → dy, hi(i), fade(i), red(i), linkHi(i) (coupler i↔i+1 yellow),
+ *  pop(i) 0..1 scale, rail (bool, default true) }. Couplers join neighbours only while they sit at the same height. Returns x(i) */
+export function train(cx, y, letters, o = {}) {
+  const s = o.s || 1, gap = (o.gap || 165) * s, n = letters.length, x = (i) => cx + (i - (n - 1) / 2) * gap;
+  const dy = (i) => (o.lift ? o.lift(i) : 0), p = (i) => (o.pop ? o.pop(i) : 1);
+  if (o.rail !== false) {
+    const x0 = x(0) - 110 * s, x1 = x(n - 1) + 110 * s;
+    for (let k = x0 + 20; k < x1; k += 46 * s) { rr(k, y + 82 * s, 16 * s, 26 * s, 4); ctx.fillStyle = '#C9B48E'; ctx.fill(); }
+    line([[x0, y + 88 * s], [x1, y + 88 * s]], C.ink, 9 * s);
+  }
+  for (let i = 0; i < n - 1; i++) {
+    if (Math.abs(dy(i) - dy(i + 1)) > 1 || p(i) < 1 || p(i + 1) < 1) continue;
+    const yy = y + dy(i) + 20 * s, hi = o.linkHi && o.linkHi(i);
+    line([[x(i) + 60 * s, yy], [x(i + 1) - 60 * s, yy]], C.ink, 22 * s);
+    if (hi) line([[x(i) + 60 * s, yy], [x(i + 1) - 60 * s, yy]], C.yellow, 11 * s);
+  }
+  letters.forEach((l, i) => trainCar(x(i), y + dy(i), s * p(i), l, { hi: o.hi && o.hi(i), fade: o.fade ? o.fade(i) : 0, red: o.red && o.red(i) }));
+  return x;
+}
+/** nested sets: big outer circle (label A at its top rim) with a smaller inner circle (label B) in its lower part.
+ *  pa / pb = pop 0..1 of outer / inner. Returns { inner: [x, y, r], outer: [x, y, R] } */
+export function nestSets(x, y, R, r, pa, pb, la = 'SUBSEQUENCES', lb = 'SUBSTRINGS') {
+  const iy = y + R - r - 40;
+  if (pa > 0) { ctx.save(); ctx.translate(x, y); ctx.scale(pa, pa);
+    circle(0, 0, R, C.white); ctx.lineWidth = 10; ctx.strokeStyle = C.ink; ctx.beginPath(); ctx.arc(0, 0, R, 0, TAU); ctx.stroke(); ctx.restore();
+    pill(la, x, y - R + 70, 46, C.ink, C.white, pa); }
+  if (pb > 0) { ctx.save(); ctx.translate(x, iy); ctx.scale(pb, pb);
+    circle(0, 0, r, C.yellow); ctx.lineWidth = 10; ctx.strokeStyle = C.ink; ctx.beginPath(); ctx.arc(0, 0, r, 0, TAU); ctx.stroke(); ctx.restore();
+    pill(lb, x, iy - r + 60, 40, C.ink, C.yellow, pb); }
+  return { inner: [x, iy, r], outer: [x, y, R] };
+}
+/** small word chip ("plan"), flat rounded card. hi = yellow, red = red outline */
+export function wordChip(text, x, y, s = 1, hi = false, red = false) {
+  if (s <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  ctx.font = '900 60px Inter'; const w = ctx.measureText(text).width + 60;
+  rr(-w / 2, -36, w, 84, 20); ctx.fillStyle = '#D9D2C3'; ctx.fill();
+  rr(-w / 2, -44, w, 84, 20); ctx.fillStyle = hi ? C.yellow : C.white; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = red ? C.red : C.ink; ctx.stroke();
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = C.ink; ctx.fillText(text, 0, 0);
+  ctx.restore();
 }
