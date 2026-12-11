@@ -31,7 +31,7 @@
 - [x] 2. Reverse a string (DSA #16) https://www.youtube.com/watch?v=HafCei-_Hno
 - [x] 3. Palindrome check (DSA #17) https://www.youtube.com/watch?v=UicHhDm8BBg
 - [x] 4. Anagram check (DSA #18) https://www.youtube.com/watch?v=lUTt1dsiEag
-- [ ] 5. Count characters with a frequency table
+- [x] 5. Count characters with a frequency table (DSA #19) https://www.youtube.com/watch?v=s_tIqPmXB9o
 - [ ] 6. Substring vs subsequence
 - [ ] 7. Strings are immutable
 

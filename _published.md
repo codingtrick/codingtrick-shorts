@@ -20,3 +20,4 @@
 2026-12-10 | Chapter 03 | Strings | long video | Strings Explained: Complete Beginner Guide | DSA Chapter 3 | https://www.youtube.com/watch?v=chrgjDTLWPQ (private, goes public 2026-12-10 18:00 IST)
 2026-12-10 | Lesson 17 | Palindrome check | style inside-out | Palindrome Check Explained in 60 Seconds | DSA #17 #shorts | https://www.youtube.com/watch?v=UicHhDm8BBg (no long-video link yet) | IG: https://www.instagram.com/reel/DgwIFEttRAe/
 2026-12-10 | Lesson 18 | Anagram check | style inside-out | Anagram Check: Same Letters, Different Word | https://www.youtube.com/watch?v=lUTt1dsiEag | IG: https://www.instagram.com/reel/Dgw-ewSNbGL/
+2026-12-11 | Lesson 19 | Count characters with a frequency table | style inside-out | Count Characters: One Pass, Every Count | https://www.youtube.com/watch?v=s_tIqPmXB9o | IG: https://www.instagram.com/reel/Dgys5zzxXxm/
