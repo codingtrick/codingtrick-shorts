@@ -21,3 +21,4 @@
 2026-12-10 | Lesson 17 | Palindrome check | style inside-out | Palindrome Check Explained in 60 Seconds | DSA #17 #shorts | https://www.youtube.com/watch?v=UicHhDm8BBg (no long-video link yet) | IG: https://www.instagram.com/reel/DgwIFEttRAe/
 2026-12-10 | Lesson 18 | Anagram check | style inside-out | Anagram Check: Same Letters, Different Word | https://www.youtube.com/watch?v=lUTt1dsiEag | IG: https://www.instagram.com/reel/Dgw-ewSNbGL/
 2026-12-11 | Lesson 19 | Count characters with a frequency table | style inside-out | Count Characters: One Pass, Every Count | https://www.youtube.com/watch?v=s_tIqPmXB9o | IG: https://www.instagram.com/reel/Dgys5zzxXxm/
+2026-12-11 | Lesson 20 | Substring vs subsequence | style inside-out | Substring vs Subsequence: Pant Hides in Planet | https://www.youtube.com/watch?v=bOUpHloPwM4 | IG: https://www.instagram.com/reel/DgzicoHhp4J/

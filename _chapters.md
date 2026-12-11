@@ -32,7 +32,7 @@
 - [x] 3. Palindrome check (DSA #17) https://www.youtube.com/watch?v=UicHhDm8BBg
 - [x] 4. Anagram check (DSA #18) https://www.youtube.com/watch?v=lUTt1dsiEag
 - [x] 5. Count characters with a frequency table (DSA #19) https://www.youtube.com/watch?v=s_tIqPmXB9o
-- [ ] 6. Substring vs subsequence
+- [x] 6. Substring vs subsequence (DSA #20) https://www.youtube.com/watch?v=bOUpHloPwM4
 - [ ] 7. Strings are immutable
 
 ## Chapter 4: Linked lists
