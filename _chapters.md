@@ -33,7 +33,7 @@
 - [x] 4. Anagram check (DSA #18) https://www.youtube.com/watch?v=lUTt1dsiEag
 - [x] 5. Count characters with a frequency table (DSA #19) https://www.youtube.com/watch?v=s_tIqPmXB9o
 - [x] 6. Substring vs subsequence (DSA #20) https://www.youtube.com/watch?v=bOUpHloPwM4
-- [ ] 7. Strings are immutable
+- [x] 7. Strings are immutable (DSA #21) https://www.youtube.com/watch?v=Ug2xqyvjrec
 
 ## Chapter 4: Linked lists
 - long: planned | publish Mon 2026-12-14 18:00 IST
