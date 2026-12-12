@@ -1139,3 +1139,66 @@ export function strRow(cx, y, letters, o = {}) {
     ctx.restore();
   });
 }
+
+// ═════════════════════════ LINKED LIST KIT (lesson 22) ═════════════════════════
+/** linked-list node: value cell (left) + next cell (right). 270x150 at s = 1, centred at x, y.
+ *  o = { hi (yellow value), hiNext, red, mem, addr (own address above), sc, nextText (address or 'null') } */
+export function llNode(x, y, s, val, o = {}) {
+  const k = s * (o.sc ?? 1); if (k <= 0) return;
+  const mem = !!o.mem;
+  ctx.save(); ctx.translate(x, y); ctx.scale(k, k);
+  rr(-135, -67, 270, 150, 24); ctx.fillStyle = mem ? '#06131F' : '#D9D2C3'; ctx.fill();
+  rr(-135, -75, 270, 150, 24); ctx.fillStyle = mem ? C.xnavy : C.white; ctx.fill();
+  if (o.hi) { rr(-135, -75, 150, 150, [24, 0, 0, 24]); ctx.fillStyle = C.yellow; ctx.fill(); }
+  if (o.hiNext) { rr(15, -75, 120, 150, [0, 24, 24, 0]); ctx.fillStyle = C.yellow; ctx.fill(); }
+  rr(-135, -75, 270, 150, 24); ctx.lineWidth = 9; ctx.strokeStyle = o.red ? C.red : mem ? C.cyan : C.ink; ctx.stroke();
+  line([[15, -75], [15, 75]], o.red ? C.red : mem ? C.cyan : C.ink, 7);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = '900 82px Inter'; ctx.fillStyle = o.hi || !mem ? C.ink : C.white; ctx.fillText(String(val), -60, 4);
+  const nt = o.nextText;
+  if (nt != null) { ctx.font = `900 ${String(nt).length > 3 ? 38 : 44}px Inter`; ctx.fillStyle = o.hiNext || !mem ? C.ink : C.cyan; ctx.fillText(String(nt), 75, 4); }
+  else circle(75, 0, 18, o.hiNext || !mem ? C.ink : C.cyan);
+  if (o.addr) { ctx.font = '800 34px Inter'; ctx.fillStyle = mem ? C.cyan : C.ink; ctx.fillText('at ' + o.addr, 0, -108); }
+  ctx.restore();
+}
+/** point on a quadratic link [p0, control, p1] */
+export const linkPoint = ([a, c, b], u) => [
+  (1 - u) * (1 - u) * a[0] + 2 * (1 - u) * u * c[0] + u * u * b[0],
+  (1 - u) * (1 - u) * a[1] + 2 * (1 - u) * u * c[1] + u * u * b[1],
+];
+/** arrow along a quadratic link, drawn to progress p */
+export function llLink(L, p = 1, col = C.yellow, w = 14) {
+  if (p <= 0) return;
+  ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const pts = []; for (let i = 0; i <= 40; i++) pts.push(linkPoint(L, p * i / 40));
+  line(pts, C.ink, w + 12); line(pts, col, w);
+  const e = linkPoint(L, p), b = linkPoint(L, Math.max(0, p - 0.04)), an = Math.atan2(e[1] - b[1], e[0] - b[0]);
+  ctx.translate(e[0], e[1]); ctx.rotate(an); ctx.beginPath(); ctx.moveTo(16, 0); ctx.lineTo(-28, -28); ctx.lineTo(-28, 28); ctx.closePath();
+  ctx.fillStyle = col; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = C.ink; ctx.stroke();
+  ctx.restore();
+}
+/** the walker: a yellow token that hops along links */
+export function walker(x, y, s = 1) {
+  if (s <= 0) return;
+  circle(x, y, 34 * s, C.ink); circle(x, y, 26 * s, C.yellow); circle(x - 8 * s, y - 8 * s, 7 * s, C.white);
+}
+/** treasure-hunt clue card, 260x180 at s = 1 */
+export function clueCard(x, y, s, label, rot = 0, hi = false) {
+  if (s <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s);
+  rr(-130, -82, 260, 180, 20); ctx.fillStyle = '#D9D2C3'; ctx.fill();
+  rr(-130, -90, 260, 180, 20); ctx.fillStyle = hi ? C.yellow : C.white; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = C.ink; ctx.stroke();
+  ctx.font = '900 46px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = C.ink; ctx.fillText(label, 0, -30);
+  for (let i = 0; i < 2; i++) { rr(-90, 14 + i * 32, 180 - i * 50, 14, 7); ctx.fillStyle = hi ? C.ink : '#B9B2A3'; ctx.fill(); }
+  ctx.restore();
+}
+/** treasure chest (treasureChest), 260x200 at s = 1 */
+export function treasureChest(x, y, s) {
+  if (s <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  rr(-130, -100, 260, 90, [70, 70, 0, 0]); ctx.fillStyle = '#C8734A'; ctx.fill(); ctx.lineWidth = 9; ctx.strokeStyle = C.ink; ctx.stroke();
+  rr(-130, -14, 260, 114, [0, 0, 18, 18]); ctx.fillStyle = '#A95C38'; ctx.fill(); ctx.stroke();
+  rr(-130, -26, 260, 28, 8); ctx.fillStyle = C.yellow; ctx.fill(); ctx.stroke();
+  rr(-30, -12, 60, 62, 12); ctx.fillStyle = C.yellow; ctx.fill(); ctx.stroke(); circle(0, 14, 10, C.ink);
+  ctx.restore();
+}

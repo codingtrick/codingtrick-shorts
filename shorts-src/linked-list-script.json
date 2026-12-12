@@ -1,0 +1,86 @@
+{
+ "title": "Linked List: Scattered in Memory, Still in Order",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "lead": 0.4,
+ "outro": 1.2,
+ "gap": 0.2,
+ "music": "bed",
+ "handle": "@codingtrickes",
+ "sources": [
+  "Cormen, Leiserson, Rivest, Stein, Introduction to Algorithms (CLRS), linked lists: order is given by a pointer in each object; list head; NIL ends the list; search is Theta(n) worst case; inserting at the front is O(1)",
+  "Wikipedia, 'Linked list': each node holds data and a reference to the next node; elements need not be stored contiguously; no random access",
+  "GeeksforGeeks, 'Introduction to Linked List': head pointer, last node points to NULL, access is O(n), insertion at front needs no shifting",
+  "Simplification: the pointer is shown as the next node's memory address (as in C); Python and Java use references. Adding in the middle also needs a walk to that spot first, so the video only claims the front"
+ ],
+ "lines": [
+  {
+   "text": "A linked list scatters items all over memory, yet never loses their order.",
+   "caps": "A *LINKED LIST | SCATTERS *ITEMS | ALL OVER *MEMORY | YET *NEVER | LOSES THEIR *ORDER"
+  },
+  {
+   "text": "Think of a treasure hunt,",
+   "caps": "THINK OF A | *TREASURE HUNT"
+  },
+  {
+   "text": "where every clue points to the next one.",
+   "caps": "WHERE EVERY *CLUE | POINTS TO | THE *NEXT ONE"
+  },
+  {
+   "text": "Each item lives in a small box called a node,",
+   "caps": "EACH *ITEM | LIVES IN A | SMALL *BOX | CALLED A *NODE"
+  },
+  {
+   "text": "holding a value and the address of the next node.",
+   "caps": "HOLDING A *VALUE | AND THE *ADDRESS | OF THE *NEXT NODE"
+  },
+  {
+   "text": "The first node is the head.",
+   "caps": "THE FIRST *NODE | IS THE *HEAD"
+  },
+  {
+   "text": "Here the head holds five and points to eight,",
+   "caps": "HERE THE *HEAD | HOLDS *FIVE | AND *POINTS TO 8"
+  },
+  {
+   "text": "eight points to two, and two points to nothing: null.",
+   "caps": "*EIGHT | POINTS TO *TWO | AND TWO POINTS | TO *NOTHING | *NULL"
+  },
+  {
+   "text": "Null simply means the chain ends right here.",
+   "caps": "*NULL SIMPLY | MEANS THE *CHAIN | ENDS RIGHT *HERE"
+  },
+  {
+   "text": "The surprise is that these nodes needn't sit side by side in memory,",
+   "caps": "THE *SURPRISE | IS THAT THESE | NODES *NEEDN'T | SIT *SIDE BY SIDE | IN *MEMORY"
+  },
+  {
+   "text": "so adding one at the front only changes arrows; nothing shifts.",
+   "caps": "SO *ADDING ONE | AT THE *FRONT | ONLY CHANGES *ARROWS | NOTHING *SHIFTS"
+  },
+  {
+   "text": "An array sits in one row, so it can jump straight to any box.",
+   "caps": "AN *ARRAY SITS | IN ONE *ROW | SO IT CAN *JUMP | STRAIGHT TO | ANY *BOX"
+  },
+  {
+   "text": "The catch is that a linked list can't jump to the third item.",
+   "caps": "THE *CATCH | IS THAT A | *LINKED LIST | *CAN'T JUMP | TO THE | *THIRD ITEM"
+  },
+  {
+   "text": "You start at the head and follow every arrow,",
+   "caps": "YOU *START | AT THE *HEAD | AND FOLLOW | EVERY *ARROW"
+  },
+  {
+   "text": "so finding something in a long list can take O of n steps.",
+   "caps": "SO *FINDING | SOMETHING IN A | *LONG LIST | CAN TAKE | *O(n) STEPS"
+  },
+  {
+   "text": "Remember: each node knows the next one. Follow for DSA in order, one idea a day.",
+   "caps": "*REMEMBER | EACH *NODE | KNOWS THE *NEXT ONE | *FOLLOW FOR DSA | IN *ORDER | ONE IDEA A *DAY"
+  },
+  {
+   "text": "And that's exactly how",
+   "caps": "AND THAT'S | EXACTLY *HOW"
+  }
+ ]
+}
