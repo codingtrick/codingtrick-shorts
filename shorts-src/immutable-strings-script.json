@@ -1,0 +1,84 @@
+{
+ "title": "Immutable Strings: You Can't Change One Letter",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "lead": 0.4,
+ "outro": 1.2,
+ "gap": 0.2,
+ "music": "bed",
+ "handle": "@codingtrickes",
+ "sources": [
+  "Python docs, Built-in Types: str is an immutable sequence; 'concatenating immutable sequences always results in a new object', so repeated concatenation has quadratic cost; use str.join",
+  "Python: assigning s[0] = 'b' raises TypeError: 'str' object does not support item assignment",
+  "Java SE API, java.lang.String: 'Strings are constant; their values cannot be changed after they are created'",
+  "C standard library: a string held in a char array can be modified in place (string literals cannot)",
+  "Chapter 3 long video (chapters/03-strings/script.json): same example, cat -> bat, safe to share, loop concatenation O(n^2), join O(n)",
+  "Worked number: 1+2+...+10 = 55 characters copied when a 10-letter string is built one + at a time without optimization. Simplification: some Python implementations (CPython) can sometimes append in place, so the video says each plus CAN copy everything"
+ ],
+ "lines": [
+  {
+   "text": "In Python, strings are immutable, so you can't change even one letter.",
+   "caps": "IN *PYTHON | *STRINGS ARE | *IMMUTABLE | SO YOU *CAN'T | CHANGE EVEN | ONE *LETTER"
+  },
+  {
+   "text": "Think of a printed name tag: you can't erase a letter,",
+   "caps": "THINK OF A | PRINTED *NAME TAG | YOU CAN'T | *ERASE A LETTER"
+  },
+  {
+   "text": "so you print a new tag.",
+   "caps": "SO YOU *PRINT | A *NEW TAG"
+  },
+  {
+   "text": "Try turning the c in cat into a b,",
+   "caps": "TRY *TURNING | THE *C IN CAT | INTO A *B"
+  },
+  {
+   "text": "and Python stops you with a type error.",
+   "caps": "AND PYTHON | *STOPS YOU | WITH A TYPE *ERROR"
+  },
+  {
+   "text": "Java strings work the same way, but in C you can edit them.",
+   "caps": "*JAVA STRINGS | WORK THE *SAME | BUT IN *C | YOU CAN *EDIT THEM"
+  },
+  {
+   "text": "Instead, you glue b onto the rest, a, t,",
+   "caps": "*INSTEAD | YOU *GLUE B | ONTO THE *REST | *A T"
+  },
+  {
+   "text": "and get a new string, bat, while cat stays unchanged.",
+   "caps": "AND GET A | *NEW STRING | *BAT | WHILE *CAT | STAYS *UNCHANGED"
+  },
+  {
+   "text": "The upside is that strings are safe to share, since nobody can change them behind your back.",
+   "caps": "THE *UPSIDE | IS THAT STRINGS | ARE *SAFE TO SHARE | SINCE *NOBODY | CAN *CHANGE THEM | BEHIND YOUR *BACK"
+  },
+  {
+   "text": "The common mistake is adding one letter at a time in a loop,",
+   "caps": "THE COMMON *MISTAKE | IS *ADDING | ONE LETTER | AT A TIME | IN A *LOOP"
+  },
+  {
+   "text": "because each plus can copy everything into a new string.",
+   "caps": "BECAUSE EACH *PLUS | CAN *COPY | EVERYTHING INTO | A *NEW STRING"
+  },
+  {
+   "text": "Build ten letters one plus at a time, and that's fifty five letter copies,",
+   "caps": "BUILD *TEN LETTERS | ONE *PLUS | AT A TIME | AND THAT'S | *55 LETTER COPIES"
+  },
+  {
+   "text": "so with n letters, the work grows like n squared.",
+   "caps": "SO WITH *N LETTERS | THE *WORK | GROWS LIKE | N *SQUARED"
+  },
+  {
+   "text": "Collect them in a list and join once, and it's just O of n.",
+   "caps": "*COLLECT THEM | IN A *LIST | AND *JOIN ONCE | AND IT'S JUST | *O(n)"
+  },
+  {
+   "text": "Remember: to change a string, build a new one. Follow for DSA in order, one idea a day.",
+   "caps": "*REMEMBER | TO *CHANGE A STRING | BUILD A *NEW ONE | *FOLLOW FOR DSA | IN *ORDER | ONE IDEA A *DAY"
+  },
+  {
+   "text": "So don't be surprised:",
+   "caps": "SO DON'T BE | *SURPRISED"
+  }
+ ]
+}

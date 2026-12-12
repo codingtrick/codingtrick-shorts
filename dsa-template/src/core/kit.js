@@ -1096,3 +1096,46 @@ export function wordChip(text, x, y, s = 1, hi = false, red = false) {
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = C.ink; ctx.fillText(text, 0, 0);
   ctx.restore();
 }
+
+// ═════════════════════════ IMMUTABLE KIT (lesson 21) ═════════════════════════
+/** padlock centred at x, y; about 150x190 at s = 1. open = shackle lifted */
+export function padlock(x, y, s, open = false, col = C.yellow) {
+  if (s <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineCap = 'round';
+  const sh = () => { const dy = open ? -34 : 0; ctx.beginPath(); ctx.moveTo(-45, -10 + dy); ctx.lineTo(-45, -45 + dy); ctx.arc(0, -45 + dy, 45, Math.PI, TAU); ctx.lineTo(45, open ? -52 : -10); };
+  sh(); ctx.strokeStyle = C.ink; ctx.lineWidth = 34; ctx.stroke(); sh(); ctx.strokeStyle = '#D9D2C3'; ctx.lineWidth = 18; ctx.stroke();
+  rr(-75, -20, 150, 120, 24); ctx.fillStyle = col; ctx.fill(); ctx.lineWidth = 9; ctx.strokeStyle = C.ink; ctx.stroke();
+  circle(0, 28, 17, C.ink); rr(-7, 30, 14, 40, 6); ctx.fillStyle = C.ink; ctx.fill();
+  ctx.restore();
+}
+/** printed name tag centred at x, y; 500x320 at s = 1 */
+export function nameTag(x, y, s, text, rot = 0, hiFirst = false) {
+  if (s <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s);
+  rr(-250, -150, 500, 320, 36); ctx.fillStyle = '#D9D2C3'; ctx.fill();
+  rr(-250, -160, 500, 320, 36); ctx.fillStyle = C.white; ctx.fill();
+  rr(-250, -160, 500, 96, [36, 36, 0, 0]); ctx.fillStyle = C.shirt; ctx.fill();
+  rr(-250, -160, 500, 320, 36); ctx.lineWidth = 10; ctx.strokeStyle = C.ink; ctx.stroke();
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = C.white; ctx.font = '900 46px Inter'; ctx.fillText('HELLO, MY NAME IS', 0, -109);
+  ctx.font = '900 150px Inter'; ctx.fillStyle = C.ink;
+  if (hiFirst) { const w = ctx.measureText(text).width, w0 = ctx.measureText(text[0]).width; rr(-w / 2 - 8, -28, w0 + 16, 160, 20); ctx.fillStyle = C.yellow; ctx.fill(); ctx.fillStyle = C.ink; }
+  ctx.fillText(text, 0, 55);
+  ctx.restore();
+}
+/** flat pink pencil eraser, centred at x, y */
+export function eraser(x, y, s, rot = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s);
+  rr(-90, -45, 180, 90, 20); ctx.fillStyle = C.pink; ctx.fill(); ctx.lineWidth = 9; ctx.strokeStyle = C.ink; ctx.stroke();
+  rr(10, -45, 80, 90, [0, 20, 20, 0]); ctx.fillStyle = C.shirt; ctx.fill(); ctx.stroke();
+  ctx.restore();
+}
+/** a row of letter cells (a string). o = { mem, s, gap, hi(i), red(i), dy(i), a(i), idx } */
+export function strRow(cx, y, letters, o = {}) {
+  const s = o.s || 1, gap = o.gap || 172 * s;
+  letters.forEach((c, i) => {
+    const a = o.a ? o.a(i) : 1; if (a <= 0) return;
+    ctx.save(); ctx.globalAlpha = Math.min(1, a);
+    box(slotX(i, letters.length, gap, cx), y + (o.dy ? o.dy(i) : 0), { val: c, s, mode: o.hi && o.hi(i) ? 'light' : (o.mem ? 'mem' : 'light'), hi: !!(o.hi && o.hi(i)), red: !!(o.red && o.red(i)), idx: o.idx ? i : null });
+    ctx.restore();
+  });
+}
