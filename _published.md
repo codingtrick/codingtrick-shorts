@@ -23,3 +23,4 @@
 2026-12-11 | Lesson 19 | Count characters with a frequency table | style inside-out | Count Characters: One Pass, Every Count | https://www.youtube.com/watch?v=s_tIqPmXB9o | IG: https://www.instagram.com/reel/Dgys5zzxXxm/
 2026-12-11 | Lesson 20 | Substring vs subsequence | style inside-out | Substring vs Subsequence: Pant Hides in Planet | https://www.youtube.com/watch?v=bOUpHloPwM4 | IG: https://www.instagram.com/reel/DgzicoHhp4J/
 2026-12-12 | Lesson 21 | Strings are immutable | style inside-out | Immutable Strings: You Can't Change One Letter | https://www.youtube.com/watch?v=Ug2xqyvjrec | IG: https://www.instagram.com/reel/Dg1P7uhgNrs/
+2026-12-12 | Lesson 22 | What is a linked list | style inside-out | Linked List: Scattered in Memory, Still in Order | https://www.youtube.com/watch?v=zbnXVRomECY (no long-video link yet) | IG: https://www.instagram.com/reel/Dg2HfweKhav/
