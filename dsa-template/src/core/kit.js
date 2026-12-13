@@ -1267,3 +1267,42 @@ export function raceSplit(o = {}) {
   stepCounter(277, 1178, ls, { bg: ls >= 2 ? C.yellow : C.ink, fg: ls >= 2 ? C.ink : C.white });
   stepCounter(802, 1178, as, { bg: as > 2 ? C.red : C.ink });
 }
+
+// ═════════════════════════ INSERT-AT-HEAD KIT (lesson 24) ═════════════════════════
+/** "null" end block, centred at x, y; 144x104 at sc = 1 */
+export function nullBlock(x, y, hi = false, sc = 1) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
+  rr(-72, -52, 144, 104, 22); ctx.fillStyle = hi ? C.yellow : C.ink; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = C.ink; ctx.stroke();
+  ctx.font = '900 46px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = hi ? C.ink : C.white; ctx.fillText('null', 0, 3);
+  ctx.restore();
+}
+/** zig-zag node positions: N = the new node (7), A/B/C = the old list 5 -> 8 -> 2 */
+export const ZIG = { N: [290, 640], A: [770, 730], B: [300, 910], C: [760, 1070] };
+/** the list 5 -> 8 -> 2 plus a new node 7. o = { mem, n7 (pop 0..1), a7 (7's arrow 0..1), a7col, a7w, head (0 = on 5, 1 = on 7),
+ *  headPop, hi: { N, A, B, C }, lost (0..1 old chain drifts away), red (old chain drawn red) } */
+export function zigList(o = {}) {
+  const P = ZIG, mem = !!o.mem, hi = o.hi || {}, lost = o.lost || 0, red = !!o.red;
+  const col = red ? C.red : mem ? C.cyan : C.yellow;
+  const nd = (k, v, addr, next, extra = {}) => llNode(P[k][0], P[k][1], 1, v, { mem, hi: !!hi[k], addr: mem ? addr : null, nextText: mem ? next : null, ...extra });
+  ctx.save(); ctx.translate(lost * 40, lost * 30);
+  llLink([[845, 802], [815, 900], [440, 902]], 1, col);
+  llLink([[375, 988], [400, 1078], [622, 1072]], 1, col);
+  nd('A', 5, '200', '740', { red }); nd('B', 8, '740', '512', { red }); nd('C', 2, '512', 'null', { red });
+  ctx.restore();
+  const n7 = o.n7 || 0, a7 = o.a7 || 0;
+  if (n7 > 0) {
+    nd('N', 7, '360', a7 >= 1 ? '200' : null, { sc: n7 });
+    llLink([[365, 718], [440, 790], [618, 738]], a7, o.a7col || col, o.a7w || 14);
+  }
+  const h = o.head || 0;
+  ptr(lerp(P.A[0] - 30, P.N[0] - 30, h), lerp(P.A[1], P.N[1], h) - 218, 'HEAD', o.headPop ?? 1);
+}
+/** a short horizontal list: first node is the new one (yellow, HEAD above, yellow arrow) */
+export function miniList(y, a, vals) {
+  if (a <= 0) return;
+  const xs = [150, 410, 670, 930];
+  vals.forEach((v, i) => llNode(xs[i], y, 0.62, v, { hi: i === 0, sc: a }));
+  for (let i = 0; i < 3; i++) llLink([[xs[i] + 47, y], [xs[i] + 100, y], [xs[i + 1] - 90, y]], a, i === 0 ? C.yellow : C.ink, i === 0 ? 14 : 7);
+  ptr(xs[0], y - 125, 'HEAD', 0.7 * a);
+}

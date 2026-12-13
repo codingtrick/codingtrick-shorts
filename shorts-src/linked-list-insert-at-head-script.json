@@ -1,0 +1,98 @@
+{
+ "title": "Linked List Insert at Head: Nothing Moves",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "lead": 0.4,
+ "outro": 1.2,
+ "gap": 0.2,
+ "music": "bed",
+ "handle": "@codingtrickes",
+ "sources": [
+  "Cormen, Leiserson, Rivest, Stein, Introduction to Algorithms (CLRS), linked lists: LIST-PREPEND sets the new element's next to the old head, then makes the list head point to it, in O(1) time",
+  "Kansas State University CC310, 'Singly Linked Lists - Insertion' https://textbooks.cs.ksu.edu/cc310/9-lists/5-singly-linked-lists-insertion/",
+  "Emory University CS, 'Inserting at the head of a linked list' https://www.cs.emory.edu/~cheung/Courses/561/Syllabus/3-C/ll-head.html",
+  "Simplifications: a singly linked list with only a head pointer; creating the node and storing its value are not counted as arrow changes; the list is assumed to have no other reference to the old first node"
+ ],
+ "lines": [
+  {
+   "text": "Insert at the head of a linked list, and nothing else has to move.",
+   "caps": "*INSERT | AT THE *HEAD | OF A *LINKED LIST | AND *NOTHING | ELSE HAS | TO *MOVE"
+  },
+  {
+   "text": "Think of a treasure hunt:",
+   "caps": "THINK OF A | *TREASURE HUNT:"
+  },
+  {
+   "text": "a new first clue only needs to point at the old one.",
+   "caps": "A NEW *FIRST CLUE | ONLY NEEDS | TO *POINT | AT THE *OLD ONE"
+  },
+  {
+   "text": "Here, head points to five, then eight, then two.",
+   "caps": "HERE, *HEAD | POINTS TO *FIVE, | THEN *EIGHT, | THEN *TWO"
+  },
+  {
+   "text": "Head simply remembers where the first node is.",
+   "caps": "HEAD SIMPLY | *REMEMBERS | WHERE THE | *FIRST NODE IS"
+  },
+  {
+   "text": "To put seven in front, first make a new node.",
+   "caps": "TO PUT *SEVEN | IN *FRONT, | FIRST MAKE | A NEW *NODE"
+  },
+  {
+   "text": "Next, point its arrow at five, the current head.",
+   "caps": "NEXT, *POINT | ITS *ARROW | AT *FIVE, | THE CURRENT *HEAD"
+  },
+  {
+   "text": "Then move head to the new node.",
+   "caps": "THEN *MOVE HEAD | TO THE *NEW NODE"
+  },
+  {
+   "text": "Done: seven, five, eight, two.",
+   "caps": "*DONE: | SEVEN, *FIVE, | EIGHT, *TWO"
+  },
+  {
+   "text": "Five, eight and two never moved an inch.",
+   "caps": "*FIVE, EIGHT | AND *TWO | NEVER *MOVED | AN *INCH"
+  },
+  {
+   "text": "The classic mistake is moving head first.",
+   "caps": "THE CLASSIC | *MISTAKE | IS MOVING | HEAD *FIRST"
+  },
+  {
+   "text": "Then nothing points to five, and the old list is lost.",
+   "caps": "THEN *NOTHING | POINTS TO *FIVE, | AND THE *OLD LIST | IS *LOST"
+  },
+  {
+   "text": "With no arrow left, there is no way back.",
+   "caps": "WITH NO *ARROW | LEFT, | THERE IS | NO WAY *BACK"
+  },
+  {
+   "text": "An array would slide every item over to make room.",
+   "caps": "AN *ARRAY WOULD | *SLIDE | EVERY *ITEM OVER | TO MAKE *ROOM"
+  },
+  {
+   "text": "With a thousand items, that means a thousand moves.",
+   "caps": "WITH A *THOUSAND | ITEMS, | THAT MEANS | A THOUSAND *MOVES"
+  },
+  {
+   "text": "Here it's two arrow changes, for three items or a million.",
+   "caps": "HERE IT'S | *TWO ARROW | *CHANGES, | FOR *THREE ITEMS | OR A *MILLION"
+  },
+  {
+   "text": "That's O of one: constant time.",
+   "caps": "THAT'S *O(1): | *CONSTANT TIME"
+  },
+  {
+   "text": "An empty list? The new node just points to null.",
+   "caps": "AN *EMPTY LIST? | THE NEW *NODE | JUST *POINTS | TO *NULL"
+  },
+  {
+   "text": "Point first, then move head. Follow for DSA in order, one idea a day.",
+   "caps": "*POINT FIRST, | THEN *MOVE HEAD | *FOLLOW FOR DSA | IN *ORDER, | ONE IDEA A *DAY"
+  },
+  {
+   "text": "So go ahead:",
+   "caps": "SO GO *AHEAD:"
+  }
+ ]
+}
