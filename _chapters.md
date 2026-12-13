@@ -38,7 +38,7 @@
 ## Chapter 4: Linked lists
 - long: planned | publish Mon 2026-12-14 18:00 IST
 - [x] 1. What is a linked list (DSA #22) https://www.youtube.com/watch?v=zbnXVRomECY
-- [ ] 2. Linked list vs array [race]
+- [x] 2. Linked list vs array [race] (DSA #23) https://www.youtube.com/watch?v=cVXxK3o_agE
 - [ ] 3. Insert at head
 - [ ] 4. Delete a node
 - [ ] 5. Reverse a linked list
