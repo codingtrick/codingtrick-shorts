@@ -39,7 +39,7 @@
 - long: planned | publish Mon 2026-12-14 18:00 IST
 - [x] 1. What is a linked list (DSA #22) https://www.youtube.com/watch?v=zbnXVRomECY
 - [x] 2. Linked list vs array [race] (DSA #23) https://www.youtube.com/watch?v=cVXxK3o_agE
-- [ ] 3. Insert at head
+- [x] 3. Insert at head (DSA #24) https://www.youtube.com/watch?v=6Yv4d6uBlZ0
 - [ ] 4. Delete a node
 - [ ] 5. Reverse a linked list
 - [ ] 6. Doubly linked list
