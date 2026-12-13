@@ -1,0 +1,94 @@
+{
+ "title": "Linked List vs Array: Who Adds to the Front Faster?",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "lead": 0.4,
+ "outro": 1.2,
+ "gap": 0.2,
+ "music": "bed",
+ "handle": "@codingtrickes",
+ "sources": [
+  "Cormen, Leiserson, Rivest, Stein, Introduction to Algorithms (CLRS), linked lists: inserting at the front is O(1), reaching an item means following pointers, Theta(n) worst case; arrays give constant-time access by index",
+  "GeeksforGeeks, 'Which is better linked list or array?' https://www.geeksforgeeks.org/?p=1196181",
+  "Wikipedia, 'Linked list': comparison table, insert at beginning Theta(1) for linked lists and Theta(n) for arrays; indexing Theta(n) vs Theta(1)",
+  "Simplifications: a plain contiguous array with one spare slot (no resize) and a singly linked list; only item moves and pointer changes are counted, not writing the new value or creating the node; ring buffers and deques can add to an array's front without shifting"
+ ],
+ "lines": [
+  {
+   "text": "Linked list or array: which adds to the front of a thousand items faster? Pick one.",
+   "caps": "*LINKED LIST | OR *ARRAY: | WHICH ADDS | TO THE *FRONT | OF A *THOUSAND | ITEMS *FASTER? | *PICK ONE"
+  },
+  {
+   "text": "An array is like people squeezed on a bench:",
+   "caps": "AN *ARRAY | IS LIKE *PEOPLE | SQUEEZED ON A *BENCH"
+  },
+  {
+   "text": "a newcomer up front makes everyone slide.",
+   "caps": "A *NEWCOMER | UP *FRONT | MAKES EVERYONE *SLIDE"
+  },
+  {
+   "text": "A linked list is a treasure hunt:",
+   "caps": "A *LINKED LIST | IS A *TREASURE HUNT"
+  },
+  {
+   "text": "a new first clue just points at the old one.",
+   "caps": "A NEW *FIRST CLUE | JUST *POINTS | AT THE *OLD ONE"
+  },
+  {
+   "text": "Same items, same new one, go!",
+   "caps": "SAME *ITEMS | SAME *NEW ONE | *GO!"
+  },
+  {
+   "text": "The array slides its items over, one by one,",
+   "caps": "THE ARRAY *SLIDES | ITS ITEMS *OVER | ONE BY *ONE"
+  },
+  {
+   "text": "starting from the back, so nothing gets overwritten.",
+   "caps": "STARTING FROM | THE *BACK | SO NOTHING GETS | *OVERWRITTEN"
+  },
+  {
+   "text": "The list points its new node at the old head,",
+   "caps": "THE LIST *POINTS | ITS NEW *NODE | AT THE OLD *HEAD"
+  },
+  {
+   "text": "then moves head to the new node.",
+   "caps": "THEN MOVES *HEAD | TO THE *NEW NODE"
+  },
+  {
+   "text": "Order matters: move head first, and you lose the list.",
+   "caps": "*ORDER MATTERS | MOVE *HEAD FIRST | AND YOU *LOSE | THE *LIST"
+  },
+  {
+   "text": "The array is still sliding its items, so:",
+   "caps": "THE ARRAY IS | STILL *SLIDING | ITS *ITEMS, SO:"
+  },
+  {
+   "text": "linked list wins!",
+   "caps": "LINKED LIST | *WINS!"
+  },
+  {
+   "text": "A thousand moves against two arrows.",
+   "caps": "A *THOUSAND MOVES | AGAINST *TWO ARROWS"
+  },
+  {
+   "text": "That's O of n for the array, O of one for the list.",
+   "caps": "THAT'S *O(n) | FOR THE *ARRAY | *O(1) | FOR THE *LIST"
+  },
+  {
+   "text": "Still, the array jumps straight to item five hundred,",
+   "caps": "STILL, THE *ARRAY | *JUMPS STRAIGHT | TO ITEM *500"
+  },
+  {
+   "text": "while a linked list walks there node by node.",
+   "caps": "WHILE A *LINKED LIST | *WALKS THERE | NODE BY *NODE"
+  },
+  {
+   "text": "Front adds suit linked lists, jumps suit arrays. Follow for DSA in order, one idea a day.",
+   "caps": "*FRONT ADDS | SUIT *LINKED LISTS | *JUMPS | SUIT *ARRAYS | *FOLLOW FOR DSA | IN *ORDER | ONE IDEA A *DAY"
+  },
+  {
+   "text": "So here's the question again:",
+   "caps": "SO HERE'S | THE *QUESTION | *AGAIN"
+  }
+ ]
+}

@@ -1202,3 +1202,68 @@ export function treasureChest(x, y, s) {
   rr(-30, -12, 60, 62, 12); ctx.fillStyle = C.yellow; ctx.fill(); ctx.stroke(); circle(0, 14, 10, C.ink);
   ctx.restore();
 }
+
+// ═════════════════════════ RACE: split screen + step counters ═════════════════════════
+// Rows (local, centre of first item = 0): items 1,2,3, the free slot they shift into, "⋮", 999, 1000, spare / null.
+export const RACE_ROWS = [0, 74, 148, 222, 288, 352, 426, 500];
+function raceCell(x, y, label, o = {}) {
+  const w = o.w || 170;
+  rr(x - w / 2, y - 31, w, 62, 16); ctx.fillStyle = o.fill || C.white; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = o.stroke || C.ink; ctx.stroke();
+  ctx.font = '900 38px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = o.fg || C.ink; ctx.fillText(String(label), x, y + 3);
+}
+function raceDots(x, y) { for (const d of [-17, 0, 17]) circle(x, y + d, 6, C.ink); }
+/** contiguous array of items 1..1000 + one spare slot. k = item moves done (fraction = the move in progress, last item first).
+ *  o.drop 0..1: the NEW item moves into the freed first slot */
+export function raceArray(x, y, s, k, o = {}) {
+  const R = RACE_ROWS, m = (i) => clamp(k - (1000 - i));
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  for (const [a, b] of [[R[0], R[3]], [R[5], R[7]]]) { rr(-96, a - 39, 192, b - a + 78, 22); ctx.fillStyle = C.floor; ctx.fill(); ctx.lineWidth = 7; ctx.strokeStyle = C.ink; ctx.stroke(); }
+  for (const i of [0, 1, 2, 3, 5, 6, 7]) { rr(-85, R[i] - 31, 170, 62, 16); ctx.setLineDash([14, 12]); ctx.lineWidth = 4; ctx.strokeStyle = '#B9B2A3'; ctx.stroke(); ctx.setLineDash([]); }
+  raceDots(0, R[4]);
+  if (k > 3 && k < 997) for (const dx of [-48, 48]) { const yy = R[4] - 16 + ((k * 0.13) % 1) * 18; for (const e of [0, 16]) line([[dx - 15, yy + e - 8], [dx, yy + e + 6], [dx + 15, yy + e - 8]], C.red, 8); }
+  const item = (label, y0, mv) => raceCell(0, y0 + 74 * mv, label, { fill: mv > 0 && mv < 1 ? C.yellow : C.white });
+  if (k > 2) raceCell(0, lerp(R[4] + 20, R[5], clamp(k - 2)), 998);
+  item(1000, R[6], m(1000)); item(999, R[5], m(999)); item(3, R[2], m(3)); item(2, R[1], m(2)); item(1, R[0], m(1));
+  const d = o.drop || 0, nx = lerp(-200, 0, d);
+  raceCell(nx, R[0], 'NEW', { w: lerp(116, 170, d), fill: C.yellow });
+  ctx.restore();
+}
+/** linked list of the same 1,000 items. a = new node's arrow to the old first node, h = HEAD moving to the new node.
+ *  o.lost: HEAD moved first (wrong order): the old chain is cut loose */
+export function raceList(x, y, s, a = 0, h = 0, o = {}) {
+  const R = RACE_ROWS, lost = o.lost || 0;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  ctx.save(); ctx.translate(lost * 34, lost * 46); ctx.rotate(lost * 0.05);
+  const st = lost > 0 ? C.red : C.ink;
+  const down = (y0, y1) => { line([[0, y0 + 30], [0, y1 - 40]], st, 8); ctx.beginPath(); ctx.moveTo(-14, y1 - 46); ctx.lineTo(14, y1 - 46); ctx.lineTo(0, y1 - 31); ctx.closePath(); ctx.fillStyle = st; ctx.fill(); };
+  down(R[0], R[1]); down(R[1], R[2]); down(R[2], R[3] + 20); down(R[4] + 12, R[5]); down(R[5], R[6]); down(R[6], R[7]);
+  [[1, 0], [2, 1], [3, 2], [999, 5], [1000, 6]].forEach(([v, i]) => raceCell(0, R[i], v, { stroke: st }));
+  raceDots(0, (R[3] + R[4]) / 2 + 6);
+  raceCell(0, R[7], 'null', { w: 130, fill: C.ink, fg: C.white, stroke: st });
+  ctx.restore();
+  raceCell(-200, 150, 'NEW', { w: 116, fill: C.yellow });
+  llLink([[-168, 119], [-150, 20], [-96, 4]], a, C.yellow, 10);
+  const hx = lerp(0, -205, h), hy = lerp(-74, 70, h);
+  ptr(hx, hy, 'HEAD', 0.56);
+  ctx.restore();
+}
+/** step counter pill; done adds a tick */
+export function stepCounter(x, y, n, o = {}) {
+  pill(`STEPS: ${Number(n).toLocaleString('en-US')}`, x, y, o.size || 44, o.bg || C.ink, o.fg || C.white, o.sc ?? 1);
+}
+/** the whole race: linked list on the left, array on the right, same 1,000 items. o = { title, titleBg, titleFg, k, a, h, win, hiL, hiR, drop, lost } */
+export function raceSplit(o = {}) {
+  fillAll(C.bg);
+  for (const [px, hi] of [[30, o.win], [555, false]]) { rr(px, 355, 495, 874, 40); ctx.fillStyle = hi ? '#FFE9A0' : C.white; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = C.ink; ctx.stroke(); }
+  if (o.title) pill(o.title, 540, 285, o.titleSize || 56, o.titleBg || C.ink, o.titleFg || C.white, o.titleSc ?? 1);
+  pill('LINKED LIST', 277, 410, 42, o.hiL ? C.yellow : C.ink, o.hiL ? C.ink : C.white);
+  pill('ARRAY', 802, 410, 42, o.hiR ? C.yellow : C.ink, o.hiR ? C.ink : C.white);
+  ctx.font = '900 30px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = C.ink;
+  ctx.fillText('1,000 ITEMS + 1 NEW', 277, 460); ctx.fillText('1,000 ITEMS + 1 NEW', 802, 460);
+  const a = o.a || 0, h = o.h || 0, k = o.k || 0;
+  raceList(362, 604, 1, a, h);
+  raceArray(890, 604, 1, k, { drop: o.drop || 0 });
+  const ls = (a >= 1 ? 1 : 0) + (h >= 1 ? 1 : 0), as = Math.min(1000, Math.floor(k + 1e-6));
+  stepCounter(277, 1178, ls, { bg: ls >= 2 ? C.yellow : C.ink, fg: ls >= 2 ? C.ink : C.white });
+  stepCounter(802, 1178, as, { bg: as > 2 ? C.red : C.ink });
+}
