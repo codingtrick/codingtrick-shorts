@@ -36,7 +36,7 @@
 - [x] 7. Strings are immutable (DSA #21) https://www.youtube.com/watch?v=Ug2xqyvjrec
 
 ## Chapter 4: Linked lists
-- long: planned | publish Mon 2026-12-14 18:00 IST
+- long: uploaded | https://www.youtube.com/watch?v=B5g0ghyJU2Q | goes public Mon 2026-12-14 18:00 IST | title "Linked Lists Explained: Complete Beginner Guide | DSA Chapter 4"
 - [x] 1. What is a linked list (DSA #22) https://www.youtube.com/watch?v=zbnXVRomECY
 - [x] 2. Linked list vs array [race] (DSA #23) https://www.youtube.com/watch?v=cVXxK3o_agE
 - [x] 3. Insert at head (DSA #24) https://www.youtube.com/watch?v=6Yv4d6uBlZ0
