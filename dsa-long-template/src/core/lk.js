@@ -253,3 +253,53 @@ export function nodes(cx, y, vals, k = vals.length, gap = 300) {
       if (p > 0.9) { ctx.beginPath(); ctx.moveTo(x + gap - 96, y - 4); ctx.lineTo(x + gap - 124, y - 24); ctx.lineTo(x + gap - 124, y + 16); ctx.closePath(); ctx.fillStyle = C.red; ctx.fill(); } }
   });
 }
+
+// ---------- chapter 4 additions (linked lists; same flat look) ----------
+/** linked-list node: value cell + link cell. o = { s, sc, hi, red, mem, nil (slash = points to None), rot } ; 200x120 at s = 1 */
+export function node(x, y, val, o = {}) {
+  const s = (o.s ?? 1) * (o.sc ?? 1); if (s <= 0) return;
+  const mem = o.mem, edge = o.red ? C.red : mem ? C.cyan : C.ink;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(o.rot || 0); ctx.scale(s, s);
+  rr(-100, -52, 200, 120, 22); ctx.fillStyle = mem ? '#06131F' : o.hi ? '#E0B520' : '#D9D2C3'; ctx.fill();
+  rr(-100, -60, 200, 120, 22); ctx.fillStyle = mem ? C.xnavy : o.hi ? C.yellow : C.white; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = edge; ctx.stroke();
+  line([[36, -60], [36, 60]], edge, 6);
+  txt(String(val), -32, 3, String(val).length > 2 ? 50 : 66, mem ? C.white : C.ink, {});
+  if (o.nil) line([[52, 34], [84, -34]], C.red, 10); else circle(68, 0, 13, C.red);
+  ctx.restore();
+}
+/** link arrow from (x0,y0) to (x1,y1), drawn to progress p; bend > 0 curves upward */
+export function link(x0, y0, x1, y1, p = 1, col = C.red, bend = 0, w = 10) {
+  if (p <= 0.02) return;
+  const mx = (x0 + x1) / 2, my = (y0 + y1) / 2 - bend * 2, at = (u) => [(1 - u) * (1 - u) * x0 + 2 * u * (1 - u) * mx + u * u * x1, (1 - u) * (1 - u) * y0 + 2 * u * (1 - u) * my + u * u * y1];
+  const pts = []; for (let i = 0; i <= 30; i++) pts.push(at((i / 30) * Math.min(1, p)));
+  line(pts, col, w);
+  const e = at(Math.min(1, p)), b = at(Math.max(0, Math.min(1, p) - 0.08)), an = Math.atan2(e[1] - b[1], e[0] - b[0]);
+  ctx.save(); ctx.translate(e[0], e[1]); ctx.rotate(an); ctx.beginPath(); ctx.moveTo(8, 0); ctx.lineTo(-30, -22); ctx.lineTo(-30, 22); ctx.closePath(); ctx.fillStyle = col; ctx.fill(); ctx.restore();
+}
+/** a row of linked nodes. o = { gap, s, mem, b: [{sc,hi,red,dx,dy,val,skip,nil}], lp: [link progress or 0], nil (slash on last) } */
+export function chain(cx, y, vals, o = {}) {
+  const n = vals.length, gap = o.gap || 280, s = o.s || 1, b = o.b || [];
+  const pos = vals.map((v, i) => [slotX(i, n, gap, cx) + (b[i]?.dx || 0), y + (b[i]?.dy || 0)]);
+  vals.forEach((v, i) => { const q = b[i] || {}; if (q.skip) return; node(pos[i][0], pos[i][1], q.val ?? v, { s, sc: q.sc ?? 1, hi: q.hi, red: q.red, mem: o.mem, nil: q.nil ?? (i === n - 1 && o.nil !== false) }); });
+  for (let i = 0; i < n - 1; i++) {
+    const a = b[i] || {}, c = b[i + 1] || {}; if (a.skip || c.skip || (a.sc ?? 1) <= 0.5 || (c.sc ?? 1) <= 0.5) continue;
+    link(pos[i][0] + 68 * s, pos[i][1], pos[i + 1][0] - 108 * s, pos[i + 1][1], o.lp?.[i] ?? 1);
+  }
+  return pos;
+}
+/** labelled pointer: chip + arrow pointing down at (x,y); below = true points up from underneath */
+export function ptr(x, y, label, col = C.shirt, sc = 1, below = false) {
+  if (sc <= 0) return; ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc); if (below) ctx.scale(1, -1);
+  ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-26, -36); ctx.lineTo(-10, -36); ctx.lineTo(-10, -70); ctx.lineTo(10, -70); ctx.lineTo(10, -36); ctx.lineTo(26, -36); ctx.closePath();
+  ctx.fillStyle = col; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = C.ink; ctx.stroke(); ctx.restore();
+  if (label) K.pill(label, x, y + (below ? 106 : -106) * sc, 36, col, col === C.yellow || col === C.cyan ? C.ink : C.white, sc);
+}
+/** one flat cinema / chair seat with a number on it */
+export function seat(x, y, val, col = C.shirt, sc = 1) {
+  if (sc <= 0) return; ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
+  rr(-58, -90, 116, 130, 30); ctx.fillStyle = col; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = C.ink; ctx.stroke();
+  rr(-68, 26, 136, 46, 18); ctx.fillStyle = col; ctx.fill(); ctx.stroke();
+  line([[-46, 76], [-46, 110]], C.ink, 14); line([[46, 76], [46, 110]], C.ink, 14);
+  if (val != null) txt(String(val), 0, -30, 60, C.white, {});
+  ctx.restore();
+}

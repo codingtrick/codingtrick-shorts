@@ -1,0 +1,324 @@
+{
+ "title": "Linked Lists Explained: Complete Beginner Guide | DSA Chapter 4",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "lead": 0.5,
+ "outro": 1.4,
+ "gap": 0.28,
+ "music": "bed",
+ "handle": "@codingtrickes",
+ "sources": [
+  "CLRS, Introduction to Algorithms, section 10.2 Linked lists: singly, doubly and circular lists; search Theta(n); insert at head and splice/delete O(1)",
+  "Wikipedia, Linked list: nodes and links, head/tail, extra memory for links, poor cache locality, singly/doubly/circular",
+  "Wikipedia, Cycle detection (Floyd's tortoise and hare); GeeksforGeeks, Find the middle of a linked list and Reverse a linked list (O(n) time, O(1) space)",
+  "Python docs, collections.deque (O(1) appends and pops at both ends); CPython Modules/_collectionsmodule.c (deque as a doubly linked list of blocks)",
+  "Linux kernel docs, core-api/list: Linked Lists in Linux"
+ ],
+ "lines": [
+  {
+   "text": "Linked lists are one of the most important data structures in programming, and a favourite topic in coding interviews.",
+   "section": "Intro"
+  },
+  {
+   "text": "In the next ten minutes, you'll learn what a linked list is, and how it lives in your computer's memory, and why programmers still use it every day."
+  },
+  {
+   "text": "You'll also learn how to search it, insert, delete and reverse it, and what each step costs."
+  },
+  {
+   "text": "No experience needed. We'll go one small step at a time, starting with a problem."
+  },
+  {
+   "text": "An array keeps its values side by side in memory, like seats in one row of a cinema.",
+   "section": "The problem with arrays"
+  },
+  {
+   "text": "Now imagine a friend arrives late, and wants to sit in the very first seat of that row."
+  },
+  {
+   "text": "Everybody already sitting there has to stand up and shift one place along to make room."
+  },
+  {
+   "text": "For an array with a million values, that's about a million moves, which we call O of n."
+  },
+  {
+   "text": "A linked list solves this problem in a very different way. It gives up the neat row, and connects the values instead."
+  },
+  {
+   "text": "A linked list is a chain of small boxes called nodes, kept in a definite order.",
+   "section": "What is a linked list"
+  },
+  {
+   "text": "Each node holds just two things: a value, which is your data, and a link to the next node."
+  },
+  {
+   "text": "Think of a treasure hunt. Each clue gives you a prize, and tells you where to find the next clue."
+  },
+  {
+   "text": "The first node is called the head. If you know the head, you can reach every other node."
+  },
+  {
+   "text": "For example, take three nodes holding seven, three and nine. Head points to the seven, the seven points to the three, and the three points to the nine."
+  },
+  {
+   "text": "The last node points to nothing. In Python, we write that as None. In other languages, it's often called null."
+  },
+  {
+   "text": "Here's the big difference from an array. The nodes don't have to sit next to each other.",
+   "section": "Nodes in memory"
+  },
+  {
+   "text": "Picture memory as a long street of numbered houses. One node may live at house two hundred, and the next at house nine hundred."
+  },
+  {
+   "text": "That's perfectly fine, because each node remembers the address of the next one, like a note saying where to go."
+  },
+  {
+   "text": "So a linked list can grow one node at a time, wherever there is free space, without reserving a big block first."
+  },
+  {
+   "text": "The price is that every node uses some extra memory, just to store its link."
+  },
+  {
+   "text": "In Python, a node is a tiny class. It stores a value, and a variable called next.",
+   "section": "A node in code"
+  },
+  {
+   "text": "To build a list, we create the nodes, then connect them."
+  },
+  {
+   "text": "Here, we make three nodes. Then we set seven's next to three, and three's next to nine."
+  },
+  {
+   "text": "The variable head remembers the first node, the seven. Lose the head, and you lose the whole list."
+  },
+  {
+   "text": "To read the list, we start at the head, and follow the links one by one. This is called traversal.",
+   "section": "Walking and searching"
+  },
+  {
+   "text": "We use a temporary pointer, often named current. After we visit each node, current moves forward, to current dot next."
+  },
+  {
+   "text": "When current becomes None, we've reached the end."
+  },
+  {
+   "text": "In code, it's just a short loop. While current is not None, print its value, then step to the next node."
+  },
+  {
+   "text": "Traversal visits every node once, so it takes O of n time."
+  },
+  {
+   "text": "Searching works the same way. To find nine, we check seven, no. Then three, no. Then nine, yes. We found it."
+  },
+  {
+   "text": "And there are no indexes to jump to. To reach the hundredth node, you must pass the ninety-nine before it."
+  },
+  {
+   "text": "An array reads any position in O of one. A linked list needs O of n. That is its biggest weakness."
+  },
+  {
+   "text": "Now the big strength. Let's add the value five at the front of the list.",
+   "section": "Insert at the head"
+  },
+  {
+   "text": "First, we create a new node holding five, and point it at the current head, the seven."
+  },
+  {
+   "text": "Second, we move head to the new node. And that's it."
+  },
+  {
+   "text": "In Python, that is two short lines. New dot next equals head, and then head equals new."
+  },
+  {
+   "text": "Nothing else moves, and nothing gets copied. Whether the list has three nodes or three million, it's the same two steps: O of one."
+  },
+  {
+   "text": "Next, let's insert a four right after the three. First, we walk from the head until we reach the three.",
+   "section": "Insert in the middle or at the end"
+  },
+  {
+   "text": "Then we point the new node at the nine, and only after that, we point the three at the new node."
+  },
+  {
+   "text": "The order matters. If you change the three first, you lose the path to the rest of the list."
+  },
+  {
+   "text": "Walking from the head, we now read five, seven, three, four, nine. The new node is exactly where we wanted it."
+  },
+  {
+   "text": "Relinking takes O of one, but finding the right place takes O of n."
+  },
+  {
+   "text": "Adding at the end also takes O of n, unless you keep a second pointer to the last node, called the tail."
+  },
+  {
+   "text": "To delete a node, we don't need to shift anything, or leave a gap behind. We simply go around it.",
+   "section": "Delete a node"
+  },
+  {
+   "text": "To remove the three, stop at the node just before it, the seven."
+  },
+  {
+   "text": "Then point the seven straight at the node after the three. Now nothing leads to it."
+  },
+  {
+   "text": "Python frees that memory for you. In languages like C, you must free it yourself."
+  },
+  {
+   "text": "Walk the list again: five, seven, four, nine. The three is gone, and no other value had to move."
+  },
+  {
+   "text": "Removing the head is even easier: just move head to the second node, in O of one."
+  },
+  {
+   "text": "A classic interview question is: reverse a linked list. That means we turn every arrow around, so the last node becomes the first.",
+   "section": "Reverse a linked list"
+  },
+  {
+   "text": "We keep three pointers: previous, current, and next. At the start, previous is None, and current is the head."
+  },
+  {
+   "text": "First, save the next node, so we don't lose it."
+  },
+  {
+   "text": "Then point the current node back to previous. After that, move both pointers one step forward."
+  },
+  {
+   "text": "Repeat until current is None, and previous becomes the new head."
+  },
+  {
+   "text": "Try it on one, two, three. First, one points to nothing. Then two points to one, and finally three points to two."
+  },
+  {
+   "text": "Each node is visited once, so it's O of n time, with only O of one extra space."
+  },
+  {
+   "text": "So far, each node only knows the next one. That's called a singly linked list.",
+   "section": "Doubly and circular lists"
+  },
+  {
+   "text": "In a doubly linked list, each node also links back to the previous node, so you can walk the list in both directions, forwards and backwards."
+  },
+  {
+   "text": "It's like the back and forward buttons in a web browser, where you can move either way."
+  },
+  {
+   "text": "The cost is one more link to store, and more links to update."
+  },
+  {
+   "text": "And in a circular linked list, the last node points back to the first, like a playlist on repeat."
+  },
+  {
+   "text": "Here's a clever trick. Send two pointers down the list. The slow one moves one step, and the fast one moves two.",
+   "section": "Fast and slow pointers"
+  },
+  {
+   "text": "When the fast pointer reaches the end, the slow one is standing in the middle."
+  },
+  {
+   "text": "The same trick finds a cycle, where some node links back to an earlier one, so the list never ends."
+  },
+  {
+   "text": "Think of two runners on a circular track. The faster runner keeps gaining, and finally meets the slower one."
+  },
+  {
+   "text": "If there's no loop, the fast pointer simply reaches the end. All of this takes O of n time, and O of one space."
+  },
+  {
+   "text": "Now, three mistakes that trip up beginners.",
+   "section": "Common mistakes"
+  },
+  {
+   "text": "Mistake one: using a node that is None. Always check that current exists before you ask for its value, or its next node."
+  },
+  {
+   "text": "Mistake two: losing the rest of the list, by changing a link before you've saved it."
+  },
+  {
+   "text": "Mistake three: forgetting the special cases, like an empty list, a single node, or changing the head."
+  },
+  {
+   "text": "A good habit is to draw the boxes and arrows on paper before you write any code."
+  },
+  {
+   "text": "Linked lists are used in many places. A music player can use a doubly linked list to jump to the next or previous song.",
+   "section": "Where linked lists are used"
+  },
+  {
+   "text": "Undo history can be kept as a chain of steps, one after another."
+  },
+  {
+   "text": "Python's deque is built from linked blocks, so adding at both ends is fast."
+  },
+  {
+   "text": "The Linux kernel uses linked lists all over, and other structures, like hash tables, often use them too."
+  },
+  {
+   "text": "So when should you choose a linked list over an array? Let's compare them.",
+   "section": "Advantages and disadvantages"
+  },
+  {
+   "text": "Advantages: the list grows and shrinks easily, and inserting or deleting at a known spot takes O of one."
+  },
+  {
+   "text": "Disadvantages: there is no fast jump by position, and every node needs extra memory for its links."
+  },
+  {
+   "text": "Also, nodes are scattered in memory, so walking a linked list is often slower than walking an array."
+  },
+  {
+   "text": "As a simple rule, choose an array for fast reading, and a linked list for frequent changes at the ends."
+  },
+  {
+   "text": "Here's a challenge. Start with eight, then two, then six. Add one at the head, then delete the two. What's left? Pause and think.",
+   "section": "Practice challenge",
+   "gap": 5.0
+  },
+  {
+   "text": "Here's the answer. First, the new node one points to eight, and becomes the head."
+  },
+  {
+   "text": "Then the eight skips over the two, and points to six. The list is one, eight, six."
+  },
+  {
+   "text": "Adding at the head is O of one. Deleting the two needed a short walk, which in general is O of n."
+  },
+  {
+   "text": "One more. The list is ten, twenty, thirty, forty, fifty. Find the middle in a single pass. Pause and think.",
+   "section": "Second challenge",
+   "gap": 5.0
+  },
+  {
+   "text": "Here's the answer. Use fast and slow pointers, and let both of them start at ten."
+  },
+  {
+   "text": "Slow moves to twenty while fast jumps to thirty. Then slow moves to thirty while fast jumps to fifty."
+  },
+  {
+   "text": "Fast is at the last node, so we stop. Slow points to thirty, the middle. That took one pass."
+  },
+  {
+   "text": "Let's recap. A linked list is a chain of nodes, and each node holds a value and a link.",
+   "section": "Recap and what's next"
+  },
+  {
+   "text": "Reading and searching take O of n. Inserting or deleting right after a known node takes O of one."
+  },
+  {
+   "text": "Save the next link before you change anything, and always watch for None."
+  },
+  {
+   "text": "In the next chapter, we'll meet stacks and queues, two simple rules that decide which item comes out first."
+  },
+  {
+   "text": "Seven sixty-second Shorts go with this chapter, one for each key idea,"
+  },
+  {
+   "text": "like reversing a linked list and detecting a cycle."
+  },
+  {
+   "text": "If this helped, subscribe, and I'll see you in the next lesson."
+  }
+ ]
+}
