@@ -27,3 +27,4 @@
 2026-12-13 | Lesson 23 | Linked list vs array | style inside-out | Linked List vs Array: Who Adds to the Front Faster? | https://www.youtube.com/watch?v=cVXxK3o_agE (no long-video link yet) | IG: https://www.instagram.com/reel/Dg31Lrfw2C6/
 2026-12-13 | Lesson 24 | Insert at head | style inside-out | Linked List Insert at Head: Nothing Moves | https://www.youtube.com/watch?v=6Yv4d6uBlZ0 (no long-video link yet) | IG: https://www.instagram.com/reel/Dg4rxm7PG1b/
 2026-12-14 | Chapter 04 | Linked lists | long video | Linked Lists Explained: Complete Beginner Guide | DSA Chapter 4 | https://www.youtube.com/watch?v=B5g0ghyJU2Q (private, goes public 2026-12-14 18:00 IST)
+2026-12-14 | Lesson 25 | Delete a node | style inside-out | Delete a Node in a Linked List: One Arrow Change | https://www.youtube.com/watch?v=Y4A53jc19sw (no long-video link yet) | IG: https://www.instagram.com/reel/Dg6ZxBFhE86/

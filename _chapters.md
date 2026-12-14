@@ -40,7 +40,7 @@
 - [x] 1. What is a linked list (DSA #22) https://www.youtube.com/watch?v=zbnXVRomECY
 - [x] 2. Linked list vs array [race] (DSA #23) https://www.youtube.com/watch?v=cVXxK3o_agE
 - [x] 3. Insert at head (DSA #24) https://www.youtube.com/watch?v=6Yv4d6uBlZ0
-- [ ] 4. Delete a node
+- [x] 4. Delete a node (DSA #25) https://www.youtube.com/watch?v=Y4A53jc19sw
 - [ ] 5. Reverse a linked list
 - [ ] 6. Doubly linked list
 - [ ] 7. Detect a cycle (fast and slow pointers)
