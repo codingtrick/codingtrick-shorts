@@ -28,3 +28,4 @@
 2026-12-13 | Lesson 24 | Insert at head | style inside-out | Linked List Insert at Head: Nothing Moves | https://www.youtube.com/watch?v=6Yv4d6uBlZ0 (no long-video link yet) | IG: https://www.instagram.com/reel/Dg4rxm7PG1b/
 2026-12-14 | Chapter 04 | Linked lists | long video | Linked Lists Explained: Complete Beginner Guide | DSA Chapter 4 | https://www.youtube.com/watch?v=B5g0ghyJU2Q (private, goes public 2026-12-14 18:00 IST)
 2026-12-14 | Lesson 25 | Delete a node | style inside-out | Delete a Node in a Linked List: One Arrow Change | https://www.youtube.com/watch?v=Y4A53jc19sw (no long-video link yet) | IG: https://www.instagram.com/reel/Dg6ZxBFhE86/
+2026-12-14 | Lesson 26 | Reverse a linked list | style inside-out | Reverse a Linked List: Only the Arrows Turn | https://www.youtube.com/watch?v=MgRPcEupszU | IG: https://www.instagram.com/reel/Dg7QrvwMpFt/
