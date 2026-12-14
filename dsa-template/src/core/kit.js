@@ -1332,3 +1332,38 @@ export function delList(o = {}) {
 export function friend(o, shirt, shade) {
   const a = C.shirt, b = C.shirtShade; C.shirt = shirt; C.shirtShade = shade; man(o); C.shirt = a; C.shirtShade = b;
 }
+
+// ═════════════════════════ REVERSE-LIST KIT (lesson 26) ═════════════════════════
+/** the list 1 -> 2 -> 3, nodes never move. x centres; old arrows arc ABOVE, turned arrows arc BELOW */
+export const REV = { X: [200, 540, 880], Y: 790, S: 0.9 };
+/** o = { mem, fwd: [a12, a23] (alpha of the old arrows), fwdRed, back: [p21, p32] (turned arrow 0..1), none1, none3,
+ *  hi: [..3], red: [..3], fade: [..3], drop (0..1, nodes 2 and 3 drift down), show: [..3] (pop) } */
+export function revList(o = {}) {
+  const { X, Y, S } = REV, mem = !!o.mem, fwd = o.fwd || [1, 1], back = o.back || [0, 0];
+  const hi = o.hi || [], red = o.red || [], fade = o.fade || [], show = o.show || [];
+  const col = mem ? C.cyan : C.ink, dy = (i) => (i > 0 ? (o.drop || 0) * 90 : 0);
+  for (let i = 0; i < 2; i++) if (fwd[i] > 0) {
+    ctx.save(); ctx.globalAlpha = fwd[i];
+    llLink([[X[i] + 67, Y - 74 + dy(i)], [(X[i] + X[i + 1]) / 2 + 6, Y - 205 + (dy(i) + dy(i + 1)) / 2], [X[i + 1] - 54, Y - 76 + dy(i + 1)]], 1, o.fwdRed ? C.red : col, 14);
+    ctx.restore();
+  }
+  for (let i = 0; i < 3; i++) {
+    ctx.save(); ctx.globalAlpha = fade[i] ?? 1;
+    const none = (i === 0 && o.none1) || (i === 2 && o.none3);
+    llNode(X[i], Y + dy(i), S, i + 1, { mem, hi: !!hi[i], red: !!red[i], nextText: none ? 'None' : null, sc: show[i] ?? 1 });
+    ctx.restore();
+  }
+  for (let i = 0; i < 2; i++) if (back[i] > 0)
+    llLink([[X[i + 1] + 45, Y + 70], [(X[i + 1] + 45 + X[i] + 104) / 2, Y + 225], [X[i] + 104, Y + 72]], back[i], C.yellow, 16); // lands right of node i's own start, so turned arrows never cross
+}
+/** variable card (previous / current / next) with its value */
+export function varCard(x, y, name, val, o = {}) {
+  const sc = o.sc ?? 1; if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
+  rr(-150, -82, 300, 180, 28); ctx.fillStyle = '#D9D2C3'; ctx.fill();
+  rr(-150, -90, 300, 180, 28); ctx.fillStyle = o.hi ? C.yellow : C.white; ctx.fill(); ctx.lineWidth = 9; ctx.strokeStyle = C.ink; ctx.stroke();
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = C.ink;
+  ctx.font = '800 42px Inter'; ctx.fillText(name, 0, -46);
+  ctx.font = `900 ${String(val).length > 2 ? 68 : 82}px Inter`; ctx.fillText(String(val), 0, 36);
+  ctx.restore();
+}

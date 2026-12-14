@@ -1,0 +1,90 @@
+{
+ "title": "Reverse a Linked List: Only the Arrows Turn",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "lead": 0.4,
+ "outro": 1.2,
+ "gap": 0.2,
+ "music": "bed",
+ "handle": "@codingtrickes",
+ "sources": [
+  "Cormen, Leiserson, Rivest, Stein, Introduction to Algorithms (CLRS), section 10.2 Linked lists (exercise: Theta(n) nonrecursive in-place reversal using constant extra storage)",
+  "AlgoMaster, 'Reverse Linked List': iterative prev/curr/next, save next before redirecting, O(n) time, O(1) space https://algomaster.io/learn/dsa/reverse-linked-list",
+  "GeeksforGeeks, 'Reverse a Linked List': iterative method with previous, current and next, O(n) time, O(1) auxiliary space",
+  "Simplifications: singly linked list with a head pointer; 'previous starts empty' means None/null; O(1) space means extra space beyond the list itself"
+ ],
+ "lines": [
+  {
+   "text": "To reverse a linked list, you never move a single node.",
+   "caps": "TO *REVERSE | A *LINKED LIST, | YOU *NEVER MOVE | A SINGLE *NODE"
+  },
+  {
+   "text": "Think of friends in a row, each pointing ahead.",
+   "caps": "THINK OF *FRIENDS | IN A *ROW, | EACH *POINTING | *AHEAD"
+  },
+  {
+   "text": "To reverse them, everyone just turns around, and nobody changes places.",
+   "caps": "TO *REVERSE THEM, | *EVERYONE | JUST TURNS *AROUND, | AND *NOBODY | CHANGES *PLACES"
+  },
+  {
+   "text": "Here, one points to two, and two points to three.",
+   "caps": "HERE, *ONE | POINTS TO *TWO, | AND *TWO POINTS | TO *THREE"
+  },
+  {
+   "text": "Keep three names: previous, current, and next.",
+   "caps": "KEEP *THREE NAMES: | *PREVIOUS, | *CURRENT, | AND *NEXT"
+  },
+  {
+   "text": "Previous starts empty, and current starts at one.",
+   "caps": "*PREVIOUS | STARTS *EMPTY, | AND *CURRENT | STARTS AT *ONE"
+  },
+  {
+   "text": "First, save next, which is two.",
+   "caps": "FIRST, *SAVE NEXT, | WHICH IS *TWO"
+  },
+  {
+   "text": "Then point one back at previous, which is still nothing.",
+   "caps": "THEN *POINT ONE | *BACK | AT *PREVIOUS, | WHICH IS | STILL *NOTHING"
+  },
+  {
+   "text": "Now move previous and current one step forward.",
+   "caps": "NOW *MOVE | PREVIOUS AND *CURRENT | ONE STEP *FORWARD"
+  },
+  {
+   "text": "Again: two turns back to point at one,",
+   "caps": "*AGAIN: | TWO *TURNS BACK | TO POINT | AT *ONE,"
+  },
+  {
+   "text": "then three turns back to point at two.",
+   "caps": "THEN *THREE | TURNS *BACK | TO POINT | AT *TWO"
+  },
+  {
+   "text": "Current is now empty, so previous is the new head: three, two, one.",
+   "caps": "*CURRENT IS | NOW *EMPTY, | SO *PREVIOUS | IS THE NEW *HEAD: | *THREE, TWO, ONE"
+  },
+  {
+   "text": "The classic mistake: flipping before saving next.",
+   "caps": "THE CLASSIC *MISTAKE: | *FLIPPING | BEFORE *SAVING | *NEXT"
+  },
+  {
+   "text": "That erases your only path to all the other nodes.",
+   "caps": "THAT *ERASES | YOUR ONLY *PATH | TO ALL THE | *OTHER NODES"
+  },
+  {
+   "text": "Each node is visited just once, so it takes O of n time,",
+   "caps": "EACH *NODE | IS VISITED | JUST *ONCE, | SO IT *TAKES | *O(n) TIME,"
+  },
+  {
+   "text": "with just O of one extra space.",
+   "caps": "WITH JUST | *O(1) | EXTRA *SPACE"
+  },
+  {
+   "text": "Save, flip, step. Follow for DSA in order, one idea a day.",
+   "caps": "*SAVE, | *FLIP, | *STEP. | *FOLLOW FOR DSA | IN *ORDER, | ONE IDEA A *DAY"
+  },
+  {
+   "text": "And the best part?",
+   "caps": "AND THE *BEST PART?"
+  }
+ ]
+}
