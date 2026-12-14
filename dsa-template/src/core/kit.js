@@ -1154,7 +1154,7 @@ export function llNode(x, y, s, val, o = {}) {
   rr(-135, -75, 270, 150, 24); ctx.lineWidth = 9; ctx.strokeStyle = o.red ? C.red : mem ? C.cyan : C.ink; ctx.stroke();
   line([[15, -75], [15, 75]], o.red ? C.red : mem ? C.cyan : C.ink, 7);
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.font = '900 82px Inter'; ctx.fillStyle = o.hi || !mem ? C.ink : C.white; ctx.fillText(String(val), -60, 4);
+  ctx.font = `900 ${String(val).length > 3 ? 46 : String(val).length > 2 ? 54 : 82}px Inter`; ctx.fillStyle = o.hi || !mem ? C.ink : C.white; ctx.fillText(String(val), -60, 4);
   const nt = o.nextText;
   if (nt != null) { ctx.font = `900 ${String(nt).length > 3 ? 38 : 44}px Inter`; ctx.fillStyle = o.hiNext || !mem ? C.ink : C.cyan; ctx.fillText(String(nt), 75, 4); }
   else circle(75, 0, 18, o.hiNext || !mem ? C.ink : C.cyan);
@@ -1305,4 +1305,30 @@ export function miniList(y, a, vals) {
   vals.forEach((v, i) => llNode(xs[i], y, 0.62, v, { hi: i === 0, sc: a }));
   for (let i = 0; i < 3; i++) llLink([[xs[i] + 47, y], [xs[i] + 100, y], [xs[i + 1] - 90, y]], a, i === 0 ? C.yellow : C.ink, i === 0 ? 14 : 7);
   ptr(xs[0], y - 125, 'HEAD', 0.7 * a);
+}
+
+// ═════════════════════════ DELETE-NODE KIT (lesson 25) ═════════════════════════
+/** the list 7 -> 3 -> 9, B = the node being removed. */
+export const DEL = { A: [225, 800], B: [540, 1030], C: [855, 800] };
+/** o = { mem, bp (7's new arrow straight to 9, 0..1), old (alpha of 7 -> 3), red (3 in red), drop (3 drifts down 0..1),
+ *  fadeB, fadeA (alpha), head (0 = on 7, 1 = on 3), headPop, hi: { A, B, C } } */
+export function delList(o = {}) {
+  const P = DEL, mem = !!o.mem, hi = o.hi || {}, bp = o.bp || 0, red = !!o.red;
+  const col = mem ? C.cyan : C.ink, drop = (o.drop || 0) * 75, fa = o.fadeA ?? 1, fb = o.fadeB ?? 1;
+  const nd = (p, v, addr, next, extra = {}, dy = 0) => llNode(p[0], p[1] + dy, 1, v, { mem, addr: mem ? addr : null, nextText: mem ? next : null, ...extra });
+  const old = o.old ?? 1;
+  if (old > 0) { ctx.save(); ctx.globalAlpha = old * fa; llLink([[300, 882], [300, 1030], [386, 1030]], 1, col, 12); ctx.restore(); }
+  ctx.save(); ctx.globalAlpha = fb;
+  llLink([[682, 1030 + drop], [800, 1040 + drop], [800, 896]], 1, red ? C.red : col, 12);
+  nd(P.B, 3, '740', '512', { hi: !!hi.B, red }, drop);
+  ctx.restore();
+  ctx.save(); ctx.globalAlpha = fa; nd(P.A, 7, '200', bp >= 1 ? '512' : '740', { hi: !!hi.A }); ctx.restore();
+  nd(P.C, 9, '512', 'null', { hi: !!hi.C });
+  llLink([[300, 722], [535, 530], [772, 708]], bp, C.yellow, 16);
+  const h = o.head || 0;
+  ptr(lerp(165, 470, h), lerp(P.A[1] - (mem ? 255 : 218), P.B[1] - 225, h), 'HEAD', o.headPop ?? 1);
+}
+/** the student rig with another shirt colour (friends in the analogy) */
+export function friend(o, shirt, shade) {
+  const a = C.shirt, b = C.shirtShade; C.shirt = shirt; C.shirtShade = shade; man(o); C.shirt = a; C.shirtShade = b;
 }

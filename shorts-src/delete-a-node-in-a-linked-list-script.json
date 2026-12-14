@@ -1,0 +1,95 @@
+{
+ "title": "Delete a Node in a Linked List: One Arrow Change",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "lead": 0.4,
+ "outro": 1.2,
+ "gap": 0.2,
+ "music": "bed",
+ "handle": "@codingtrickes",
+ "sources": [
+  "Cormen, Leiserson, Rivest, Stein, Introduction to Algorithms (CLRS), section 10.2 Linked lists: LIST-DELETE splices an element out in O(1) once it is known; searching for it is Theta(n)",
+  "GeeksforGeeks, 'C Program For Deleting A Node In A Linked List': find the previous node, change its next, free the node https://www.geeksforgeeks.org/c-program-for-deleting-a-node-in-a-linked-list/amp/",
+  "Kansas State University CC310, 'Singly Linked Lists - Removal' https://textbooks.cs.ksu.edu/cc310/9-lists/6-singly-linked-lists---removal",
+  "Python docs, garbage collection: an object with no remaining references is reclaimed automatically",
+  "Simplifications: singly linked list with a head pointer; the walk to the previous node is O(n) in the worst case; Python frees the node only if nothing else still refers to it"
+ ],
+ "lines": [
+  {
+   "text": "To delete a node from a linked list, just change one arrow.",
+   "caps": "TO *DELETE | A *NODE | FROM A *LINKED LIST, | JUST *CHANGE | ONE *ARROW"
+  },
+  {
+   "text": "Think of friends holding hands in a line.",
+   "caps": "THINK OF *FRIENDS | HOLDING *HANDS | IN A *LINE"
+  },
+  {
+   "text": "One steps out, and the friend before grabs the next hand.",
+   "caps": "ONE STEPS *OUT, | AND THE *FRIEND | BEFORE *GRABS | THE NEXT *HAND"
+  },
+  {
+   "text": "Here, head points to seven, then three, then nine.",
+   "caps": "HERE, *HEAD | POINTS TO *SEVEN, | THEN *THREE, | THEN *NINE"
+  },
+  {
+   "text": "To remove three, walk from the head,",
+   "caps": "TO *REMOVE | *THREE, | WALK FROM | THE *HEAD"
+  },
+  {
+   "text": "but stop one node early, at seven.",
+   "caps": "BUT *STOP | ONE NODE *EARLY, | AT *SEVEN"
+  },
+  {
+   "text": "Stop on three itself, and there is no arrow back to seven.",
+   "caps": "STOP ON *THREE | ITSELF, | AND THERE IS | NO ARROW *BACK | TO *SEVEN"
+  },
+  {
+   "text": "Then point seven straight at nine.",
+   "caps": "THEN *POINT | SEVEN *STRAIGHT | AT *NINE"
+  },
+  {
+   "text": "Done: the list now reads seven, then nine.",
+   "caps": "*DONE: | THE LIST | NOW *READS | SEVEN, THEN *NINE"
+  },
+  {
+   "text": "Surprise: changing that arrow doesn't erase the three.",
+   "caps": "*SURPRISE: | CHANGING THAT *ARROW | DOESN'T *ERASE | THE *THREE"
+  },
+  {
+   "text": "It drops out, because nothing in the list leads to it.",
+   "caps": "IT *DROPS OUT, | BECAUSE *NOTHING | IN THE *LIST | LEADS *TO IT"
+  },
+  {
+   "text": "Python then cleans it up. In C, you free it yourself.",
+   "caps": "*PYTHON THEN | *CLEANS IT UP. | IN *C, | YOU *FREE IT | *YOURSELF"
+  },
+  {
+   "text": "And nine never moved, unlike the items in an array.",
+   "caps": "AND *NINE | NEVER *MOVED, | UNLIKE THE *ITEMS | IN AN *ARRAY"
+  },
+  {
+   "text": "Removing the first node? Just move head forward.",
+   "caps": "REMOVING | THE *FIRST NODE? | JUST *MOVE | HEAD *FORWARD"
+  },
+  {
+   "text": "The old first node simply drops out of the list.",
+   "caps": "THE OLD *FIRST NODE | SIMPLY *DROPS OUT | OF THE *LIST"
+  },
+  {
+   "text": "The arrow change takes O of one,",
+   "caps": "THE *ARROW CHANGE | TAKES | *O(1),"
+  },
+  {
+   "text": "but finding that spot can take O of n.",
+   "caps": "BUT *FINDING | THAT *SPOT | CAN TAKE | *O(n)"
+  },
+  {
+   "text": "Stop before it, then skip over it. Follow for DSA in order, one idea a day.",
+   "caps": "*STOP BEFORE IT, | THEN *SKIP | OVER IT. | *FOLLOW FOR DSA | IN *ORDER, | ONE IDEA A *DAY"
+  },
+  {
+   "text": "So remember:",
+   "caps": "SO *REMEMBER:"
+  }
+ ]
+}
