@@ -1,0 +1,183 @@
+{
+ "title": "React useState for Beginners: Counter, Like Button and Dark Mode | React in 5 Minutes #2",
+ "voice": "am_fenrir",
+ "speed": 0.95,
+ "lead": 0.5,
+ "outro": 1.6,
+ "gap": 0.45,
+ "music": "bed",
+ "handle": "@codingtrickes",
+ "sources": [
+  "react.dev: State: A Component's Memory; Responding to Events; Render and Commit; State as a Snapshot; Rules of Hooks; useState reference (Too many re-renders)",
+  "react.dev: Conditional Rendering (ternary)"
+ ],
+ "lines": [
+  {
+   "text": "Tap the like button on Instagram, and the heart turns red. Instantly.",
+   "section": "Intro"
+  },
+  {
+   "text": "But how does the app remember that you tapped it? That memory has a name. It's called state."
+  },
+  {
+   "text": "Today, you'll build three things. A counter. A like button. And a dark mode switch for the whole page."
+  },
+  {
+   "text": "No experience needed. If you watched episode one, you're ready."
+  },
+  {
+   "text": "We'll keep working in the same veet project from last time. So, let's build it.",
+   "caps": "WE'LL KEEP WORKING | IN THE SAME | *VITE PROJECT | FROM LAST TIME | SO, LET'S | *BUILD IT"
+  },
+  {
+   "text": "Let's start with a counter. A number on the screen, and a button that adds one.",
+   "section": "The problem"
+  },
+  {
+   "text": "Your first idea might be a normal variable. Let count equal zero. And on every click, add one."
+  },
+  {
+   "text": "Save, and click the button. And... nothing happens. The number stays at zero."
+  },
+  {
+   "text": "Here's why. React doesn't know your variable changed, so it never redraws the screen."
+  },
+  {
+   "text": "And even if it did, the function runs again from the top. So count goes right back to zero."
+  },
+  {
+   "text": "This is where use State comes in. It gives your component a memory.",
+   "section": "use State: Counter",
+   "caps": "THIS IS WHERE | *USESTATE | COMES IN | IT GIVES YOUR | COMPONENT | A *MEMORY"
+  },
+  {
+   "text": "First, create Counter dot JSX, and import use State from React, at the very top.",
+   "caps": "FIRST, CREATE | *COUNTER.JSX | AND IMPORT | *USESTATE | FROM REACT | AT THE *TOP"
+  },
+  {
+   "text": "Then, inside the function, call use State, with a starting value. Zero.",
+   "caps": "THEN | INSIDE THE FUNCTION | CALL *USESTATE | WITH A | *STARTING VALUE | *ZERO"
+  },
+  {
+   "text": "It gives back two things. The current value, count. And a function that changes it, set Count.",
+   "caps": "IT GIVES BACK | *TWO THINGS | THE CURRENT VALUE | *COUNT | AND A FUNCTION | THAT CHANGES IT | *SETCOUNT"
+  },
+  {
+   "text": "These square brackets just unpack the two things. Like opening a box with two items inside."
+  },
+  {
+   "text": "Now, show count in a heading, using curly braces."
+  },
+  {
+   "text": "Then add a button. On click, we call set Count, with count plus one.",
+   "caps": "THEN ADD | A *BUTTON | *ONCLICK | WE CALL | *SETCOUNT | WITH COUNT | *PLUS ONE"
+  },
+  {
+   "text": "Save, and click. One. Two. Three. It works!"
+  },
+  {
+   "text": "Every time you call set Count, React runs your component again, with the new value. And the screen updates.",
+   "caps": "EVERY TIME | YOU CALL | *SETCOUNT | REACT *RUNS | YOUR COMPONENT | *AGAIN | WITH THE | *NEW VALUE | AND THE SCREEN | *UPDATES"
+  },
+  {
+   "text": "Let's add one more button. Reset. It calls set Count with zero, and the counter jumps back.",
+   "caps": "LET'S ADD | ONE MORE BUTTON | *RESET | IT CALLS | *SETCOUNT | WITH *ZERO | AND THE COUNTER | *JUMPS BACK"
+  },
+  {
+   "text": "Next, a like button. This time, the state isn't a number. It's true, or false.",
+   "section": "Like button"
+  },
+  {
+   "text": "Create Like Button dot JSX. Call use State with false, and name the pair liked, and set Liked.",
+   "caps": "CREATE | *LIKEBUTTON.JSX | CALL *USESTATE | WITH *FALSE | AND NAME THE PAIR | *LIKED | AND *SETLIKED"
+  },
+  {
+   "text": "On click, we call set Liked, with not liked.",
+   "caps": "*ONCLICK | WE CALL | *SETLIKED | WITH | *NOT LIKED"
+  },
+  {
+   "text": "The exclamation mark flips true to false, and false to true.",
+   "caps": "THE *EXCLAMATION MARK | FLIPS TRUE | TO *FALSE | AND FALSE | TO *TRUE"
+  },
+  {
+   "text": "Inside the button, we use a ternary. If liked, show a full heart, and the word Liked. Otherwise, an empty heart.",
+   "caps": "INSIDE THE BUTTON | WE USE A | *TERNARY | IF *LIKED | SHOW A | *FULL HEART | AND THE WORD | *LIKED | OTHERWISE | AN *EMPTY HEART"
+  },
+  {
+   "text": "And the color follows the state too. Red when liked. Gray when not."
+  },
+  {
+   "text": "Import it in App, save, and click. A red heart. Click again, and it's back to gray."
+  },
+  {
+   "text": "Notice something. We never touch the button directly. We change the state, and React redraws the right thing."
+  },
+  {
+   "text": "Now, the big one. A dark mode switch for the whole page.",
+   "section": "Dark mode switch"
+  },
+  {
+   "text": "This state lives in App, because it changes the whole app. Dark, and set Dark. Starting with false.",
+   "caps": "THIS STATE | LIVES IN *APP | BECAUSE IT CHANGES | THE *WHOLE APP | *DARK | AND *SETDARK | STARTING WITH | *FALSE"
+  },
+  {
+   "text": "We give the outer div a class name. If dark is true, it gets app and dark. Otherwise, just app.",
+   "caps": "WE GIVE | THE OUTER DIV | A *CLASSNAME | IF DARK | IS *TRUE | IT GETS | *APP DARK | OTHERWISE | JUST *APP"
+  },
+  {
+   "text": "In App dot CSS, the dark class sets a dark background, and white text.",
+   "caps": "IN *APP.CSS | THE *DARK CLASS | SETS A | *DARK BACKGROUND | AND *WHITE TEXT"
+  },
+  {
+   "text": "Then, a button that flips it. Just like the like button. Set Dark, with not dark.",
+   "caps": "THEN, A BUTTON | THAT *FLIPS IT | JUST LIKE | THE *LIKE BUTTON | *SETDARK | WITH *NOT DARK"
+  },
+  {
+   "text": "Its label changes too. Dark mode, or Light mode."
+  },
+  {
+   "text": "Save, and click. The whole page goes dark. Click again, and it's light."
+  },
+  {
+   "text": "And look. The counter and the like button still work inside. Each component keeps its own state."
+  },
+  {
+   "text": "Before we finish, four mistakes almost every beginner makes.",
+   "section": "Common mistakes"
+  },
+  {
+   "text": "One. Never change state directly. Count equals five won't update the screen. Always use the set function.",
+   "caps": "ONE | NEVER CHANGE | STATE *DIRECTLY | *COUNT = 5 | WON'T UPDATE | THE SCREEN | ALWAYS USE | THE *SET FUNCTION"
+  },
+  {
+   "text": "Two. Call use State at the top of your component. Never inside an if, or a loop.",
+   "caps": "TWO | CALL *USESTATE | AT THE *TOP | OF YOUR COMPONENT | NEVER INSIDE | AN *IF | OR A *LOOP"
+  },
+  {
+   "text": "Three. Give on click a function. Without the arrow, set Count runs on every render, and React says: too many re-renders.",
+   "caps": "THREE | GIVE *ONCLICK | A *FUNCTION | WITHOUT | THE *ARROW | *SETCOUNT | RUNS ON | EVERY RENDER | AND REACT SAYS | *TOO MANY | RE-RENDERS"
+  },
+  {
+   "text": "Four. The new value shows up on the next render. Log count right after set Count, and you'll still see the old number.",
+   "caps": "FOUR | THE *NEW VALUE | SHOWS UP | ON THE | *NEXT RENDER | LOG COUNT | RIGHT AFTER | *SETCOUNT | AND YOU'LL STILL SEE | THE *OLD NUMBER"
+  },
+  {
+   "text": "Let's recap. Use State gives a component a memory.",
+   "section": "Recap",
+   "caps": "LET'S *RECAP | *USESTATE | GIVES A COMPONENT | A *MEMORY"
+  },
+  {
+   "text": "You get the value, and a set function. Call the set function, and React redraws the screen."
+  },
+  {
+   "text": "A number for the counter. And true or false for the like button, and dark mode."
+  },
+  {
+   "text": "In the next episode, we'll build forms. An input with a live preview, and a login form with simple validation.",
+   "caps": "IN THE *NEXT EPISODE | WE'LL BUILD | *FORMS | AN INPUT | WITH A | *LIVE PREVIEW | AND A | *LOGIN FORM | WITH SIMPLE | *VALIDATION"
+  },
+  {
+   "text": "Subscribe so you don't miss it. See you there."
+  }
+ ]
+}

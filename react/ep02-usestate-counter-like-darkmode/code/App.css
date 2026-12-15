@@ -1,0 +1,9 @@
+.app {
+  min-height: 100vh;
+  padding: 24px;
+}
+
+.dark {
+  background: #222;
+  color: white;
+}
