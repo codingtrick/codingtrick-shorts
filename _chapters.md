@@ -42,7 +42,7 @@
 - [x] 3. Insert at head (DSA #24) https://www.youtube.com/watch?v=6Yv4d6uBlZ0
 - [x] 4. Delete a node (DSA #25) https://www.youtube.com/watch?v=Y4A53jc19sw
 - [x] 5. Reverse a linked list (DSA #26) https://www.youtube.com/watch?v=MgRPcEupszU
-- [ ] 6. Doubly linked list
+- [x] 6. Doubly linked list (DSA #27) https://www.youtube.com/watch?v=BGV2_JFAalk
 - [ ] 7. Detect a cycle (fast and slow pointers)
 
 ## Chapter 5: Stacks and queues

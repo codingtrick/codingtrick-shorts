@@ -29,3 +29,4 @@
 2026-12-14 | Chapter 04 | Linked lists | long video | Linked Lists Explained: Complete Beginner Guide | DSA Chapter 4 | https://www.youtube.com/watch?v=B5g0ghyJU2Q (private, goes public 2026-12-14 18:00 IST)
 2026-12-14 | Lesson 25 | Delete a node | style inside-out | Delete a Node in a Linked List: One Arrow Change | https://www.youtube.com/watch?v=Y4A53jc19sw (no long-video link yet) | IG: https://www.instagram.com/reel/Dg6ZxBFhE86/
 2026-12-14 | Lesson 26 | Reverse a linked list | style inside-out | Reverse a Linked List: Only the Arrows Turn | https://www.youtube.com/watch?v=MgRPcEupszU | IG: https://www.instagram.com/reel/Dg7QrvwMpFt/
+2026-12-15 | Lesson 27 | Doubly linked list | style inside-out | Doubly Linked List: It Can Walk Backwards | https://www.youtube.com/watch?v=BGV2_JFAalk | IG: https://www.instagram.com/reel/Dg8-hQ5JezD/
