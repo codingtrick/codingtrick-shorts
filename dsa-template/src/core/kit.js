@@ -1435,3 +1435,63 @@ export function browserCard(x, y, page, o = {}) {
   for (let i = 0; i < 3; i++) { rr(-300, 120 + i * 62, i === 2 ? 380 : 600, 30, 15); ctx.fillStyle = '#D9D2C3'; ctx.fill(); }
   ctx.restore();
 }
+
+// ═════════════════════════ CYCLE-DETECTION KIT (lesson 28) ═════════════════════════
+/** the list 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> back to 3. Node centres (node scale 0.62). */
+export const CYC = { P: [[150, 580], [150, 780], [330, 955], [610, 810], [890, 955], [610, 1100]], S: 0.62 };
+export const cycNext = (i) => (i < 5 ? i + 1 : 2);
+/** link i -> next(i) as a quadratic curve [p0, control, p1] */
+export function cycLink(i) {
+  const P = CYC.P, a = P[i], b = P[cycNext(i)], nx = a[0] + 46;
+  switch (i) {
+    case 0: return [[nx, a[1] + 46], [nx, a[1] + 100], [b[0] + 22, b[1] - 66]];
+    case 1: return [[nx, a[1] + 46], [nx, b[1]], [b[0] - 104, b[1]]];
+    case 2: return [[nx, a[1] - 46], [nx, b[1]], [b[0] - 104, b[1]]];
+    case 3: return [[nx + 40, a[1] + 6], [b[0], a[1] + 6], [b[0], b[1] - 66]];
+    case 4: return [[nx, a[1] + 46], [nx, b[1]], [b[0] + 104, b[1]]];
+    default: return [[nx, a[1] + 46], [b[0], a[1] + 100], [b[0], b[1] + 66]];
+  }
+}
+/** the list as a picture. o = { show: [pop x6], links: [p x6] (default 1), back: p of the 6 -> 3 link (default 1), hi: [bool x6],
+ *  red: [bool x6], backCol, head: pop of the HEAD tag (default 1) } */
+export function cycList(o = {}) {
+  const P = CYC.P, show = o.show || [], links = o.links || [], hi = o.hi || [], red = o.red || [];
+  for (let i = 0; i < 6; i++) {
+    const p = i === 5 ? (o.back ?? 1) : (links[i] ?? 1);
+    if (p > 0) llLink(cycLink(i), p, i === 5 ? (o.backCol || C.red) : C.ink, 11);
+  }
+  for (let i = 0; i < 6; i++) llNode(P[i][0], P[i][1], CYC.S, i + 1, { hi: !!hi[i], red: !!red[i], sc: show[i] ?? 1, nextText: null });
+  const h = o.head ?? 1;
+  if (h > 0) pill('HEAD', P[0][0] + 215, P[0][1], 38, C.ink, C.yellow, h);
+}
+/** index of the node reached after k steps from the head (k may be fractional: the node we are leaving) */
+export function cycIdx(k) { let i = 0; for (let n = 0; n < Math.floor(k + 1e-9); n++) i = cycNext(i); return i; }
+/** a runner token above the list. who 's' (slow, white) | 'f' (fast, yellow); k = steps taken (fractional = mid-hop) */
+export function cycTok(k, who, o = {}) {
+  const P = CYC.P, a = cycIdx(k), n = Math.floor(k + 1e-9), u = k - n, b = cycNext(a);
+  const dx = who === 's' ? -40 : 40, dy = -84;
+  const e = u < 1e-6 ? 0 : u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+  const x = lerp(P[a][0], P[b][0], e) + dx, y = lerp(P[a][1], P[b][1], e) + dy - Math.sin(Math.PI * u) * 40;
+  token(x, y, who, o.sc ?? 1);
+}
+/** the runner badge: slow = white S, fast = yellow F */
+export function token(x, y, who, sc = 1) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
+  circle(0, 5, 36, '#D9D2C3'); circle(0, 0, 36, C.ink); circle(0, 0, 29, who === 's' ? C.white : C.yellow);
+  ctx.font = '900 38px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = C.ink; ctx.fillText(who === 's' ? 'S' : 'F', 0, 3);
+  ctx.restore();
+}
+/** circular running track (oval ring) centred at x, y */
+export function track(x, y, rx, ry) {
+  ctx.save(); ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0, 0, TAU); ctx.lineWidth = 120; ctx.strokeStyle = '#D9D2C3'; ctx.stroke();
+  ctx.lineWidth = 9; ctx.strokeStyle = C.ink; ctx.beginPath(); ctx.ellipse(x, y, rx + 60, ry + 60, 0, 0, TAU); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(x, y, rx - 60, ry - 60, 0, 0, TAU); ctx.stroke(); ctx.restore();
+}
+/** a straight list of four nodes ending in None, at height y. o = { hi: [bool x4], red: bool (last node) } */
+export const SL = { X: [130, 380, 630, 880] };
+export function straightList(y, o = {}) {
+  const hi = o.hi || [];
+  for (let i = 0; i < 3; i++) llLink([[SL.X[i] + 46, y + 6], [SL.X[i] + 140, y + 6], [SL.X[i + 1] - 104, y]], 1, C.ink, 11);
+  for (let i = 0; i < 4; i++) llNode(SL.X[i], y, CYC.S, i + 1, { hi: !!hi[i], red: i === 3 && !!o.red, nextText: i === 3 ? 'None' : null });
+}

@@ -1,0 +1,78 @@
+{
+ "title": "Detect a Cycle in a Linked List: Fast and Slow Pointers",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "lead": 0.4,
+ "outro": 1.2,
+ "gap": 0.2,
+ "music": "bed",
+ "handle": "@codingtrickes",
+ "sources": [
+  "Cormen, Leiserson, Rivest, Stein, Introduction to Algorithms (CLRS), section 10.2 Linked lists: a list whose last node points back to an earlier node is circular and traversal never ends",
+  "Wikipedia, 'Cycle detection' (Floyd's tortoise and hare): slow moves one step, fast moves two; they meet if and only if the list has a cycle; O(n) time, O(1) space",
+  "GeeksforGeeks, 'Detect loop in a linked list': Floyd's cycle-finding algorithm, O(n) time and O(1) auxiliary space https://www.geeksforgeeks.org/detect-loop-in-a-linked-list/",
+  "Simplifications: the example list has six nodes, node six links back to node three; inside a loop the gap between fast and slow shrinks by one step per round, so they must land on the same node; Python-style None marks the end of a list"
+ ],
+ "lines": [
+  {
+   "text": "A linked list can loop forever, but two pointers will detect the cycle.",
+   "caps": "A LINKED LIST *LOOPS | FOREVER, BUT *TWO | POINTERS DETECT | THE *CYCLE"
+  },
+  {
+   "text": "Think of two runners on a circular track.",
+   "caps": "THINK OF *TWO | RUNNERS ON A | CIRCULAR *TRACK"
+  },
+  {
+   "text": "A cycle means some node links back to an earlier one.",
+   "caps": "A *CYCLE MEANS | A NODE LINKS *BACK | TO AN *EARLIER ONE"
+  },
+  {
+   "text": "Walk it the normal way, and you never reach the end.",
+   "caps": "WALK IT THE *NORMAL WAY, | AND YOU *NEVER | REACH THE *END"
+  },
+  {
+   "text": "Slow moves one step, fast moves two, both from the start.",
+   "caps": "*SLOW MOVES | ONE *STEP, | *FAST MOVES *TWO, | BOTH FROM THE *START"
+  },
+  {
+   "text": "Step one: slow reaches node two, fast reaches node three.",
+   "caps": "STEP *ONE: | SLOW *NODE TWO, | FAST *NODE THREE"
+  },
+  {
+   "text": "Step two: slow is on three, fast is on five.",
+   "caps": "STEP *TWO: | SLOW ON *THREE, | FAST ON *FIVE"
+  },
+  {
+   "text": "Step three: fast loops around to three, slow reaches four.",
+   "caps": "STEP *THREE: | FAST *LOOPS AROUND, | SLOW REACHES *FOUR"
+  },
+  {
+   "text": "Step four: both land on node five. They meet!",
+   "caps": "STEP *FOUR: | BOTH LAND ON *FIVE. | THEY *MEET"
+  },
+  {
+   "text": "Meeting means a loop. With no cycle, fast just falls off the end.",
+   "caps": "MEETING MEANS A *LOOP. | NO CYCLE? | FAST *FALLS OFF"
+  },
+  {
+   "text": "Surprise: inside a loop, fast gains a step every turn, so they must meet.",
+   "caps": "*SURPRISE: | FAST GAINS A *STEP | EVERY TURN, | SO THEY *MUST MEET"
+  },
+  {
+   "text": "A common mistake is forgetting to check for the end before fast jumps.",
+   "caps": "A COMMON *MISTAKE: | FORGETTING THE *END | CHECK BEFORE | FAST *JUMPS"
+  },
+  {
+   "text": "It takes O of n time and just O of one space.",
+   "caps": "TAKES *O(n) TIME | AND JUST *O(1) | *SPACE"
+  },
+  {
+   "text": "Slow one, fast two, and if they meet, there's a cycle. Follow for DSA in order, one idea a day.",
+   "caps": "*SLOW ONE, | *FAST TWO, | THEY MEET *MEANS CYCLE. | *FOLLOW FOR DSA | IN *ORDER, | ONE *IDEA A DAY"
+  },
+  {
+   "text": "So if a list never seems to end, remember:",
+   "caps": "IF A LIST NEVER | SEEMS TO *END, | *REMEMBER"
+  }
+ ]
+}
