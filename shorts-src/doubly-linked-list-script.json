@@ -1,0 +1,86 @@
+{
+ "title": "Doubly Linked List: It Can Walk Backwards",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "lead": 0.4,
+ "outro": 1.2,
+ "gap": 0.2,
+ "music": "bed",
+ "handle": "@codingtrickes",
+ "sources": [
+  "Cormen, Leiserson, Rivest, Stein, Introduction to Algorithms (CLRS), section 10.2 Linked lists: each element of a doubly linked list has a key, next and prev; LIST-DELETE takes O(1) given a pointer to the element",
+  "GeeksforGeeks, 'Delete a node in a Doubly Linked List': update prev.next and next.prev, O(1) time given a pointer to the node https://www.geeksforgeeks.org/delete-a-node-in-a-doubly-linked-list/",
+  "Wikipedia, 'Doubly linked list': two link fields per node, traversal in both directions, extra storage for the second link",
+  "Simplifications: 'holding three' means you already have a reference to that node; finding it by value still takes O(n); Python-style None marks a missing link"
+ ],
+ "lines": [
+  {
+   "text": "A doubly linked list walks backwards, something a singly linked list can't.",
+   "caps": "A *DOUBLY | LINKED LIST | WALKS *BACKWARDS, | SOMETHING A *SINGLY | LINKED LIST *CAN'T"
+  },
+  {
+   "text": "Think of the back and forward buttons in your browser.",
+   "caps": "THINK OF THE *BACK | AND *FORWARD | BUTTONS IN | YOUR *BROWSER"
+  },
+  {
+   "text": "Each node holds a value, a next link, and a previous link.",
+   "caps": "EACH *NODE | HOLDS A *VALUE, | A *NEXT LINK, | AND A *PREVIOUS LINK"
+  },
+  {
+   "text": "Here are seven, three and nine.",
+   "caps": "HERE ARE *SEVEN, | *THREE AND NINE"
+  },
+  {
+   "text": "Seven points to three, and three points back to seven.",
+   "caps": "*SEVEN | POINTS TO *THREE, | AND THREE | POINTS *BACK | TO *SEVEN"
+  },
+  {
+   "text": "Three and nine link both ways too.",
+   "caps": "THREE AND *NINE | LINK *BOTH WAYS"
+  },
+  {
+   "text": "At the two ends, the missing link is None.",
+   "caps": "AT THE TWO *ENDS, | THE *MISSING | LINK IS *NONE"
+  },
+  {
+   "text": "So from nine, you can step back to three, and then all the way to seven.",
+   "caps": "SO FROM *NINE, | YOU CAN *STEP BACK | TO *THREE, | AND THEN | ALL THE *WAY | TO *SEVEN"
+  },
+  {
+   "text": "Here's the surprise: if you're already holding three, deleting it is quick.",
+   "caps": "HERE'S THE *SURPRISE: | IF YOU'RE *ALREADY | HOLDING *THREE, | DELETING IT | IS *QUICK"
+  },
+  {
+   "text": "Three already knows that seven is behind it and nine is ahead.",
+   "caps": "THREE ALREADY *KNOWS | THAT *SEVEN | IS *BEHIND IT | AND *NINE | IS *AHEAD"
+  },
+  {
+   "text": "So point seven ahead to nine,",
+   "caps": "SO POINT *SEVEN | AHEAD TO *NINE,"
+  },
+  {
+   "text": "and point nine back to seven. Now nothing leads to three.",
+   "caps": "AND POINT *NINE | BACK TO *SEVEN. | NOW *NOTHING | LEADS TO *THREE"
+  },
+  {
+   "text": "That's O of one, though finding three in the first place is still O of n.",
+   "caps": "THAT'S *O(1), | THOUGH *FINDING | THREE IN THE | *FIRST PLACE | IS STILL *O(n)"
+  },
+  {
+   "text": "The price is one extra link in every node, so it needs more memory.",
+   "caps": "THE *PRICE IS | ONE *EXTRA LINK | IN EVERY *NODE, | SO IT NEEDS | MORE *MEMORY"
+  },
+  {
+   "text": "A common mistake is updating only one of those two links.",
+   "caps": "A COMMON *MISTAKE | IS UPDATING | ONLY *ONE | OF THOSE *TWO LINKS"
+  },
+  {
+   "text": "Two links, two directions, more memory. Follow for DSA in order, one idea a day.",
+   "caps": "TWO *LINKS, | TWO *DIRECTIONS, | MORE *MEMORY | *FOLLOW FOR DSA | IN *ORDER, | ONE *IDEA A DAY"
+  },
+  {
+   "text": "And that extra link is why",
+   "caps": "AND THAT EXTRA | LINK IS *WHY"
+  }
+ ]
+}

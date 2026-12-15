@@ -1367,3 +1367,71 @@ export function varCard(x, y, name, val, o = {}) {
   ctx.font = `900 ${String(val).length > 2 ? 68 : 82}px Inter`; ctx.fillText(String(val), 0, 36);
   ctx.restore();
 }
+
+// ═════════════════════════ DOUBLY-LINKED KIT (lesson 27) ═════════════════════════
+/** doubly linked node: prev cell | value | next cell. 280x200 at s = 1, centred at x, y.
+ *  o = { mem, hi (yellow value), hiPrev, hiNext, red, sc, prevText, nextText } */
+export function dllNode(x, y, s, val, o = {}) {
+  const k = s * (o.sc ?? 1); if (k <= 0) return;
+  const mem = !!o.mem, edge = o.red ? C.red : mem ? C.cyan : C.ink;
+  ctx.save(); ctx.translate(x, y); ctx.scale(k, k);
+  rr(-140, -92, 280, 200, 24); ctx.fillStyle = mem ? '#06131F' : '#D9D2C3'; ctx.fill();
+  rr(-140, -100, 280, 200, 24); ctx.fillStyle = mem ? C.xnavy : C.white; ctx.fill();
+  if (o.hiPrev) { rr(-140, -100, 90, 200, [24, 0, 0, 24]); ctx.fillStyle = C.yellow; ctx.fill(); }
+  if (o.hiNext) { rr(50, -100, 90, 200, [0, 24, 24, 0]); ctx.fillStyle = C.yellow; ctx.fill(); }
+  if (o.hi) { ctx.fillStyle = C.yellow; ctx.fillRect(-50, -100, 100, 200); }
+  rr(-140, -100, 280, 200, 24); ctx.lineWidth = 9; ctx.strokeStyle = edge; ctx.stroke();
+  line([[-50, -100], [-50, 100]], edge, 7); line([[50, -100], [50, 100]], edge, 7);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.letterSpacing = '0px';
+  ctx.font = '900 100px Inter'; ctx.fillStyle = o.hi || !mem ? C.ink : C.white; ctx.fillText(String(val), 0, 4);
+  for (const [cx, txt, on] of [[-95, o.prevText, o.hiPrev], [95, o.nextText, o.hiNext]]) {
+    const col = on || !mem ? C.ink : C.cyan;
+    if (txt != null) { ctx.font = '900 28px Inter'; ctx.fillStyle = col; ctx.fillText(String(txt), cx, 3); }
+    else circle(cx, 0, 17, col);
+  }
+  ctx.restore();
+}
+export const DLL = { X: [170, 540, 910] };
+/** the two curves between nodes: next arcs ABOVE (left to right), prev arcs BELOW (right to left) */
+export const dllNext = (i, y) => [[DLL.X[i] + 95, y - 99], [(DLL.X[i] + DLL.X[i + 1]) / 2 + 30, y - 240], [DLL.X[i + 1] - 45, y - 107]];
+export const dllPrev = (i, y) => [[DLL.X[i + 1] - 95, y + 99], [(DLL.X[i] + DLL.X[i + 1]) / 2 - 30, y + 240], [DLL.X[i] + 45, y + 107]];
+/** the list 7 <-> 3 <-> 9. o = { mem, y, vals, nx: [p, p], pv: [p, p] (arrow draw 0..1), nxCol, pvCol, hi, hiPrev, hiNext, red (arrays),
+ *  skipN, skipP (arrows that jump over the middle node, 0..1), skipCol, gone (0..1: middle node drops and fades), show: [..] } */
+export function dlList(o = {}) {
+  const X = DLL.X, y = o.y ?? 800, mem = !!o.mem, vals = o.vals || [7, 3, 9];
+  const nx = o.nx || [1, 1], pv = o.pv || [1, 1], gone = o.gone || 0, show = o.show || [];
+  const nc = o.nxCol || (mem ? C.cyan : C.ink), pc = o.pvCol || C.yellow;
+  // links out of the removed node fade with it; links INTO it from the neighbours vanish once re-pointed
+  const nxA = [1 - clamp((o.skipN || 0) * 3), 1 - gone], pvA = [1 - gone, 1 - clamp((o.skipP || 0) * 3)];
+  for (let i = 0; i < 2; i++) {
+    if (nx[i] > 0 && nxA[i] > 0) { ctx.save(); ctx.globalAlpha = nxA[i]; llLink(dllNext(i, y), nx[i], (o.nxCols || [])[i] || nc, 13); ctx.restore(); }
+    if (pv[i] > 0 && pvA[i] > 0) { ctx.save(); ctx.globalAlpha = pvA[i]; llLink(dllPrev(i, y), pv[i], (o.pvCols || [])[i] || pc, 13); ctx.restore(); }
+  }
+  for (let i = 0; i < 3; i++) {
+    ctx.save(); if (i === 1) ctx.globalAlpha = 1 - 0.6 * gone;
+    dllNode(X[i], y + (i === 1 ? 80 * gone : 0), 1, vals[i], { mem, hi: !!(o.hi || [])[i], hiPrev: !!(o.hiPrev || [])[i], hiNext: !!(o.hiNext || [])[i],
+      red: !!(o.red || [])[i], sc: show[i] ?? 1, prevText: i === 0 ? 'None' : null, nextText: i === 2 ? 'None' : null });
+    ctx.restore();
+  }
+  llLink([[X[0] + 95, y - 99], [540, y - 450], [X[2] - 45, y - 109]], o.skipN || 0, o.skipCol || C.yellow, 16);
+  llLink([[X[2] - 95, y + 99], [540, y + 480], [X[0] + 45, y + 109]], o.skipP || 0, o.skipCol || C.yellow, 16);
+}
+/** web browser window with big back / forward buttons, centred at x, y; 860x700 */
+export function browserCard(x, y, page, o = {}) {
+  const sc = o.sc ?? 1; if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
+  rr(-430, -338, 860, 700, 44); ctx.fillStyle = '#D9D2C3'; ctx.fill();
+  rr(-430, -350, 860, 700, 44); ctx.fillStyle = C.white; ctx.fill(); ctx.lineWidth = 10; ctx.strokeStyle = C.ink; ctx.stroke();
+  rr(-430, -350, 860, 190, [44, 44, 0, 0]); ctx.fillStyle = C.pants; ctx.fill(); ctx.stroke();
+  for (const [bx, ch, hi] of [[-320, '←', o.back], [-160, '→', o.fwd]]) {
+    const r = hi ? 74 : 66;
+    circle(bx, -255, r + 9, C.ink); circle(bx, -255, r, hi ? C.yellow : C.white);
+    const d = ch === '←' ? -1 : 1;
+    line([[bx - 30 * d, -255], [bx + 30 * d, -255]], C.ink, 16); line([[bx + 4 * d, -285], [bx + 34 * d, -255], [bx + 4 * d, -225]], C.ink, 16);
+  }
+  rr(-50, -300, 440, 90, 45); ctx.fillStyle = C.white; ctx.fill();
+  for (let i = 0; i < 2; i++) { rr(-10 + i * 190, -263, i ? 120 : 160, 18, 9); ctx.fillStyle = '#B9B2A3'; ctx.fill(); }
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.letterSpacing = '0px'; ctx.font = '900 150px Inter'; ctx.fillStyle = C.ink; ctx.fillText('PAGE ' + page, 0, -20);
+  for (let i = 0; i < 3; i++) { rr(-300, 120 + i * 62, i === 2 ? 380 : 600, 30, 15); ctx.fillStyle = '#D9D2C3'; ctx.fill(); }
+  ctx.restore();
+}
