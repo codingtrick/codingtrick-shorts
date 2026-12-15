@@ -43,7 +43,7 @@
 - [x] 4. Delete a node (DSA #25) https://www.youtube.com/watch?v=Y4A53jc19sw
 - [x] 5. Reverse a linked list (DSA #26) https://www.youtube.com/watch?v=MgRPcEupszU
 - [x] 6. Doubly linked list (DSA #27) https://www.youtube.com/watch?v=BGV2_JFAalk
-- [ ] 7. Detect a cycle (fast and slow pointers)
+- [x] 7. Detect a cycle (fast and slow pointers) (DSA #28) https://www.youtube.com/watch?v=3K1Kq_krNlI
 
 ## Chapter 5: Stacks and queues
 - long: planned | publish Thu 2026-12-17 18:00 IST

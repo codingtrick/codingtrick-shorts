@@ -31,3 +31,4 @@
 2026-12-14 | Lesson 26 | Reverse a linked list | style inside-out | Reverse a Linked List: Only the Arrows Turn | https://www.youtube.com/watch?v=MgRPcEupszU | IG: https://www.instagram.com/reel/Dg7QrvwMpFt/
 2026-12-15 | Lesson 27 | Doubly linked list | style inside-out | Doubly Linked List: It Can Walk Backwards | https://www.youtube.com/watch?v=BGV2_JFAalk | IG: https://www.instagram.com/reel/Dg8-hQ5JezD/
 2026-12-15 | React Ep 2 | useState: Counter + Like button + Dark mode switch | long video (4:04) | React useState for Beginners: Counter, Like Button and Dark Mode | React in 5 Minutes #2 | https://www.youtube.com/watch?v=m6b_-bPB9ZQ (private, goes public 2026-12-15 18:00 IST; playlist PLL5HDdnllji4)
+2026-12-15 | Lesson 28 | Detect a cycle (fast and slow pointers) | style inside-out | Detect a Cycle in a Linked List: Fast Catches Slow | https://www.youtube.com/watch?v=3K1Kq_krNlI | IG: https://www.instagram.com/reel/Dg91jpwBfSS/
