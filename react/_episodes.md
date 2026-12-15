@@ -5,7 +5,7 @@
 ## Ep 1: Components + Props + Lists (Button, ProductCard, map)
 - uploaded | https://www.youtube.com/watch?v=ugnPFmUVbko | public Fri 2026-12-11 18:00 IST
 ## Ep 2: useState: Counter, Like button, Dark-mode toggle
-- planned | Tue 2026-12-15
+- uploaded | https://www.youtube.com/watch?v=m6b_-bPB9ZQ | public Tue 2026-12-15 18:00 IST
 ## Ep 3: Forms: input with live preview (controlled input), Login form with simple validation
 - planned | Fri 2026-12-18
 ## Ep 4: Show and hide UI: conditional rendering, Modal, Accordion (FAQ), Tabs
