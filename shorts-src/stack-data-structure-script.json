@@ -1,0 +1,79 @@
+{
+ "title": "Stack Data Structure: Last In, First Out",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "lead": 0.4,
+ "outro": 1.2,
+ "gap": 0.2,
+ "music": "bed",
+ "handle": "@codingtrickes",
+ "sources": [
+  "Cormen, Leiserson, Rivest, Stein, Introduction to Algorithms (CLRS), section 10.1 Stacks and queues: a stack is last-in, first-out; PUSH and POP take O(1) time; popping an empty stack is underflow",
+  "Wikipedia, 'Stack (abstract data type)': push adds an element, pop removes the most recently added one; used for undo and for the call stack",
+  "GeeksforGeeks, 'Stack Data Structure': https://www.geeksforgeeks.org/stack-data-structure/",
+  "Python docs, sys.getrecursionlimit / RecursionError: very deep recursion can overflow the call stack",
+  "Simplifications: push and pop are O(1) for a linked-list stack and amortized O(1) for a dynamic-array stack; many editors keep undo history as a stack"
+ ],
+ "lines": [
+  {
+   "text": "In a stack, the first thing you put in comes out last.",
+   "caps": "IN A *STACK, | THE *FIRST THING | YOU PUT IN | COMES OUT *LAST"
+  },
+  {
+   "text": "Think of a pile of plates in your kitchen.",
+   "caps": "THINK OF A | PILE OF *PLATES | IN YOUR *KITCHEN"
+  },
+  {
+   "text": "You add a new plate on top, and you take from the top too.",
+   "caps": "ADD A *NEW PLATE | ON *TOP, | AND TAKE FROM | THE TOP *TOO"
+  },
+  {
+   "text": "A stack is a list with only one open end, called the top.",
+   "caps": "A *STACK IS A LIST | WITH *ONE OPEN END, | CALLED THE *TOP"
+  },
+  {
+   "text": "Adding is called push. Watch A, then B, then C go in.",
+   "caps": "ADDING IS *PUSH. | WATCH *A, | THEN *B, | THEN *C GO IN"
+  },
+  {
+   "text": "Removing is called pop, and C comes out first, because it went in last.",
+   "caps": "REMOVING IS *POP, | AND *C COMES | OUT *FIRST, | BECAUSE IT WENT | IN *LAST"
+  },
+  {
+   "text": "This rule is called last in, first out.",
+   "caps": "THIS *RULE IS | *LAST IN, | *FIRST OUT"
+  },
+  {
+   "text": "You can also look at the top without removing it. That is called peek.",
+   "caps": "YOU CAN ALSO *LOOK | AT THE *TOP | WITHOUT *REMOVING IT. | THAT IS CALLED *PEEK"
+  },
+  {
+   "text": "Undo works the same way: your newest change is reversed first.",
+   "caps": "*UNDO WORKS | THE SAME WAY: | YOUR *NEWEST CHANGE | IS REVERSED *FIRST"
+  },
+  {
+   "text": "Surprise: your program tracks its function calls on a stack too.",
+   "caps": "*SURPRISE: | YOUR *PROGRAM TRACKS | FUNCTION *CALLS | ON A STACK *TOO"
+  },
+  {
+   "text": "If the calls go too deep, you get an error called stack overflow.",
+   "caps": "IF CALLS GO TOO *DEEP, | YOU GET AN *ERROR | CALLED STACK *OVERFLOW"
+  },
+  {
+   "text": "A common mistake is popping an empty stack, so check it first.",
+   "caps": "COMMON *MISTAKE: | POPPING AN *EMPTY STACK, | SO *CHECK IT FIRST"
+  },
+  {
+   "text": "Push and pop take O of one time, because only the top changes.",
+   "caps": "*PUSH AND POP | TAKE *O(1) TIME, | BECAUSE ONLY | THE *TOP CHANGES"
+  },
+  {
+   "text": "Stack means last in, first out. Follow for DSA in order, one idea a day.",
+   "caps": "*STACK MEANS | LAST IN, *FIRST OUT. | *FOLLOW FOR DSA | IN *ORDER, | ONE *IDEA A DAY"
+  },
+  {
+   "text": "And never forget the strange part:",
+   "caps": "AND NEVER *FORGET | THE *STRANGE PART"
+  }
+ ]
+}

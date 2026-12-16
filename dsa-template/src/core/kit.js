@@ -1495,3 +1495,31 @@ export function straightList(y, o = {}) {
   for (let i = 0; i < 3; i++) llLink([[SL.X[i] + 46, y + 6], [SL.X[i] + 140, y + 6], [SL.X[i + 1] - 104, y]], 1, C.ink, 11);
   for (let i = 0; i < 4; i++) llNode(SL.X[i], y, CYC.S, i + 1, { hi: !!hi[i], red: i === 3 && !!o.red, nextText: i === 3 ? 'None' : null });
 }
+
+// ═════════════════════════ STACK KIT (lesson 29) ═════════════════════════
+/** side view of a flat plate, centred at x, y; 560x100 at s = 1. label = number on the bowl, hi = yellow */
+export function plate(x, y, s, label, hi = false, rot = 0) {
+  if (s <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); ctx.lineJoin = 'round'; ctx.lineWidth = 9; ctx.strokeStyle = C.ink;
+  ctx.beginPath(); ctx.moveTo(-230, -18); ctx.lineTo(230, -18); ctx.quadraticCurveTo(200, 56, 140, 56); ctx.lineTo(-140, 56); ctx.quadraticCurveTo(-200, 56, -230, -18); ctx.closePath();
+  ctx.fillStyle = hi ? C.yellow : C.white; ctx.fill(); ctx.stroke();
+  rr(-280, -44, 560, 34, 17); ctx.fillStyle = hi ? '#E0B520' : '#D9D2C3'; ctx.fill(); ctx.stroke();
+  if (label != null) { ctx.font = '900 58px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = C.ink; ctx.fillText(String(label), 0, 22); }
+  ctx.restore();
+}
+/** stack container with ONE open end (the top): U-shaped walls, inner width w, from y0 (open top) to y1 (closed floor) */
+export function stackTube(x, y0, y1, w = 440, col = C.cyan) {
+  ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.moveTo(x - w / 2, y0); ctx.lineTo(x - w / 2, y1); ctx.lineTo(x + w / 2, y1); ctx.lineTo(x + w / 2, y0);
+  ctx.strokeStyle = col; ctx.lineWidth = 16; ctx.stroke(); ctx.restore();
+}
+/** one item inside a stack: w x 130 slab centred at x, y. o = { hi, red, mem, sc, w, fs } */
+export function stackItem(x, y, label, o = {}) {
+  const sc = o.sc ?? 1; if (sc <= 0) return;
+  const w = o.w || 390, mem = !!o.mem && !o.hi;
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
+  rr(-w / 2, -57, w, 122, 24); ctx.fillStyle = mem ? '#06131F' : o.hi ? '#E0B520' : '#D9D2C3'; ctx.fill();
+  rr(-w / 2, -65, w, 122, 24); ctx.fillStyle = o.hi ? C.yellow : mem ? C.xnavy : C.white; ctx.fill(); ctx.lineWidth = 9; ctx.strokeStyle = o.red ? C.red : mem ? C.cyan : C.ink; ctx.stroke();
+  ctx.font = `900 ${o.fs || 72}px Inter`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = mem ? C.white : C.ink; ctx.fillText(String(label), 0, -1);
+  ctx.restore();
+}
