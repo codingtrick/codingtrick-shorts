@@ -1,4 +1,5 @@
 # DSA chapters (one long video + 7 Shorts per chapter). Keep this file up to date.
+# YOUTUBE ACCOUNT (noted 16 Dec 2026): Zapier has 3 YouTube connections and the default is NOT Coding Trick. For every YouTube call pass connection_id 0277b06b-ca93-8b4c-a952-bbc57326157d (titled "YouTube", channel Coding Trick, UCxnkZ0bex2HgVDvB0xQsWvQ). Check channelTitle = "Coding Trick" in every upload result.
 # Rules: a chapter's long video (about 10 min, 16:9) goes public Monday or Thursday at 18:00 IST.
 # The 7 Shorts of a chapter are published over the following 3 to 4 days (2 a day, 08:00 and 16:00 IST) and each one links to the long video.
 # Status of long video: planned | uploaded (scheduled/public) . Mark each Short [x] when published. Short numbers (DSA #N) are global and follow publish order.
