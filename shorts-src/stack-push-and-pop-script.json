@@ -1,0 +1,78 @@
+{
+ "title": "Stack Push and Pop: Pop Erases Nothing",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "lead": 0.4,
+ "outro": 1.2,
+ "gap": 0.2,
+ "music": "bed",
+ "handle": "@codingtrickes",
+ "sources": [
+  "Cormen, Leiserson, Rivest, Stein, Introduction to Algorithms (CLRS), section 10.1: array stack S with S.top; PUSH increments top then writes; POP decrements top and returns the old top element, which stays in the array but is no longer in the stack; popping an empty stack is underflow; both take O(1)",
+  "Wikipedia, 'Stack (abstract data type)', array implementation: push writes at top and increments, pop decrements top and returns the item: https://en.wikipedia.org/wiki/Stack_(abstract_data_type)",
+  "GeeksforGeeks, stack using array, time complexity of push and pop is O(1): https://www.geeksforgeeks.org/?p=870943",
+  "Simplification: this is the classic fixed array stack. Some languages and libraries (for example Python list.pop) release the slot, so the old value is not kept there"
+ ],
+ "lines": [
+  {
+   "text": "Stack push and pop: in an array, pop can erase nothing at all.",
+   "caps": "STACK *PUSH AND POP: | IN AN *ARRAY, | POP CAN *ERASE | *NOTHING AT ALL"
+  },
+  {
+   "text": "Think of a bookmark: move it back, and all the pages are still there.",
+   "caps": "THINK OF A *BOOKMARK: | MOVE IT *BACK, | AND ALL THE *PAGES | ARE *STILL THERE"
+  },
+  {
+   "text": "An array stack is a row of boxes, plus one number called top.",
+   "caps": "AN ARRAY *STACK | IS A ROW OF *BOXES, | PLUS ONE *NUMBER | CALLED *TOP"
+  },
+  {
+   "text": "Top is a marker that remembers where the newest item sits.",
+   "caps": "*TOP IS A MARKER | THAT *REMEMBERS | WHERE THE *NEWEST | ITEM *SITS"
+  },
+  {
+   "text": "To push ten, first move top up by one,",
+   "caps": "TO *PUSH TEN, | FIRST MOVE TOP | *UP BY ONE,"
+  },
+  {
+   "text": "then write ten into that box.",
+   "caps": "THEN *WRITE TEN | INTO THAT *BOX"
+  },
+  {
+   "text": "Do the same for twenty and thirty, and top climbs each time.",
+   "caps": "DO THE *SAME | FOR *TWENTY | AND *THIRTY, | AND TOP *CLIMBS | EACH *TIME"
+  },
+  {
+   "text": "To pop, first read the value at top, which is thirty,",
+   "caps": "TO *POP, | FIRST *READ | THE *VALUE AT TOP, | WHICH IS *THIRTY"
+  },
+  {
+   "text": "then move top down by one, and you are done.",
+   "caps": "THEN MOVE TOP | *DOWN BY ONE, | AND YOU ARE *DONE"
+  },
+  {
+   "text": "Surprise: thirty is still sitting in memory, just outside the stack.",
+   "caps": "*SURPRISE: | THIRTY IS *STILL | SITTING IN *MEMORY, | JUST *OUTSIDE | THE *STACK"
+  },
+  {
+   "text": "The next push just writes over it, so forty replaces thirty.",
+   "caps": "THE NEXT *PUSH | JUST *WRITES | *OVER IT, | SO *FORTY | REPLACES *THIRTY"
+  },
+  {
+   "text": "Watch out: popping an empty stack is an error called underflow.",
+   "caps": "WATCH *OUT: | POPPING AN *EMPTY STACK | IS AN *ERROR | CALLED *UNDERFLOW"
+  },
+  {
+   "text": "Both take O of one time, since no other box moves.",
+   "caps": "BOTH TAKE *O(1) TIME, | SINCE NO *OTHER | BOX *MOVES"
+  },
+  {
+   "text": "Push moves top up, pop moves top down. Follow for DSA in order, one idea a day.",
+   "caps": "*PUSH MOVES TOP UP, | *POP MOVES TOP DOWN. | *FOLLOW FOR DSA | IN *ORDER, | ONE *IDEA A DAY"
+  },
+  {
+   "text": "And never forget the odd thing about",
+   "caps": "AND NEVER *FORGET | THE *ODD THING | *ABOUT"
+  }
+ ]
+}

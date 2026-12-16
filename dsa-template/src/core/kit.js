@@ -1523,3 +1523,40 @@ export function stackItem(x, y, label, o = {}) {
   ctx.font = `900 ${o.fs || 72}px Inter`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = mem ? C.white : C.ink; ctx.fillText(String(label), 0, -1);
   ctx.restore();
 }
+
+// ═════════════════════════ ARRAY-STACK KIT (stack push and pop) ═════════════════════════
+export const AS = { X: 620, Y: [1045, 901, 757, 613], W: 380 };
+/** array used as a stack (memory view), slot 0 at the bottom. vals[i] = value or null (empty slot).
+ *  o = { hi: index, ghost: index (old value left behind, dimmed), sc(i), flash: index (red outline) } */
+export function arrayStack(vals, o = {}) {
+  for (let i = 0; i < 4; i++) {
+    const y = AS.Y[i], v = vals[i];
+    ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = '900 48px Inter'; ctx.fillStyle = C.cyan; ctx.fillText(String(i), AS.X + AS.W / 2 + 70, y); ctx.restore();
+    if (v == null) {
+      ctx.save(); rr(AS.X - AS.W / 2, y - 63, AS.W, 122, 24); ctx.setLineDash([24, 18]); ctx.lineWidth = 7; ctx.strokeStyle = o.flash === i ? C.red : C.cyan; ctx.globalAlpha = 0.65; ctx.stroke(); ctx.restore();
+    } else if (o.ghost === i) {
+      ctx.save(); ctx.globalAlpha = 0.5; stackItem(AS.X, y, v, { mem: true, w: AS.W }); ctx.restore();
+    } else stackItem(AS.X, y, v, { mem: true, hi: o.hi === i, w: AS.W });
+  }
+}
+/** the TOP marker left of the array; k = slot index, may be fractional or -1 (empty stack) */
+export function topMark(k, sc = 1) {
+  if (sc <= 0) return;
+  const y = AS.Y[0] - k * 144;
+  ctx.save(); ctx.translate(AS.X - AS.W / 2 - 24, y); ctx.scale(sc, sc); ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-64, -56); ctx.lineTo(-64, -24); ctx.lineTo(-220, -24); ctx.lineTo(-220, 24); ctx.lineTo(-64, 24); ctx.lineTo(-64, 56); ctx.closePath();
+  ctx.fillStyle = C.yellow; ctx.fill(); ctx.lineWidth = 9; ctx.strokeStyle = C.ink; ctx.stroke();
+  ctx.font = '900 46px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = C.ink; ctx.fillText('TOP', -137, 2);
+  ctx.restore();
+}
+/** open book with a yellow bookmark ribbon at page position m (0 = left page edge, 1 = right page edge) */
+export function openBook(x, y, s, m = 0.5) {
+  if (s <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineJoin = 'round'; ctx.lineWidth = 10; ctx.strokeStyle = C.ink;
+  rr(-430, -210, 860, 440, 36); ctx.fillStyle = C.shirt; ctx.fill(); ctx.stroke();
+  for (const sd of [-1, 1]) { rr(sd < 0 ? -400 : 0, -240, 400, 440, 20); ctx.fillStyle = C.white; ctx.fill(); ctx.stroke();
+    for (let i = 0; i < 6; i++) { rr((sd < 0 ? -350 : 50), -175 + i * 58, i % 3 === 2 ? 210 : 300, 18, 9); ctx.fillStyle = '#C9C2B5'; ctx.fill(); } }
+  const bx = lerp(-200, 200, m);
+  ctx.beginPath(); ctx.moveTo(bx - 34, -290); ctx.lineTo(bx + 34, -290); ctx.lineTo(bx + 34, 270); ctx.lineTo(bx, 232); ctx.lineTo(bx - 34, 270); ctx.closePath(); ctx.fillStyle = C.yellow; ctx.fill(); ctx.stroke();
+  ctx.restore();
+}
