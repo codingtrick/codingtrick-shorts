@@ -47,7 +47,7 @@
 
 ## Chapter 5: Stacks and queues
 - long: planned | publish Thu 2026-12-17 18:00 IST
-- [ ] 1. What is a stack
+- [x] 1. What is a stack (DSA #29) https://www.youtube.com/watch?v=mo888fKJAqQ
 - [ ] 2. Stack push and pop
 - [ ] 3. Balanced brackets with a stack
 - [ ] 4. What is a queue
