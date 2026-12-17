@@ -1560,3 +1560,26 @@ export function openBook(x, y, s, m = 0.5) {
   ctx.beginPath(); ctx.moveTo(bx - 34, -290); ctx.lineTo(bx + 34, -290); ctx.lineTo(bx + 34, 270); ctx.lineTo(bx, 232); ctx.lineTo(bx - 34, 270); ctx.closePath(); ctx.fillStyle = C.yellow; ctx.fill(); ctx.stroke();
   ctx.restore();
 }
+
+// ═════════════════════════ BRACKET-CHECK KIT (balanced brackets with a stack) ═════════════════════════
+/** one bracket character in a square tile. o = { hi, ok, bad, dim, sc, w } (memory view) */
+export function bracketTile(x, y, ch, o = {}) {
+  const sc = o.sc ?? 1; if (sc <= 0) return;
+  const w = o.w || 156;
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc); if (o.dim) ctx.globalAlpha = 0.4;
+  rr(-w / 2, -w / 2, w, w, w * 0.18); ctx.fillStyle = o.bad ? C.red : o.hi ? C.yellow : C.xnavy; ctx.fill();
+  ctx.lineWidth = 8; ctx.strokeStyle = o.ok ? C.leaf : o.bad ? C.white : C.cyan; ctx.stroke();
+  ctx.font = `900 ${Math.round(w * 0.62)}px Inter`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = o.hi && !o.bad ? C.ink : C.white; ctx.fillText(ch, 0, -w * 0.03);
+  ctx.restore();
+}
+/** a row of bracket tiles centred at 540. o = { hi: i, bad: i, ok: [i], dim: [i], gap, w } */
+export function bracketRow(y, chars, o = {}) {
+  const gap = o.gap || 184;
+  chars.forEach((ch, i) => bracketTile(540 + (i - (chars.length - 1) / 2) * gap, y, ch, { hi: o.hi === i, bad: o.bad === i, ok: o.ok?.includes(i), dim: o.dim?.includes(i), w: o.w }));
+}
+export const BS = { X: 540, Y: [1040, 902, 764], W: 360 };
+/** the bracket stack: open-top tube with items bottom-up. o = { hi: i, red: i } */
+export function bracketStack(items, o = {}) {
+  stackTube(BS.X, 660, 1116, 430);
+  items.forEach((ch, i) => stackItem(BS.X, BS.Y[i], ch, { w: BS.W, mem: true, hi: o.hi === i, red: o.red === i, fs: 90 }));
+}

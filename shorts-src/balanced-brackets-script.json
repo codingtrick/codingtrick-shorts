@@ -1,0 +1,78 @@
+{
+ "title": "Balanced Brackets: Equal Counts Are Not Enough",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "lead": 0.4,
+ "outro": 1.2,
+ "gap": 0.2,
+ "music": "bed",
+ "handle": "@codingtrickes",
+ "sources": [
+  "GeeksforGeeks, Check for Balanced Brackets using a stack (push openers, pop and match on closers, stack must end empty; O(n) time): https://www.geeksforgeeks.org/?p=6547",
+  "Wikipedia, Stack (abstract data type), LIFO push and pop, checking of matching brackets: https://en.wikipedia.org/wiki/Stack_(abstract_data_type)",
+  "Cormen, Leiserson, Rivest, Stein, Introduction to Algorithms, section 10.1 (stacks: push and pop take O(1))",
+  "Simplification: the string shown holds only brackets; in real code other characters are skipped"
+ ],
+ "lines": [
+  {
+   "text": "Balanced brackets: two opening and two closing, yet this string is broken.",
+   "caps": "*BALANCED BRACKETS: | TWO *OPENING | AND TWO *CLOSING, | YET THIS STRING | IS *BROKEN"
+  },
+  {
+   "text": "Think of boxes inside boxes: the last one opened must close first.",
+   "caps": "THINK OF *BOXES | INSIDE *BOXES: | THE *LAST ONE | *OPENED | MUST CLOSE *FIRST"
+  },
+  {
+   "text": "So read from left to right, one symbol at a time, and keep a stack.",
+   "caps": "SO *READ | FROM LEFT TO *RIGHT, | ONE *SYMBOL | AT A *TIME, | AND KEEP A *STACK"
+  },
+  {
+   "text": "Every opening bracket gets pushed on top.",
+   "caps": "EVERY *OPENING | BRACKET GETS | *PUSHED ON TOP"
+  },
+  {
+   "text": "Take a round opening, then a square opening, and push both.",
+   "caps": "TAKE A *ROUND | OPENING, | THEN A *SQUARE | OPENING, | AND *PUSH BOTH"
+  },
+  {
+   "text": "A square closing bracket matches the top, so pop.",
+   "caps": "A SQUARE *CLOSING | BRACKET *MATCHES | THE TOP, | SO *POP"
+  },
+  {
+   "text": "Then round matches round, so we pop one more time.",
+   "caps": "THEN *ROUND | MATCHES *ROUND, | SO WE *POP | ONE MORE *TIME"
+  },
+  {
+   "text": "The stack ends up empty, so this one really is balanced.",
+   "caps": "THE STACK | ENDS UP *EMPTY, | SO THIS ONE | REALLY IS *BALANCED"
+  },
+  {
+   "text": "Now the broken one: round, square, then a round closing.",
+   "caps": "NOW THE *BROKEN | ONE: | ROUND, *SQUARE, | THEN A ROUND | *CLOSING"
+  },
+  {
+   "text": "The top is square, not round, so stop right there.",
+   "caps": "THE TOP IS *SQUARE, | NOT *ROUND, | SO *STOP | RIGHT THERE"
+  },
+  {
+   "text": "The common mistake is just counting, because counting completely ignores the order.",
+   "caps": "THE COMMON | *MISTAKE | IS JUST *COUNTING, | BECAUSE COUNTING | COMPLETELY *IGNORES | THE *ORDER"
+  },
+  {
+   "text": "And anything left in the stack was never closed.",
+   "caps": "AND ANYTHING | *LEFT IN THE STACK | WAS *NEVER CLOSED"
+  },
+  {
+   "text": "Each bracket is read once, so it takes O of n time.",
+   "caps": "EACH *BRACKET | IS READ *ONCE, | SO IT TAKES | *O(n) TIME"
+  },
+  {
+   "text": "Openers push, closers pop and match. Follow for DSA in order, one idea a day.",
+   "caps": "*OPENERS PUSH, | CLOSERS POP | AND *MATCH. | *FOLLOW FOR DSA | IN *ORDER, | ONE *IDEA A DAY"
+  },
+  {
+   "text": "So don't just count when you check for",
+   "caps": "SO DON'T JUST | *COUNT | WHEN YOU | *CHECK FOR"
+  }
+ ]
+}
