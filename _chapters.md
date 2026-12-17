@@ -47,7 +47,7 @@
 - [x] 7. Detect a cycle (fast and slow pointers) (DSA #28) https://www.youtube.com/watch?v=3K1Kq_krNlI
 
 ## Chapter 5: Stacks and queues
-- long: planned | publish Thu 2026-12-17 18:00 IST
+- long: uploaded | https://www.youtube.com/watch?v=5h3E0_wLQC8 | goes public Thu 2026-12-17 18:00 IST | title "Stacks and Queues Explained: Complete Beginner Guide | DSA Chapter 5"
 - [x] 1. What is a stack (DSA #29) https://www.youtube.com/watch?v=mo888fKJAqQ
 - [ ] 2. Stack push and pop
 - [ ] 3. Balanced brackets with a stack

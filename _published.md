@@ -33,3 +33,4 @@
 2026-12-15 | React Ep 2 | useState: Counter + Like button + Dark mode switch | long video (4:04) | React useState for Beginners: Counter, Like Button and Dark Mode | React in 5 Minutes #2 | https://www.youtube.com/watch?v=m6b_-bPB9ZQ (private, goes public 2026-12-15 18:00 IST; playlist PLL5HDdnllji4)
 2026-12-15 | Lesson 28 | Detect a cycle (fast and slow pointers) | style inside-out | Detect a Cycle in a Linked List: Fast Catches Slow | https://www.youtube.com/watch?v=3K1Kq_krNlI | IG: https://www.instagram.com/reel/Dg91jpwBfSS/
 2026-12-16 | Lesson 29 | What is a stack | style inside-out | Stack Data Structure: Last In, First Out | https://www.youtube.com/watch?v=mo888fKJAqQ (no long-video link yet) | IG: https://www.instagram.com/reel/Dg_jKxLorjC/
+2026-12-17 | Chapter 05 | Stacks and queues | long video | Stacks and Queues Explained: Complete Beginner Guide | DSA Chapter 5 | https://www.youtube.com/watch?v=5h3E0_wLQC8 (private, goes public 2026-12-17 18:00 IST)
