@@ -1,0 +1,320 @@
+{
+ "title": "Stacks and Queues Explained: Complete Beginner Guide | DSA Chapter 5",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "lead": 0.5,
+ "outro": 1.4,
+ "gap": 0.28,
+ "music": "bed",
+ "handle": "@codingtrickes",
+ "sources": [
+  "CLRS, Introduction to Algorithms, section 10.1 Stacks and queues: LIFO/FIFO, push, pop, enqueue, dequeue in O(1), underflow and overflow, circular array queue",
+  "Python docs, Tutorial 5.1.1-5.1.2 Using lists as stacks and queues; collections.deque (O(1) appends and pops at both ends; list.pop(0) is O(n)); https://docs.python.org/3/tutorial/datastructures.html",
+  "Wikipedia, Stack (abstract data type) https://en.wikipedia.org/wiki/Stack_(abstract_data_type), Queue (abstract data type), Call stack, Priority queue, Breadth-first search",
+  "GeeksforGeeks, Check for balanced brackets; Applications of stack and queue"
+ ],
+ "lines": [
+  {
+   "text": "Stacks and queues are two of the most useful data structures in programming, and both answer one simple question: who goes first?",
+   "section": "Intro"
+  },
+  {
+   "text": "In the next ten minutes, you'll learn what a stack is, what a queue is, and how to build both in Python."
+  },
+  {
+   "text": "You'll also see how your computer uses them every day, and the mistakes that trip up beginners."
+  },
+  {
+   "text": "No experience needed. We'll start with two things you already know."
+  },
+  {
+   "text": "Picture a pile of clean plates. You put a new plate on the top, and when you need one, you take it from the top.",
+   "section": "Two ways to take turns"
+  },
+  {
+   "text": "So the last plate you added is the first one you take away."
+  },
+  {
+   "text": "Now picture a line at a ticket counter. New people join at the back, and the person at the front is served first."
+  },
+  {
+   "text": "Here, whoever came first, leaves first."
+  },
+  {
+   "text": "Those two rules give us two data structures: the stack, and the queue."
+  },
+  {
+   "text": "Both hold items in order. The big difference is which end you take from. That one small choice changes what each structure is good at."
+  },
+  {
+   "text": "A stack is a collection where you add and remove items at one end only, called the top.",
+   "section": "What is a stack"
+  },
+  {
+   "text": "The rule is last in, first out. Programmers shorten that to LIFO."
+  },
+  {
+   "text": "Think of the plates again. You can't pull out the bottom plate without lifting off every plate above it."
+  },
+  {
+   "text": "A stack works the same way. Only the top item is within reach."
+  },
+  {
+   "text": "That limit sounds annoying, but it is exactly what makes a stack useful. It always knows what happened most recently. And very often, the most recent thing is exactly what we need."
+  },
+  {
+   "text": "A stack has a few basic operations. Let's try them on an empty stack.",
+   "section": "Push, pop and peek"
+  },
+  {
+   "text": "Push means add an item on top. We push ten, then twenty, then thirty."
+  },
+  {
+   "text": "Thirty is now on top, and ten sits at the bottom."
+  },
+  {
+   "text": "Pop means remove the top item and give it back. Pop once, and we get thirty."
+  },
+  {
+   "text": "Pop again, and we get twenty. Items come out in the reverse of the order they went in."
+  },
+  {
+   "text": "Peek means look at the top item without removing it. Right now, peek gives ten."
+  },
+  {
+   "text": "Let's check what's left. We popped thirty and twenty, so only ten remains. If we push forty now, it lands right on top of the ten."
+  },
+  {
+   "text": "Push, pop and peek all work at the top, so each one takes O of one time. The size of the stack doesn't matter. Ten items or ten million, it's one quick step."
+  },
+  {
+   "text": "In Python, a normal list already works as a stack. The end of the list is the top. Using the end matters, because adding or removing there doesn't move the other items.",
+   "section": "A stack in Python"
+  },
+  {
+   "text": "To push, we call append. To pop, we call pop. To peek, we read the item at index minus one."
+  },
+  {
+   "text": "Sometimes append has to move the list to a bigger block of memory, but averaged over many pushes, it's still O of one."
+  },
+  {
+   "text": "One thing to watch: popping an empty list raises an error. This is called stack underflow. Python reports it as an index error."
+  },
+  {
+   "text": "So before you pop or peek, check that the stack is not empty."
+  },
+  {
+   "text": "The opposite problem, pushing onto a full, fixed-size stack, is called overflow."
+  },
+  {
+   "text": "Your program already uses a stack, even if you never create one. It's called the call stack.",
+   "section": "The call stack"
+  },
+  {
+   "text": "Say a function called main calls a function called cook, and cook calls a function called chop. Main has to wait for cook, and cook has to wait for chop."
+  },
+  {
+   "text": "Each call is pushed on the stack, along with its local variables, and the place to return to."
+  },
+  {
+   "text": "When chop finishes, it's popped off, and the program continues inside cook. It picks up exactly where it stopped, with its variables unchanged."
+  },
+  {
+   "text": "Then cook finishes, and we're back in main. The last function called is always the first to finish."
+  },
+  {
+   "text": "If a function keeps calling itself and never stops, the call stack fills up. In Python, you get a recursion error."
+  },
+  {
+   "text": "Here's a classic interview problem. Given a string of brackets, check that every bracket is closed in the right order. Code editors do this to spot a missing bracket.",
+   "section": "Balanced brackets"
+  },
+  {
+   "text": "We read from left to right. Every time we see an opening bracket, we push it."
+  },
+  {
+   "text": "Every time we see a closing bracket, we pop, and check that the two are a matching pair. Round goes with round, square with square, and curly with curly."
+  },
+  {
+   "text": "Take a round open, a square open, a square close, and a round close. We push the round one, then the square one."
+  },
+  {
+   "text": "The square close matches the square on top, so we pop it. Then the round close matches the round one."
+  },
+  {
+   "text": "Now try a round open, a square open, then a round close. The top of the stack is square, which doesn't match, so we stop right there. The string is not balanced."
+  },
+  {
+   "text": "The stack ends empty, so the brackets are balanced. We read the string once, so it takes O of n time. And if anything is left on the stack at the end, something was never closed."
+  },
+  {
+   "text": "Now the second structure. A queue adds items at one end, and removes them from the other. So, unlike a stack, both ends are busy.",
+   "section": "What is a queue"
+  },
+  {
+   "text": "We add at the back, also called the rear, and we remove from the front."
+  },
+  {
+   "text": "The rule is first in, first out, or FIFO."
+  },
+  {
+   "text": "It's the ticket line. Nobody is allowed to cut in, so the person who has waited longest goes next."
+  },
+  {
+   "text": "Adding to a queue is called enqueue. Let's enqueue Ana, then Ben, then Cara.",
+   "section": "Enqueue and dequeue"
+  },
+  {
+   "text": "Removing from a queue is called dequeue. The first dequeue gives us Ana, because she arrived first."
+  },
+  {
+   "text": "Ben is now at the front. Nothing else changes in the order."
+  },
+  {
+   "text": "If Dev arrives now, Dev goes to the back, behind Cara."
+  },
+  {
+   "text": "Then we dequeue again, and Ben leaves. Cara moves to the front, with Dev right behind her. Notice the order never gets mixed up."
+  },
+  {
+   "text": "With a good design, both enqueue and dequeue take O of one time."
+  },
+  {
+   "text": "You might try to use a normal list as a queue, adding with append, and removing from index zero.",
+   "section": "A queue in Python"
+  },
+  {
+   "text": "It works, but removing the first item makes every other item shift one place. That's O of n."
+  },
+  {
+   "text": "Python has a better tool called deque, in the collections module. It's said like a deck of cards. It's built to work quickly at both of its ends."
+  },
+  {
+   "text": "We add to the back with append, and remove from the front with popleft."
+  },
+  {
+   "text": "Both are O of one, so a long line doesn't make each step slower."
+  },
+  {
+   "text": "What if you build a queue in a fixed-size array? Each dequeue leaves an empty box at the front.",
+   "section": "Circular queues and deques"
+  },
+  {
+   "text": "Instead of shifting everything, we just move a front marker forward. A second marker remembers the rear, where the next item will go."
+  },
+  {
+   "text": "When a marker passes the last box, it wraps around to the first box. This is a circular queue."
+  },
+  {
+   "text": "For example, in a queue with five boxes, after using the last box, the next item goes into box zero, as long as that box is free."
+  },
+  {
+   "text": "Picture the array bent into a ring, like seats on a merry-go-round. Empty boxes get used again."
+  },
+  {
+   "text": "There's also the double-ended queue, or deque, where you can add and remove at both the front and the back."
+  },
+  {
+   "text": "A priority queue is different. The most important item leaves first, like the most urgent patient in an emergency room."
+  },
+  {
+   "text": "Now, three mistakes that beginners often make.",
+   "section": "Common mistakes"
+  },
+  {
+   "text": "Mistake one: popping or dequeuing from an empty structure. Always check the size first. In Python, an empty list or deque counts as false, so the check is very short."
+  },
+  {
+   "text": "Mistake two: using a list as a busy queue, and removing from the front. Use a deque instead."
+  },
+  {
+   "text": "Mistake three: mixing up the ends. A stack adds and removes at the same end. A queue uses opposite ends."
+  },
+  {
+   "text": "A good habit is to draw the boxes on paper, and mark the top, or the front and back, before you write code."
+  },
+  {
+   "text": "Stacks are great for going backwards. Undo keeps your actions on a stack, so the latest one is undone first.",
+   "section": "Where they are used"
+  },
+  {
+   "text": "Text editors do this with every change you type, and many games use the same idea to rewind your last move."
+  },
+  {
+   "text": "The back button in a browser works in a similar way, returning to the most recent page."
+  },
+  {
+   "text": "Queues are great for fairness. A printer often keeps a queue of documents, and prints them in the order they arrived. So if you press print first, your pages come out first."
+  },
+  {
+   "text": "Web servers and apps use queues to hold requests until a worker is free. When many requests arrive at once, they simply wait their turn, instead of getting lost."
+  },
+  {
+   "text": "In graphs, breadth-first search uses a queue, while depth-first search can use a stack. We'll meet both later in this series."
+  },
+  {
+   "text": "Stacks and queues are simple and fast. Adding and removing take O of one time.",
+   "section": "Advantages and disadvantages"
+  },
+  {
+   "text": "Their strict rules also prevent mistakes, because items can only leave in a predictable order. You can also build either one with an array or a linked list."
+  },
+  {
+   "text": "The downside is that you can't jump to an item in the middle. Finding one means going through items, which takes O of n."
+  },
+  {
+   "text": "So choose a stack when you need the newest item first, and a queue when you need the oldest item first."
+  },
+  {
+   "text": "If you need to read any position instantly, a plain array or list is the better choice."
+  },
+  {
+   "text": "Here's your first challenge. Start with an empty stack. Push four, push seven, pop, push nine, push two, then pop.",
+   "section": "Practice challenge"
+  },
+  {
+   "text": "What is left in the stack, from bottom to top? Pause the video and work it out."
+  },
+  {
+   "text": "Here's the answer. We push four and seven, and the first pop removes seven."
+  },
+  {
+   "text": "Then nine and two are pushed, and the last pop removes two."
+  },
+  {
+   "text": "So the stack holds four at the bottom, and nine on top."
+  },
+  {
+   "text": "One more, with a queue. It holds one, two and three, with one at the front.",
+   "section": "Second challenge"
+  },
+  {
+   "text": "Twice in a row, dequeue the front item, and enqueue it again at the back. What's the order now? Pause and try it."
+  },
+  {
+   "text": "Here's the answer. The first turn moves one to the back, giving two, three, one."
+  },
+  {
+   "text": "The second turn moves two to the back, so the queue is three, one, two."
+  },
+  {
+   "text": "Let's recap. A stack is last in, first out. You push and pop at the top.",
+   "section": "Recap and what's next"
+  },
+  {
+   "text": "A queue is first in, first out. You enqueue at the back, and dequeue from the front."
+  },
+  {
+   "text": "Those four operations each take O of one, when they are built well."
+  },
+  {
+   "text": "In the next chapter, we'll meet hash tables, which can find an item by its name almost instantly."
+  },
+  {
+   "text": "Seven sixty-second Shorts follow this week, including balanced brackets with a stack, and a stack versus queue race."
+  },
+  {
+   "text": "If this helped, subscribe, and I'll see you in the next lesson."
+  }
+ ]
+}

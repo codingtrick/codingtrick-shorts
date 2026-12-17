@@ -303,3 +303,48 @@ export function seat(x, y, val, col = C.shirt, sc = 1) {
   if (val != null) txt(String(val), 0, -30, 60, C.white, {});
   ctx.restore();
 }
+
+// ---------- chapter 5 additions (stacks and queues; same flat look) ----------
+/** open-topped stack container with items; item i sits 90px above item i-1. items: [{v, sc, dy, dx, hi, red, col}] */
+export function stack(cx, yb, items, o = {}) {
+  const s = o.s ?? 1, cap = o.cap ?? Math.max(4, items.length), w = o.w ?? 300, h = cap * 90 + 20;
+  ctx.save(); ctx.translate(cx, yb); ctx.scale(s, s);
+  if (o.frame !== false) line([[-w / 2, -h], [-w / 2, 0], [w / 2, 0], [w / 2, -h]], o.mem ? C.cyan : C.ink, 12);
+  items.forEach((it, i) => {
+    const sc = it.sc ?? 1; if (sc <= 0) return;
+    ctx.save(); ctx.translate(it.dx || 0, -52 - i * 90 + (it.dy || 0)); ctx.scale(sc, sc); ctx.globalAlpha *= it.a ?? 1;
+    rr(-w / 2 + 22, -36, w - 44, 80, 18); ctx.fillStyle = 'rgba(20,32,47,.18)'; ctx.fill();
+    const bg = it.red ? C.red : it.hi ? C.yellow : it.col || C.white;
+    rr(-w / 2 + 22, -40, w - 44, 80, 18); ctx.fillStyle = bg; ctx.fill(); ctx.lineWidth = 7; ctx.strokeStyle = C.ink; ctx.stroke();
+    txt(String(it.v), 0, 3, String(it.v).length > 6 ? 40 : 52, bg === C.red || bg === C.shirt ? C.white : C.ink, { a: ctx.globalAlpha }); ctx.restore();
+  });
+  ctx.restore();
+}
+/** flat dinner plate seen from the side */
+export function plate(x, y, sc = 1, col = C.white) {
+  if (sc <= 0) return; ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
+  ctx.beginPath(); ctx.ellipse(0, 12, 190, 30, 0, 0, TAU); ctx.fillStyle = '#D9D2C3'; ctx.fill(); ctx.lineWidth = 7; ctx.strokeStyle = C.ink; ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(0, 0, 190, 30, 0, 0, TAU); ctx.fillStyle = col; ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(0, -2, 120, 16, 0, 0, TAU); ctx.lineWidth = 5; ctx.stroke(); ctx.restore();
+}
+/** simple queueing person: round head + body with a name. 200px tall at s = 1, (x, y) = chest */
+export function person(x, y, name, col = C.shirt, sc = 1, o = {}) {
+  if (sc <= 0) return; ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc); ctx.globalAlpha = o.a ?? 1;
+  rr(-62, -22, 124, 130, [56, 56, 18, 18]); ctx.fillStyle = col; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = C.ink; ctx.stroke();
+  circle(0, -68, 46, '#F2B98F'); ctx.stroke(); circle(-15, -72, 6, C.ink); circle(15, -72, 6, C.ink);
+  line([[-14, -50], [0, -44], [14, -50]], C.ink, 6);
+  if (name) txt(name, 0, 44, name.length > 4 ? 32 : 40, col === C.yellow || col === C.cyan ? C.ink : C.white, {});
+  ctx.restore();
+}
+/** circular queue drawn as a ring of slots; vals[i] null = empty. o = { front, rear (slot index), fa, ra, hi } */
+export function ring(cx, cy, R, vals, o = {}) {
+  const n = vals.length, at = (i, r) => [cx + Math.cos(-Math.PI / 2 + i * TAU / n) * r, cy + Math.sin(-Math.PI / 2 + i * TAU / n) * r];
+  ctx.save(); ctx.lineWidth = 6; ctx.strokeStyle = C.ink; ctx.setLineDash([18, 14]); ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.stroke(); ctx.restore();
+  vals.forEach((v, i) => {
+    const [x, y] = at(i, R), sc = o.sc ? o.sc(i) : 1; if (sc <= 0) return;
+    ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
+    circle(0, 0, 60, v == null ? '#E4DED0' : o.hi === i ? C.yellow : C.white); ctx.lineWidth = 7; ctx.strokeStyle = C.ink; ctx.stroke();
+    if (v != null) txt(String(v), 0, 3, 52, C.ink, {});
+    ctx.restore(); const [ix, iy] = at(i, R - 98); txt(String(i), ix, iy, 30, C.ink, { w: 800 });
+  });
+}
