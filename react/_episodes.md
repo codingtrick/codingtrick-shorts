@@ -7,7 +7,7 @@
 ## Ep 2: useState: Counter, Like button, Dark-mode toggle
 - uploaded | https://www.youtube.com/watch?v=m6b_-bPB9ZQ | public Tue 2026-12-15 18:00 IST
 ## Ep 3: Forms: input with live preview (controlled input), Login form with simple validation
-- planned | Fri 2026-12-18
+- uploaded | (URL pending) | public Fri 2026-12-18 18:00 IST
 ## Ep 4: Show and hide UI: conditional rendering, Modal, Accordion (FAQ), Tabs
 - planned | Sun 2026-12-20
 ## Ep 5: Responsive Navbar: links, hamburger menu toggle, active link

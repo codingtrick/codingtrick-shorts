@@ -1,0 +1,189 @@
+{
+ "title": "React Forms for Beginners: Live Input Preview and Login Form Validation | React in 5 Minutes #3",
+ "voice": "am_fenrir",
+ "speed": 0.95,
+ "lead": 0.5,
+ "outro": 1.6,
+ "gap": 0.45,
+ "music": "bed",
+ "handle": "@codingtrickes",
+ "sources": [
+  "react.dev: Reacting to Input with State; useState reference (controlled inputs); <input> reference (controlled vs uncontrolled); Responding to Events (preventDefault)",
+  "react.dev: Conditional Rendering (&& and early return)"
+ ],
+ "lines": [
+  {
+   "text": "Every login page. Every signup form. Every search box. They all start with one thing. An input.",
+   "section": "Intro"
+  },
+  {
+   "text": "But how does React know what you typed? That's what we'll solve today."
+  },
+  {
+   "text": "Today, you'll build two things. An input with a live preview. And a login form with simple validation."
+  },
+  {
+   "text": "These two patterns show up in almost every app you'll ever build."
+  },
+  {
+   "text": "No experience needed. If you watched episode two, you're ready."
+  },
+  {
+   "text": "We'll keep working in the same veet project. So, let's build it.",
+   "caps": "WE'LL KEEP WORKING | IN THE SAME | *VITE PROJECT | SO, LET'S | *BUILD IT"
+  },
+  {
+   "text": "Let's start with the live preview. You type a name, and a greeting changes as you type.",
+   "section": "Live preview"
+  },
+  {
+   "text": "Create Name Input dot JSX, and add a plain input, with a placeholder. You can type in it, sure. But React has no idea what you typed.",
+   "caps": "CREATE | *NAMEINPUT.JSX | AND ADD A | *PLAIN INPUT | WITH A *PLACEHOLDER | YOU CAN TYPE IN IT | BUT REACT | HAS *NO IDEA | WHAT YOU TYPED"
+  },
+  {
+   "text": "So, let's give it a memory. Import use State, and call it with an empty string. Name the pair, name, and set Name.",
+   "caps": "SO, LET'S GIVE IT | A *MEMORY | IMPORT *USESTATE | CALL IT WITH | AN *EMPTY STRING | NAME THE PAIR | *NAME | AND *SETNAME"
+  },
+  {
+   "text": "Now, connect the input. Give it a value, equal to name. That's the state, flowing into the box.",
+   "caps": "NOW, CONNECT | THE INPUT | GIVE IT A *VALUE | EQUAL TO *NAME | THE STATE | FLOWING INTO | THE BOX"
+  },
+  {
+   "text": "Then, add on Change. Every time you type a letter, this function runs, with an event.",
+   "caps": "THEN, ADD | *ONCHANGE | EVERY TIME | YOU TYPE A LETTER | THIS FUNCTION *RUNS | WITH AN *EVENT"
+  },
+  {
+   "text": "That e is an object that describes what just happened. And e dot target dot value is the text in the box.",
+   "caps": "THAT *E | IS AN OBJECT | THAT DESCRIBES | WHAT HAPPENED | AND *E.TARGET.VALUE | IS THE *TEXT | IN THE BOX"
+  },
+  {
+   "text": "So we call set Name, with that text. Type a letter, state changes, and React redraws.",
+   "caps": "SO WE CALL | *SETNAME | WITH THAT *TEXT | TYPE A LETTER | *STATE CHANGES | AND REACT *REDRAWS"
+  },
+  {
+   "text": "Now, show it. Add a heading that says Hello, and then name, in curly braces.",
+   "caps": "NOW, SHOW IT | ADD A *HEADING | THAT SAYS *HELLO | AND THEN *NAME | IN *CURLY BRACES"
+  },
+  {
+   "text": "Save, and type. A. S. H. A. And the greeting updates, letter by letter. Live!",
+   "caps": "SAVE, AND TYPE | *A. S. H. A. | AND THE GREETING | *UPDATES | LETTER BY LETTER | *LIVE"
+  },
+  {
+   "text": "Same cause and effect as before. You type. State changes. The screen updates."
+  },
+  {
+   "text": "This is called a controlled input. React state holds the text. The input only shows it.",
+   "caps": "THIS IS CALLED | A *CONTROLLED INPUT | REACT *STATE | HOLDS THE TEXT | THE INPUT | ONLY *SHOWS IT"
+  },
+  {
+   "text": "One small touch. If the name is empty, we show the word friend. Name, or, friend.",
+   "caps": "ONE SMALL TOUCH | IF THE NAME | IS *EMPTY | WE SHOW | THE WORD *FRIEND | *NAME || 'FRIEND'"
+  },
+  {
+   "text": "Clear the box, and it says, Hello, friend. Type again, and it follows you."
+  },
+  {
+   "text": "Next, a login form. Same trick, just with more fields.",
+   "section": "Login form"
+  },
+  {
+   "text": "Create Login Form dot JSX. We need three pieces of state. Email. Password. And error, starting as an empty string.",
+   "caps": "CREATE | *LOGINFORM.JSX | WE NEED | *THREE PIECES | OF STATE | *EMAIL | *PASSWORD | AND *ERROR | STARTING AS | AN *EMPTY STRING"
+  },
+  {
+   "text": "Then, a form, with two inputs. Each one gets a value, an on Change, and a placeholder. Exactly like before.",
+   "caps": "THEN, A *FORM | WITH *TWO INPUTS | EACH ONE GETS | A *VALUE | AN *ONCHANGE | AND A *PLACEHOLDER | EXACTLY LIKE BEFORE"
+  },
+  {
+   "text": "On the second one, add type equals password. So the letters show up as dots.",
+   "caps": "ON THE SECOND ONE | ADD *TYPE | EQUALS *PASSWORD | SO THE LETTERS | SHOW UP AS *DOTS"
+  },
+  {
+   "text": "Then a button, with type submit. Click it, or press Enter, and the form submits.",
+   "caps": "THEN A *BUTTON | WITH TYPE *SUBMIT | CLICK IT | OR PRESS *ENTER | AND THE FORM *SUBMITS"
+  },
+  {
+   "text": "On the form itself, we add on Submit. It calls a function, handle Submit.",
+   "caps": "ON THE *FORM | WE ADD *ONSUBMIT | IT CALLS | A FUNCTION | *HANDLESUBMIT"
+  },
+  {
+   "text": "Inside it, the first line is e dot prevent Default. Without it, the browser reloads the whole page.",
+   "caps": "INSIDE IT | THE FIRST LINE | *E.PREVENTDEFAULT() | WITHOUT IT | THE BROWSER | *RELOADS | THE WHOLE PAGE"
+  },
+  {
+   "text": "Now, validation. If the email doesn't include an at sign, we call set Error, with, Enter a valid email.",
+   "caps": "NOW, *VALIDATION | IF THE EMAIL | DOESN'T INCLUDE | AN *@ SIGN | WE CALL *SETERROR | *ENTER A VALID EMAIL"
+  },
+  {
+   "text": "Else, if the password is shorter than six characters, set Error, Password too short.",
+   "caps": "ELSE, IF THE PASSWORD | IS SHORTER THAN | *SIX CHARACTERS | *SETERROR | *PASSWORD TOO SHORT"
+  },
+  {
+   "text": "Below the button, show the error, but only when there is one. We use and, and a red paragraph.",
+   "caps": "BELOW THE BUTTON | SHOW THE *ERROR | BUT ONLY | WHEN THERE IS ONE | WE USE *&& | AND A *RED PARAGRAPH"
+  },
+  {
+   "text": "Remember, error starts empty. An empty string counts as false, so nothing shows at first."
+  },
+  {
+   "text": "Save. Type a bad email, and click Log in. Enter a valid email. In red."
+  },
+  {
+   "text": "Fix the email, but keep a short password. Now it says, Password too short."
+  },
+  {
+   "text": "One last case. Everything is fine. Add one more state, done, starting at false. And set it to true, in the last branch.",
+   "caps": "ONE LAST CASE | EVERYTHING IS FINE | ADD ONE MORE STATE | *DONE | STARTING AT *FALSE | AND SET IT TO *TRUE | IN THE *LAST BRANCH"
+  },
+  {
+   "text": "Then, above the return, if done, we return a welcome heading instead of the form.",
+   "caps": "THEN, ABOVE THE RETURN | *IF DONE | WE RETURN | A *WELCOME HEADING | INSTEAD OF *THE FORM"
+  },
+  {
+   "text": "Valid email, long password, click. And the form is gone. Welcome, and the email!"
+  },
+  {
+   "text": "That's your first taste of showing and hiding things. More on that soon."
+  },
+  {
+   "text": "Before we finish, four mistakes almost every beginner makes.",
+   "section": "Common mistakes"
+  },
+  {
+   "text": "One. A value without on Change. The input becomes read only, and you can't type. Always use both.",
+   "caps": "ONE | A *VALUE | WITHOUT *ONCHANGE | THE INPUT BECOMES | *READ ONLY | ALWAYS USE BOTH"
+  },
+  {
+   "text": "Two. Forgetting prevent Default. The page reloads, and all your state is gone.",
+   "caps": "TWO | FORGETTING | *PREVENTDEFAULT | THE PAGE *RELOADS | AND ALL YOUR STATE | IS *GONE"
+  },
+  {
+   "text": "Three. Starting text state with nothing inside the brackets. Use an empty string. Otherwise React warns you about controlled and uncontrolled inputs.",
+   "caps": "THREE | *USESTATE() | WITH NOTHING INSIDE | USE AN *EMPTY STRING | OTHERWISE REACT WARNS | *CONTROLLED | AND *UNCONTROLLED"
+  },
+  {
+   "text": "Four. Put on Submit on the form, not on the button. That way, pressing Enter works too.",
+   "caps": "FOUR | PUT *ONSUBMIT | ON THE *FORM | NOT ON THE BUTTON | THAT WAY | *ENTER WORKS TOO"
+  },
+  {
+   "text": "Let's recap. A controlled input has a value, and an on Change.",
+   "section": "Recap",
+   "caps": "LET'S *RECAP | A *CONTROLLED INPUT | HAS A *VALUE | AND AN *ONCHANGE"
+  },
+  {
+   "text": "The event gives you e dot target dot value. Pass it to your set function, and React redraws.",
+   "caps": "THE EVENT GIVES YOU | *E.TARGET.VALUE | PASS IT TO | YOUR *SET FUNCTION | AND REACT *REDRAWS"
+  },
+  {
+   "text": "For a form, use on Submit, and prevent Default. Then check the values, and set an error message.",
+   "caps": "FOR A FORM | USE *ONSUBMIT | AND *PREVENTDEFAULT | THEN *CHECK THE VALUES | AND SET AN *ERROR MESSAGE"
+  },
+  {
+   "text": "In the next episode, we'll show and hide things. Conditional rendering, a modal, an FAQ accordion, and tabs.",
+   "caps": "IN THE *NEXT EPISODE | WE'LL *SHOW AND HIDE | *CONDITIONAL RENDERING | A *MODAL | AN *FAQ ACCORDION | AND *TABS"
+  },
+  {
+   "text": "Subscribe so you don't miss it. See you there."
+  }
+ ]
+}
