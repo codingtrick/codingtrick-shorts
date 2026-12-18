@@ -37,3 +37,4 @@
 2026-12-17 | Lesson 30 | Stack push and pop | style inside-out | Stack Push and Pop: Pop Erases Nothing | https://www.youtube.com/watch?v=pxw4aj-nKrs (no long-video link yet)
 2026-12-17 | Lesson 31 | Balanced brackets with a stack | style inside-out | Balanced Brackets: Equal Counts Are Not Enough | https://www.youtube.com/watch?v=aXEjUtqR02M
 2026-12-18 | Lesson 32 | What is a queue | style inside-out | Queue Data Structure: First In, First Out | https://www.youtube.com/watch?v=_4Kg8BU6Yn0 (Instagram needs reconnect)
+2026-12-18 | React Ep 3 | Forms: controlled input live preview, login form with validation | long video (4:30) | React Forms for Beginners: Live Input Preview and Login Form Validation | React in 5 Minutes #3 | https://www.youtube.com/watch?v=Fs0ed5wdt7Q (private, goes public 2026-12-18 18:00 IST)
