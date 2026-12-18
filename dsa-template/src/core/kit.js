@@ -1617,13 +1617,13 @@ export function qPerson(x, y, s, shirt = C.shirt, shade = C.shirtShade, o = {}) 
   ctx.restore();
 }
 /** ticket booth (front view), origin = base centre, ~330 px tall at s = 1 */
-export function ticketBooth(x, y, s = 1) {
+export function ticketBooth(x, y, s = 1, label = 'TICKETS') {
   ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineJoin = 'round'; ctx.lineWidth = 9; ctx.strokeStyle = C.ink;
   rr(-170, -330, 340, 330, 24); ctx.fillStyle = C.sky; ctx.fill(); ctx.stroke();
   rr(-190, -370, 380, 70, 20); ctx.fillStyle = C.red; ctx.fill(); ctx.stroke();
   rr(-120, -250, 240, 130, 16); ctx.fillStyle = C.white; ctx.fill(); ctx.stroke();
   rr(-190, -118, 380, 26, 12); ctx.fillStyle = '#D9D2C3'; ctx.fill(); ctx.stroke();
-  ctx.font = '900 40px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = C.white; ctx.fillText('TICKETS', 0, -334);
+  ctx.font = '900 40px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = C.white; ctx.fillText(label, 0, -334);
   ctx.restore();
 }
 /** little ticket card */

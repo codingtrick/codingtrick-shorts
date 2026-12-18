@@ -1,0 +1,82 @@
+{
+ "title": "Queue Enqueue and Dequeue: Never the Same End",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "lead": 0.4,
+ "outro": 1.2,
+ "gap": 0.2,
+ "music": "bed",
+ "sources": [
+  "CLRS, Introduction to Algorithms, section 10.1: ENQUEUE adds at the tail, DEQUEUE removes from the head (FIFO); both O(1); queue underflow when dequeuing an empty queue, overflow when enqueuing into a full fixed-size queue",
+  "Wikipedia, 'Queue (abstract data type)': enqueue at the rear, dequeue from the front, FIFO",
+  "GeeksforGeeks, 'Queue Data Structure': https://www.geeksforgeeks.org/queue-data-structure/ (enqueue, dequeue, overflow and underflow conditions)",
+  "Simplification: O(1) holds for a linked-list or circular-buffer queue; a plain array with removal at index 0 shifts items (O(n)). Overflow applies to fixed-size queues only"
+ ],
+ "lines": [
+  {
+   "text": "Enqueue and dequeue never touch the same end of a queue.",
+   "caps": "*ENQUEUE AND | *DEQUEUE NEVER | *TOUCH THE | *SAME END | OF A *QUEUE"
+  },
+  {
+   "text": "Think of a line at a busy coffee shop.",
+   "caps": "THINK OF A *LINE | AT A BUSY | *COFFEE SHOP"
+  },
+  {
+   "text": "New people join at the back, and the front gets served.",
+   "caps": "NEW PEOPLE *JOIN | AT THE *BACK, | THE *FRONT | GETS *SERVED"
+  },
+  {
+   "text": "Adding at the back is called enqueue. Enqueue A, then B, then C.",
+   "caps": "ADD AT THE *BACK | IS CALLED *ENQUEUE. | ENQUEUE *A, | THEN *B, | THEN *C"
+  },
+  {
+   "text": "Now the line reads A, B, C, and A is at the front.",
+   "caps": "NOW THE *LINE | READS *A, B, C, | AND *A IS | AT THE *FRONT"
+  },
+  {
+   "text": "Removing from the front is called dequeue.",
+   "caps": "REMOVE FROM | THE *FRONT | IS CALLED *DEQUEUE"
+  },
+  {
+   "text": "Dequeue once, and A leaves, because A arrived first.",
+   "caps": "*DEQUEUE ONCE, | AND *A LEAVES, | BECAUSE A *ARRIVED | *FIRST"
+  },
+  {
+   "text": "Dequeue again, and B leaves.",
+   "caps": "*DEQUEUE AGAIN, | AND *B LEAVES"
+  },
+  {
+   "text": "Peek only looks at the front, and removes nothing.",
+   "caps": "*PEEK ONLY LOOKS | AT THE *FRONT, | AND REMOVES *NOTHING"
+  },
+  {
+   "text": "Enqueue D, and it joins behind C, never in front of anyone.",
+   "caps": "*ENQUEUE D, | IT JOINS *BEHIND C, | *NEVER IN FRONT | OF ANYONE"
+  },
+  {
+   "text": "Surprise: dequeue on an empty queue is an error, called underflow.",
+   "caps": "*SURPRISE: | DEQUEUE ON AN | *EMPTY QUEUE | IS AN *ERROR, | CALLED *UNDERFLOW"
+  },
+  {
+   "text": "A full fixed-size queue overflows when you try to enqueue one more item.",
+   "caps": "A *FULL | FIXED-SIZE QUEUE | *OVERFLOWS | WHEN YOU *ENQUEUE | ONE *MORE ITEM"
+  },
+  {
+   "text": "With a linked list or circular buffer, each move touches one end,",
+   "caps": "WITH A *LINKED LIST | OR *CIRCULAR BUFFER, | EACH *MOVE TOUCHES | *ONE END,"
+  },
+  {
+   "text": "so both take O of one time.",
+   "caps": "SO *BOTH | TAKE *O(1) | *TIME"
+  },
+  {
+   "text": "Enqueue adds at the back, dequeue removes from the front. Follow for DSA in order, one idea a day.",
+   "caps": "*ENQUEUE ADDS AT | THE *BACK, | *DEQUEUE REMOVES | FROM THE *FRONT. | *FOLLOW FOR DSA | IN *ORDER, | ONE *IDEA A DAY"
+  },
+  {
+   "text": "So never forget:",
+   "caps": "SO *NEVER | *FORGET"
+  }
+ ],
+ "handle": "@codingtrickes"
+}
