@@ -1583,3 +1583,61 @@ export function bracketStack(items, o = {}) {
   stackTube(BS.X, 660, 1116, 430);
   items.forEach((ch, i) => stackItem(BS.X, BS.Y[i], ch, { w: BS.W, mem: true, hi: o.hi === i, red: o.red === i, fs: 90 }));
 }
+
+// ═════════════════════════ QUEUE KIT (what is a queue) ═════════════════════════
+export const Q = { Y: 760, X: [200, 370, 540, 710, 880], W: 150 };
+/** horizontal queue tube: two cyan rails, BOTH ends open (join at the right/back, leave at the left/front) */
+export function queueTube(y = Q.Y, x0 = 70, x1 = 1010, col = C.cyan) {
+  ctx.save(); ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(x0, y - 84); ctx.lineTo(x1, y - 84); ctx.moveTo(x0, y + 84); ctx.lineTo(x1, y + 84);
+  ctx.strokeStyle = col; ctx.lineWidth = 16; ctx.stroke(); ctx.restore();
+}
+/** one queue item (memory view tile). o = { hi, red, w, fs, sc, mem } */
+export function qTile(x, y, label, o = {}) { stackItem(x, y, label, { w: o.w || Q.W, fs: o.fs || 80, mem: o.mem ?? true, ...o }); }
+/** flat chevron pointing left (dir -1) or right (1) */
+export function qChevron(x, y, dir = -1, s = 1, col = C.yellow, a = 1) {
+  if (a <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * dir, s); ctx.globalAlpha = a; ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.moveTo(60, 0); ctx.lineTo(-10, -62); ctx.lineTo(-10, -26); ctx.lineTo(-62, -26); ctx.lineTo(-62, 26); ctx.lineTo(-10, 26); ctx.lineTo(-10, 62); ctx.closePath();
+  ctx.fillStyle = col; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = C.ink; ctx.stroke(); ctx.restore();
+}
+/** a standing person (flat). origin = feet centre; ~300 px tall at s = 1. o = { badge, hi } */
+export function qPerson(x, y, s, shirt = C.shirt, shade = C.shirtShade, o = {}) {
+  if (s <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineJoin = 'round';
+  rr(-40, -120, 36, 120, 14); ctx.fillStyle = C.pants; ctx.fill(); rr(4, -120, 36, 120, 14); ctx.fill();
+  rr(-46, -10, 44, 18, 9); ctx.fillStyle = C.ink; ctx.fill(); rr(2, -10, 44, 18, 9); ctx.fill();
+  rr(-56, -230, 112, 130, 40); ctx.fillStyle = o.hi ? C.yellow : shirt; ctx.fill();
+  ctx.save(); rr(-56, -230, 112, 130, 40); ctx.clip(); ctx.fillStyle = o.hi ? '#E0B520' : shade; ctx.fillRect(18, -240, 60, 150); ctx.restore();
+  circle(0, -282, 44, C.skin); circle(-14, -286, 6, C.ink); circle(14, -286, 6, C.ink);
+  ctx.beginPath(); ctx.arc(0, -276, 18, 0.2, Math.PI - 0.2); ctx.lineWidth = 5; ctx.strokeStyle = C.ink; ctx.lineCap = 'round'; ctx.stroke();
+  ctx.beginPath(); ctx.arc(0, -296, 46, Math.PI * 1.05, Math.PI * 1.95); ctx.lineWidth = 16; ctx.strokeStyle = C.hair; ctx.stroke();
+  if (o.badge != null) { circle(0, -372, 34, o.hi ? C.yellow : C.white); ctx.beginPath(); ctx.arc(0, -372, 34, 0, TAU); ctx.lineWidth = 7; ctx.strokeStyle = C.ink; ctx.stroke();
+    ctx.font = '900 40px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = C.ink; ctx.fillText(String(o.badge), 0, -370); }
+  ctx.restore();
+}
+/** ticket booth (front view), origin = base centre, ~330 px tall at s = 1 */
+export function ticketBooth(x, y, s = 1) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineJoin = 'round'; ctx.lineWidth = 9; ctx.strokeStyle = C.ink;
+  rr(-170, -330, 340, 330, 24); ctx.fillStyle = C.sky; ctx.fill(); ctx.stroke();
+  rr(-190, -370, 380, 70, 20); ctx.fillStyle = C.red; ctx.fill(); ctx.stroke();
+  rr(-120, -250, 240, 130, 16); ctx.fillStyle = C.white; ctx.fill(); ctx.stroke();
+  rr(-190, -118, 380, 26, 12); ctx.fillStyle = '#D9D2C3'; ctx.fill(); ctx.stroke();
+  ctx.font = '900 40px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = C.white; ctx.fillText('TICKETS', 0, -334);
+  ctx.restore();
+}
+/** little ticket card */
+export function ticketCard(x, y, s = 1, rot = 0) {
+  if (s <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); ctx.lineJoin = 'round'; ctx.lineWidth = 7; ctx.strokeStyle = C.ink;
+  rr(-60, -36, 120, 72, 12); ctx.fillStyle = C.yellow; ctx.fill(); ctx.stroke();
+  ctx.font = '900 30px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = C.ink; ctx.fillText('TICKET', 0, 2); ctx.restore();
+}
+/** office printer, origin = base centre, ~200 px tall at s = 1. out = 0..1 sheet sliding out of the top */
+export function printer(x, y, s = 1, out = 0, hi = false) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineJoin = 'round'; ctx.lineWidth = 9; ctx.strokeStyle = C.ink;
+  rr(-80, -300 - 90 * out, 160, 150, 8); ctx.fillStyle = C.white; ctx.fill(); ctx.stroke();
+  rr(-130, -190, 260, 190, 28); ctx.fillStyle = hi ? C.yellow : '#D9D2C3'; ctx.fill(); ctx.stroke();
+  rr(-90, -150, 180, 40, 10); ctx.fillStyle = C.ink; ctx.fill(); circle(92, -168, 9, C.leaf);
+  ctx.restore();
+}

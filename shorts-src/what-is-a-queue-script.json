@@ -1,0 +1,79 @@
+{
+ "title": "Queue Data Structure: First In, First Out",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "lead": 0.4,
+ "outro": 1.2,
+ "gap": 0.2,
+ "music": "bed",
+ "handle": "@codingtrickes",
+ "sources": [
+  "Cormen, Leiserson, Rivest, Stein, Introduction to Algorithms (CLRS), section 10.1 Stacks and queues: a queue is first-in, first-out; ENQUEUE adds at the tail, DEQUEUE removes from the head; both take O(1) time",
+  "Wikipedia, 'Queue (abstract data type)': FIFO, enqueue at the back, dequeue from the front, peek reads the front; used for print queues and task scheduling",
+  "GeeksforGeeks, 'Queue Data Structure': https://www.geeksforgeeks.org/queue-data-structure/",
+  "Python docs, collections.deque: list.pop(0) is O(n) because every item shifts, deque.popleft() is O(1)",
+  "Simplifications: dequeue is O(1) for a linked-list or circular-buffer queue; removing index 0 of a plain array/list shifts the remaining items (O(n))"
+ ],
+ "lines": [
+  {
+   "text": "A queue data structure never lets the newest item cut the line.",
+   "caps": "A *QUEUE NEVER LETS | THE *NEWEST ITEM | *CUT THE LINE"
+  },
+  {
+   "text": "Picture people waiting at a ticket counter.",
+   "caps": "PICTURE *PEOPLE | WAITING AT A | *TICKET COUNTER"
+  },
+  {
+   "text": "Whoever arrived first gets served first.",
+   "caps": "WHOEVER ARRIVED *FIRST | GETS SERVED *FIRST"
+  },
+  {
+   "text": "A queue is a list with two ends, the back and the front.",
+   "caps": "A QUEUE HAS *TWO ENDS: | THE *BACK | AND THE *FRONT"
+  },
+  {
+   "text": "Adding at the back is called enqueue. Watch A, then B, then C join.",
+   "caps": "ADD AT THE *BACK | IS CALLED *ENQUEUE. | WATCH *A, | THEN *B, | THEN *C JOIN"
+  },
+  {
+   "text": "Removing from the front is called dequeue, so A leaves first.",
+   "caps": "REMOVE FROM | THE *FRONT | IS *DEQUEUE, | SO *A LEAVES *FIRST"
+  },
+  {
+   "text": "Then B leaves, then C: the same order they joined.",
+   "caps": "THEN *B LEAVES, | THEN *C: | THE *SAME ORDER | THEY *JOINED"
+  },
+  {
+   "text": "This rule is called first in, first out, and it keeps things fair.",
+   "caps": "THIS *RULE IS | *FIRST IN, | *FIRST OUT, | AND IT KEEPS | THINGS *FAIR"
+  },
+  {
+   "text": "A stack is the opposite: the last one in comes out first.",
+   "caps": "A *STACK IS | THE *OPPOSITE: | THE *LAST ONE IN | COMES OUT *FIRST"
+  },
+  {
+   "text": "You can peek at the front without removing it.",
+   "caps": "YOU CAN *PEEK | AT THE *FRONT | WITHOUT *REMOVING IT"
+  },
+  {
+   "text": "Printers and web servers keep their waiting jobs in a queue, so no job gets skipped.",
+   "caps": "*PRINTERS AND | WEB *SERVERS | KEEP *WAITING JOBS | IN A *QUEUE, | SO NO JOB *SKIPS"
+  },
+  {
+   "text": "Common mistake: removing from the front of a plain array, which shifts every item.",
+   "caps": "COMMON *MISTAKE: | REMOVING FROM | THE *FRONT | OF A PLAIN *ARRAY | SHIFTS *EVERY ITEM"
+  },
+  {
+   "text": "A linked list or circular buffer avoids that, so both take O of one time.",
+   "caps": "A *LINKED LIST | OR *CIRCULAR BUFFER | AVOIDS THAT, | SO BOTH TAKE | *O(1) TIME"
+  },
+  {
+   "text": "Enqueue at the back, dequeue at the front. Follow for DSA in order, one idea a day.",
+   "caps": "*ENQUEUE AT THE BACK, | *DEQUEUE AT THE FRONT. | *FOLLOW FOR DSA | IN *ORDER, | ONE *IDEA A DAY"
+  },
+  {
+   "text": "So just remember this:",
+   "caps": "SO JUST | *REMEMBER | *THIS"
+  }
+ ]
+}
