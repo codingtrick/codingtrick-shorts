@@ -51,7 +51,7 @@
 - [x] 1. What is a stack (DSA #29) https://www.youtube.com/watch?v=mo888fKJAqQ
 - [x] 2. Stack push and pop (DSA #30) https://www.youtube.com/watch?v=pxw4aj-nKrs
 - [x] 3. Balanced brackets with a stack (DSA #31) https://www.youtube.com/watch?v=aXEjUtqR02M
-- [ ] 4. What is a queue
+- [x] 4. What is a queue (DSA #32) https://www.youtube.com/watch?v=_4Kg8BU6Yn0
 - [ ] 5. Queue enqueue and dequeue
 - [ ] 6. Deque
 - [ ] 7. Stack vs queue [race]

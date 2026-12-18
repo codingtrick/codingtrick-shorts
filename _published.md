@@ -36,3 +36,4 @@
 2026-12-17 | Chapter 05 | Stacks and queues | long video | Stacks and Queues Explained: Complete Beginner Guide | DSA Chapter 5 | https://www.youtube.com/watch?v=5h3E0_wLQC8 (private, goes public 2026-12-17 18:00 IST)
 2026-12-17 | Lesson 30 | Stack push and pop | style inside-out | Stack Push and Pop: Pop Erases Nothing | https://www.youtube.com/watch?v=pxw4aj-nKrs (no long-video link yet)
 2026-12-17 | Lesson 31 | Balanced brackets with a stack | style inside-out | Balanced Brackets: Equal Counts Are Not Enough | https://www.youtube.com/watch?v=aXEjUtqR02M
+2026-12-18 | Lesson 32 | What is a queue | style inside-out | Queue Data Structure: First In, First Out | https://www.youtube.com/watch?v=_4Kg8BU6Yn0 (Instagram needs reconnect)
