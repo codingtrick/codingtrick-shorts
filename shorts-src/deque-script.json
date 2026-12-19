@@ -1,0 +1,75 @@
+{
+ "title": "Deque: Add and Remove at Both Ends",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "lead": 0.4,
+ "outro": 1.2,
+ "gap": 0.2,
+ "music": "bed",
+ "handle": "@codingtrickes",
+ "sources": [
+  "Python docs, collections.deque: append(), appendleft(), pop(), popleft() are O(1) at both ends; indexed access is O(1) at both ends but slows to O(n) in the middle; https://docs.python.org/3/library/collections.html#collections.deque",
+  "Wikipedia, 'Double-ended queue': 'deque' is short for double-ended queue and is usually pronounced 'deck'; elements are added to or removed from either the front or the back; implemented with a doubly linked list or a circular (dynamic) array; a deque with only one end used behaves like a stack, with join-at-back and leave-at-front it behaves like a queue; https://en.wikipedia.org/wiki/Double-ended_queue",
+  "CLRS, Introduction to Algorithms, section 10.1 exercise 10.1-5: a deque allows insertion and deletion at both ends in O(1) time",
+  "GeeksforGeeks, 'Deque (Double-ended queue) data structure': https://www.geeksforgeeks.org/deque-set-1-introduction-applications/ (applications: sliding window maximum, undo history)",
+  "Simplifications: O(1) at both ends holds for a doubly linked list or circular array deque; the slow middle is for Python's collections.deque (a C++ std::deque supports O(1) random access)"
+ ],
+ "lines": [
+  {
+   "text": "A deque data structure adds and removes at both ends, which a queue cannot.",
+   "caps": "A *DEQUE ADDS AND | *REMOVES AT | *BOTH ENDS. | A *QUEUE *CANNOT"
+  },
+  {
+   "text": "Picture a bus with doors at the front and the back.",
+   "caps": "PICTURE A *BUS | WITH *DOORS AT THE | *FRONT AND THE *BACK"
+  },
+  {
+   "text": "Passengers get on or off through either door.",
+   "caps": "PASSENGERS GET *ON | OR *OFF | THROUGH *EITHER DOOR"
+  },
+  {
+   "text": "A deque works the same way. Short for double-ended queue, said like deck.",
+   "caps": "A *DEQUE WORKS | THE *SAME WAY. | SHORT FOR *DOUBLE-ENDED | *QUEUE, SAID *DECK"
+  },
+  {
+   "text": "Start with B, C, D. Push A at the front, then E at the back.",
+   "caps": "START WITH *B, *C, *D. | PUSH *A AT THE *FRONT | THEN *E AT THE *BACK"
+  },
+  {
+   "text": "Pop from the back and E leaves. Pop from the front and A leaves.",
+   "caps": "*POP FROM THE *BACK | AND *E LEAVES. | *POP FROM THE *FRONT | AND *A LEAVES"
+  },
+  {
+   "text": "Four moves: push front, push back, pop front, pop back.",
+   "caps": "*FOUR MOVES: | *PUSH FRONT, | *PUSH BACK, | *POP FRONT, | *POP BACK"
+  },
+  {
+   "text": "With a linked list or circular array, each move takes O of one time, however many items wait.",
+   "caps": "A *LINKED LIST | OR *CIRCULAR ARRAY, | EACH MOVE TAKES | *O(1) TIME, | NO MATTER *HOW MANY"
+  },
+  {
+   "text": "Use one end only and it acts like a stack.",
+   "caps": "*USE ONE END ONLY | AND IT ACTS | LIKE A *STACK"
+  },
+  {
+   "text": "Join at the back, leave at the front, and it acts like a queue.",
+   "caps": "JOIN *BACK, | LEAVE *FRONT, | AND IT ACTS | LIKE A *QUEUE"
+  },
+  {
+   "text": "Sliding window problems and undo history often use a deque.",
+   "caps": "*SLIDING WINDOWS | AND *UNDO HISTORY | OFTEN USE | A *DEQUE"
+  },
+  {
+   "text": "Common mistake: in Python, grabbing a deque's middle item is slow. Only the two ends are fast.",
+   "caps": "COMMON *MISTAKE: | IN *PYTHON, | *GRABBING A DEQUE'S | *MIDDLE ITEM IS *SLOW. | ONLY THE TWO *ENDS | ARE *FAST"
+  },
+  {
+   "text": "Recap: a deque works at both ends in O of one. Follow for DSA in order, one idea a day.",
+   "caps": "*RECAP: *BOTH ENDS, | *O(1). | *FOLLOW FOR DSA | IN *ORDER, | ONE *IDEA A DAY"
+  },
+  {
+   "text": "So remember this:",
+   "caps": "SO *REMEMBER | *THIS"
+  }
+ ]
+}

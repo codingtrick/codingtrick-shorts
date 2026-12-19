@@ -1641,3 +1641,16 @@ export function printer(x, y, s = 1, out = 0, hi = false) {
   rr(-90, -150, 180, 40, 10); ctx.fillStyle = C.ink; ctx.fill(); circle(92, -168, 9, C.leaf);
   ctx.restore();
 }
+
+// ═════════════════════════ DEQUE KIT ═════════════════════════
+/** side-view bus with a door at BOTH ends (flat). origin = base centre, 760 px wide, ~250 px tall at s = 1.
+ *  o = { hiF, hiB } highlights the front (left) / back (right) door in yellow */
+export function bus(x, y, s = 1, o = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineJoin = 'round'; ctx.lineWidth = 9; ctx.strokeStyle = C.ink;
+  rr(-380, -250, 760, 200, 38); ctx.fillStyle = C.sky; ctx.fill(); ctx.stroke();
+  rr(-380, -110, 760, 60, 24); ctx.fillStyle = C.shirt; ctx.fill(); ctx.stroke();
+  [-190, -60, 70, 200].forEach((wx) => { rr(wx - 50, -222, 100, 70, 14); ctx.fillStyle = C.white; ctx.fill(); ctx.stroke(); });
+  [[-330, o.hiF], [290, o.hiB]].forEach(([dx, hi]) => { rr(dx, -200, 54, 150, 10); ctx.fillStyle = hi ? C.yellow : '#7FB4CC'; ctx.fill(); ctx.stroke(); });
+  [-250, 250].forEach((wx) => { circle(wx, -34, 46, C.ink); circle(wx, -34, 20, '#D9D2C3'); });
+  ctx.restore();
+}
