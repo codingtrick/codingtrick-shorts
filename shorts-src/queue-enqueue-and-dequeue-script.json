@@ -1,0 +1,75 @@
+{
+ "title": "Queue Enqueue and Dequeue: Back In, Front Out",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "lead": 0.4,
+ "outro": 1.2,
+ "gap": 0.2,
+ "music": "bed",
+ "handle": "@codingtrickes",
+ "sources": [
+  "Cormen, Leiserson, Rivest, Stein, Introduction to Algorithms (CLRS), section 10.1 Stacks and queues: ENQUEUE adds at the tail, DEQUEUE removes from the head, FIFO; dequeueing from an empty queue is underflow; both operations take O(1) time",
+  "Wikipedia, 'Queue (abstract data type)': enqueue at the back, dequeue from the front, FIFO; dequeue on an empty queue is an underflow error",
+  "GeeksforGeeks, 'Queue Data Structure': https://www.geeksforgeeks.org/queue-data-structure/",
+  "Python docs, collections.deque: append() and popleft() are O(1); deque.popleft() on an empty deque raises IndexError",
+  "Simplifications: O(1) for both operations holds for a linked-list or circular-buffer queue; a plain array that shifts items on removal is slower. Queue ADT allows no access to the middle."
+ ],
+ "lines": [
+  {
+   "text": "Queue enqueue and dequeue: you can only add at the back, never in the middle.",
+   "caps": "*ENQUEUE AND *DEQUEUE: | ADD AT THE *BACK, | NEVER IN THE *MIDDLE"
+  },
+  {
+   "text": "Picture a line at a bakery counter.",
+   "caps": "PICTURE A *LINE | AT A *BAKERY | COUNTER"
+  },
+  {
+   "text": "New customers join at the back. That is called enqueue.",
+   "caps": "NEW CUSTOMERS | *JOIN AT THE *BACK. | THAT IS *ENQUEUE"
+  },
+  {
+   "text": "Watch A, then B, then C join the line.",
+   "caps": "WATCH *A, | THEN *B, | THEN *C | JOIN THE LINE"
+  },
+  {
+   "text": "Each one waits its turn, so the order never changes. Nobody can jump ahead.",
+   "caps": "EACH ONE *WAITS | ITS *TURN, SO THE | ORDER *NEVER CHANGES. | NOBODY CAN *JUMP AHEAD"
+  },
+  {
+   "text": "The customer at the front is served first. That is called dequeue.",
+   "caps": "THE *FRONT ONE | IS *SERVED FIRST. | THAT IS *DEQUEUE"
+  },
+  {
+   "text": "Dequeue removes A, so B is now at the front. B gets served next.",
+   "caps": "*DEQUEUE REMOVES *A, | SO *B IS NOW | AT THE *FRONT. | *B GOES NEXT"
+  },
+  {
+   "text": "Enqueue D, and it goes to the back of the line, behind C.",
+   "caps": "*ENQUEUE *D, | AND IT GOES | TO THE *BACK, | BEHIND *C"
+  },
+  {
+   "text": "You never pick someone from the middle. Only the two ends are open.",
+   "caps": "YOU *NEVER PICK | SOMEONE FROM | THE *MIDDLE. | ONLY THE *TWO ENDS | ARE OPEN"
+  },
+  {
+   "text": "Surprise: dequeue on an empty queue is an error called underflow.",
+   "caps": "*SURPRISE: DEQUEUE | ON AN *EMPTY QUEUE | IS AN ERROR: *UNDERFLOW"
+  },
+  {
+   "text": "So good code checks if the queue is empty before every dequeue.",
+   "caps": "SO GOOD CODE | CHECKS IF IT IS *EMPTY | BEFORE EVERY *DEQUEUE"
+  },
+  {
+   "text": "In a linked list or circular buffer, both take constant time, O of one.",
+   "caps": "IN A *LINKED LIST | OR *CIRCULAR BUFFER, | BOTH TAKE *O(1) TIME"
+  },
+  {
+   "text": "Enqueue adds at the back, dequeue removes at the front. Follow for DSA in order, one idea a day.",
+   "caps": "*ENQUEUE: BACK. | *DEQUEUE: FRONT. | *FOLLOW FOR DSA | IN *ORDER, | ONE *IDEA A DAY"
+  },
+  {
+   "text": "So remember this rule:",
+   "caps": "SO *REMEMBER | THIS *RULE"
+  }
+ ]
+}
