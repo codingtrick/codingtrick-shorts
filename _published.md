@@ -40,3 +40,4 @@
 2026-12-18 | React Ep 3 | Forms: controlled input live preview, login form with validation | long video (4:30) | React Forms for Beginners: Live Input Preview and Login Form Validation | React in 5 Minutes #3 | https://www.youtube.com/watch?v=Fs0ed5wdt7Q (private, goes public 2026-12-18 18:00 IST)
 2026-12-19 | News | Vite CVE-2026-140097 security alert + fixes | Short/Reel (2:57) | Vite Is Under Attack 🚨 CVE-2026-140097 + How to Fix It | YouTube: wrongly posted to Bharosa Dal (IU1RKaS6g3g), Coding Trick upload pending | IG: https://www.instagram.com/reel/DhG_k8bgFtC/
 2026-12-19 | Lesson 33 | Queue enqueue and dequeue | style inside-out | Queue Enqueue and Dequeue: Back In, Front Out | https://www.youtube.com/watch?v=8Us2kaAIhQs | IG: https://www.instagram.com/reel/DhHRzdNhinh/
+2026-12-20 | Lesson 34 | Deque | style inside-out | Deque: Add and Remove at Both Ends | https://www.youtube.com/watch?v=MMMsvjvxGXU | IG: https://www.instagram.com/reel/DhJ1pWCISU3/

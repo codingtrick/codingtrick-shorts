@@ -53,7 +53,7 @@
 - [x] 3. Balanced brackets with a stack (DSA #31) https://www.youtube.com/watch?v=aXEjUtqR02M
 - [x] 4. What is a queue (DSA #32) https://www.youtube.com/watch?v=_4Kg8BU6Yn0
 - [x] 5. Queue enqueue and dequeue (DSA #33) https://www.youtube.com/watch?v=8Us2kaAIhQs
-- [ ] 6. Deque
+- [x] 6. Deque (DSA #34) https://www.youtube.com/watch?v=MMMsvjvxGXU
 - [ ] 7. Stack vs queue [race]
 
 ## Chapter 6: Hash tables
