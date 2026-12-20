@@ -1,0 +1,87 @@
+{
+ "title": "Stack vs Queue: Who Returns the Newest Item Faster?",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "lead": 0.4,
+ "outro": 1.2,
+ "gap": 0.2,
+ "music": "bed",
+ "handle": "@codingtrickes",
+ "sources": [
+  "Cormen, Leiserson, Rivest, Stein, Introduction to Algorithms (CLRS), section 10.1 Stacks and queues: a stack is last-in, first-out (LIFO) and a queue is first-in, first-out (FIFO); PUSH, POP, ENQUEUE and DEQUEUE each take O(1) time in the standard array implementations",
+  "Wikipedia, 'Stack (abstract data type)' and 'Queue (abstract data type)': a stack only reads and removes at the top, a queue only removes at the front",
+  "GeeksforGeeks, 'Difference between Stack and Queue Data Structures' https://www.geeksforgeeks.org/difference-between-stack-and-queue-data-structures/",
+  "Python docs, collections.deque: append and popleft are O(1), so a deque makes a proper queue",
+  "Simplifications: the race counts one step per pop or dequeue; a plain stack and a plain queue (not a deque) only give access at their open ends, so the newest item in a queue of 1,000 items comes out after 999 older items, which is 1,000 dequeues; the oldest item in a stack of 5 comes out after 4 pops, which is 5 pops"
+ ],
+ "lines": [
+  {
+   "text": "Stack or queue: which one hands back the newest item faster? Pick one.",
+   "caps": "*STACK | OR *QUEUE: | WHICH *HANDS BACK | THE *NEWEST | ITEM *FASTER? | *PICK ONE"
+  },
+  {
+   "text": "A stack is a pile of plates:",
+   "caps": "A *STACK IS | A PILE OF *PLATES"
+  },
+  {
+   "text": "you add and take from the top.",
+   "caps": "YOU *ADD | AND *TAKE | FROM THE *TOP"
+  },
+  {
+   "text": "A queue is a ticket line:",
+   "caps": "A *QUEUE IS | A *TICKET LINE"
+  },
+  {
+   "text": "people join at the back and leave at the front.",
+   "caps": "PEOPLE *JOIN | AT THE *BACK | AND *LEAVE | AT THE *FRONT"
+  },
+  {
+   "text": "Same five items, newest is number five. Go!",
+   "caps": "SAME *FIVE ITEMS | *NEWEST IS | NUMBER *FIVE | *GO!"
+  },
+  {
+   "text": "Both start at zero, and one pop or one dequeue counts as one step.",
+   "caps": "BOTH START AT *ZERO | ONE *POP | OR ONE *DEQUEUE | COUNTS AS *ONE STEP"
+  },
+  {
+   "text": "The stack pops its top, and number five comes out in one step.",
+   "caps": "THE STACK *POPS | ITS *TOP | AND *FIVE | *COMES OUT IN | *ONE STEP"
+  },
+  {
+   "text": "The stack is done, and the queue is only just getting going.",
+   "caps": "THE *STACK IS DONE | AND THE *QUEUE | IS *ONLY JUST | *GETTING GOING"
+  },
+  {
+   "text": "The queue has to serve its line from the front:",
+   "caps": "THE *QUEUE | HAS TO *SERVE | *ITS LINE FROM | THE *FRONT"
+  },
+  {
+   "text": "one, two, three, four leave first, then five: five steps.",
+   "caps": "*ONE, TWO | *THREE, FOUR | LEAVE *FIRST | THEN *FIVE: | *FIVE STEPS"
+  },
+  {
+   "text": "So the stack wins!",
+   "caps": "SO THE *STACK | *WINS!"
+  },
+  {
+   "text": "A stack hands back the newest item first, in O of one.",
+   "caps": "A *STACK HANDS | BACK THE *NEWEST | *ITEM FIRST | IN *O(1)"
+  },
+  {
+   "text": "A queue serves older items first: a thousand items, a thousand steps.",
+   "caps": "A *QUEUE SERVES | *OLDER ITEMS | FIRST: A *THOUSAND | *ITEMS | A *THOUSAND STEPS"
+  },
+  {
+   "text": "But ask for the oldest, and the queue wins instead.",
+   "caps": "BUT *ASK FOR | THE *OLDEST | AND THE *QUEUE | *WINS INSTEAD"
+  },
+  {
+   "text": "Stack: last in, first out. Queue: first in, first out. Follow for DSA in order, one idea a day.",
+   "caps": "*STACK: | *LAST IN | *FIRST OUT. | *QUEUE: | *FIRST IN | *FIRST OUT. | *FOLLOW FOR DSA | IN *ORDER | ONE IDEA A *DAY"
+  },
+  {
+   "text": "So, one more time, pick a side:",
+   "caps": "SO, ONE MORE *TIME | PICK A *SIDE"
+  }
+ ]
+}

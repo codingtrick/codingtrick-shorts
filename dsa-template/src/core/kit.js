@@ -1654,3 +1654,60 @@ export function bus(x, y, s = 1, o = {}) {
   [-250, 250].forEach((wx) => { circle(wx, -34, 46, C.ink); circle(wx, -34, 20, '#D9D2C3'); });
   ctx.restore();
 }
+
+// ═════════════════════════ STACK vs QUEUE RACE KIT ═════════════════════════
+const STQ = { GAP: 96, QG: 80 };
+const stqE = (u) => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u));
+/** race stack of 5 items (1 at the bottom, 5 on top) in a cyan open-top tube. origin = centre of the bottom item.
+ *  pops = pops done (the fraction is the pop in progress, top item first). o.goal = index (0-4) of the yellow target item,
+ *  which stays visible, lifted out of the tube, once it has been popped. Item ~190 px wide, 96 px pitch at s = 1. */
+export function stqStack(x, y, s, pops = 0, o = {}) {
+  const G = STQ.GAP, goal = o.goal ?? 4;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  stackTube(0, -4 * G - 70, 56, 230);
+  for (let j = 0; j < 5; j++) {
+    const r = clamp(pops - (4 - j)), e = stqE(r), isG = j === goal;
+    ctx.save(); ctx.globalAlpha = isG ? 1 : 1 - e;
+    stackItem(0, -j * G - (o.lift ?? 150) * e, j + 1, { w: 190, sc: 0.74, fs: 64, mem: true, hi: isG || (r > 0 && r < 1) });
+    ctx.restore();
+  }
+  ctx.restore();
+}
+/** race queue of 5 items (1 at the FRONT = left, 5 at the BACK = right) in a cyan tube open at both ends. origin = tube centre.
+ *  q = dequeues done (fraction = the one in progress, front item first); the others slide up. o.goal = yellow target index.
+ *  o.labels draws FRONT / BACK pills under the ends. */
+export function stqQueue(x, y, s, q = 0, o = {}) {
+  const g = STQ.QG, goal = o.goal ?? 4;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  ctx.save(); ctx.lineCap = 'round'; ctx.strokeStyle = C.cyan; ctx.lineWidth = 14; ctx.beginPath();
+  ctx.moveTo(-215, -62); ctx.lineTo(215, -62); ctx.moveTo(-215, 62); ctx.lineTo(215, 62); ctx.stroke(); ctx.restore();
+  for (let j = 0; j < 5; j++) {
+    let shift = 0; for (let m = 0; m < j; m++) shift += stqE(clamp(q - m));
+    const r = clamp(q - j), e = stqE(r), isG = j === goal;
+    ctx.save(); ctx.globalAlpha = isG ? 1 : 1 - e;
+    stackItem((j - shift - 2) * g - 55 * e, 140 * e, j + 1, { w: 92, sc: 0.8, fs: 58, mem: true, hi: isG || (r > 0 && r < 1) });
+    ctx.restore();
+  }
+  if (o.labels) { pill('FRONT', -2 * g, -128, 28, C.white, C.ink); pill('BACK', 2 * g, -128, 28, C.white, C.ink); }
+  ctx.restore();
+}
+/** the whole race: STACK on the left, QUEUE on the right, SAME five items. o = { title, titleSize, titleBg, titleFg, titleSc,
+ *  pops, q, goal, win: 'L'|'R', hiL, hiR } */
+export function stqSplit(o = {}) {
+  fillAll(C.bg);
+  const win = o.win;
+  for (const [px, hi] of [[30, win === 'L'], [555, win === 'R']]) { rr(px, 355, 495, 874, 40); ctx.fillStyle = C.xnavy; ctx.fill(); ctx.lineWidth = hi ? 14 : 8; ctx.strokeStyle = hi ? C.yellow : C.ink; ctx.stroke(); }
+  if (o.title) pill(o.title, 540, 285, o.titleSize || 56, o.titleBg || C.ink, o.titleFg || C.white, o.titleSc ?? 1);
+  pill('STACK', 277, 410, 42, o.hiL ? C.yellow : C.white, C.ink);
+  pill('QUEUE', 802, 410, 42, o.hiR ? C.yellow : C.white, C.ink);
+  ctx.font = '900 30px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = C.white;
+  ctx.fillText('SAME 5 ITEMS', 277, 462); ctx.fillText('SAME 5 ITEMS', 802, 462);
+  const pops = o.pops || 0, q = o.q || 0, goal = o.goal ?? 4;
+  stqStack(277, 1072, 1, pops, { goal, lift: 105 });
+  stqQueue(802, 850, 1, q, { goal, labels: true });
+  const cnt = (x, n, done, lose) => { const bg = done ? (lose ? C.red : C.yellow) : n > 2 ? C.red : C.white, fg = done ? (lose ? C.white : C.ink) : n > 2 ? C.white : C.ink; pill(`STEPS: ${n}`, x, 1178, 44, bg, fg); };
+  const sp = Math.floor(pops + 1e-6), sq = Math.floor(q + 1e-6);
+  cnt(277, sp, sp >= goalPops('S', goal), win === 'R'); cnt(802, sq, sq >= goalPops('Q', goal), win === 'L');
+}
+/** steps needed to hand back item `goal` (0-based): a stack pops from the top, a queue dequeues from the front */
+export const goalPops = (who, goal) => (who === 'S' ? 5 - goal : goal + 1);
