@@ -1,0 +1,199 @@
+{
+ "title": "React Conditional Rendering for Beginners: Modal, FAQ Accordion and Tabs | React in 5 Minutes #4",
+ "voice": "am_fenrir",
+ "speed": 0.95,
+ "lead": 0.5,
+ "outro": 1.6,
+ "gap": 0.45,
+ "music": "bed",
+ "handle": "@codingtrickes",
+ "sources": [
+  "react.dev: Conditional Rendering (&&, ternary, early return)",
+  "react.dev: State: A Component's Memory; Rendering Lists (keys)",
+  "react.dev: Queueing a Series of State Updates / Responding to Events"
+ ],
+ "lines": [
+  {
+   "text": "Every app hides things, and shows them again. A popup. A dropdown. A menu that opens.",
+   "section": "Intro"
+  },
+  {
+   "text": "But how does React decide what to show? That's what we'll learn today."
+  },
+  {
+   "text": "Today, you'll build three things. A modal popup. An FAQ accordion. And tabs."
+  },
+  {
+   "text": "All three use one idea. It's called conditional rendering."
+  },
+  {
+   "text": "No experience needed. If you watched episode three, you're ready."
+  },
+  {
+   "text": "We'll keep working in the same veet project. So, let's build it.",
+   "caps": "WE'LL KEEP WORKING | IN THE SAME | *VITE PROJECT | SO, LET'S | *BUILD IT"
+  },
+  {
+   "text": "Let's start with the modal. A popup that opens when you click a button.",
+   "section": "Modal"
+  },
+  {
+   "text": "Create Modal dot JSX. Import use State, and add a state called open, starting at false. Plus its setter, set Open.",
+   "caps": "CREATE | *MODAL.JSX | IMPORT *USESTATE | AND ADD A STATE | CALLED *OPEN | STARTING AT *FALSE | PLUS ITS SETTER | *SETOPEN"
+  },
+  {
+   "text": "Then, return a div, with a button inside. It says, Open modal.",
+   "caps": "THEN RETURN | A *DIV | WITH A *BUTTON | IT SAYS | *OPEN MODAL"
+  },
+  {
+   "text": "Add on Click to the button. It calls set Open, with true.",
+   "caps": "ADD *ONCLICK | TO THE BUTTON | IT CALLS | *SETOPEN | WITH *TRUE"
+  },
+  {
+   "text": "Click it, and nothing happens. Because we haven't told React what to show when open is true."
+  },
+  {
+   "text": "Here's the trick. In curly braces, write open, then two ampersands, then the popup.",
+   "caps": "HERE'S THE *TRICK | IN CURLY BRACES | WRITE *OPEN | THEN *&& | THEN THE *POPUP"
+  },
+  {
+   "text": "Read it like a sentence. If open is true, show the popup. If it's false, show nothing.",
+   "caps": "READ IT LIKE | A *SENTENCE | IF OPEN IS *TRUE | SHOW THE POPUP | IF IT'S *FALSE | SHOW *NOTHING"
+  },
+  {
+   "text": "Inside, a dark overlay, and a white box, with a heading. The styles live in two small objects, above.",
+   "caps": "INSIDE | A DARK *OVERLAY | AND A WHITE *BOX | WITH A *HEADING | THE *STYLES | LIVE IN TWO | SMALL OBJECTS"
+  },
+  {
+   "text": "Save, and click Open modal. And the popup appears!",
+   "caps": "SAVE | AND CLICK | *OPEN MODAL | AND THE POPUP | *APPEARS"
+  },
+  {
+   "text": "But there's no way out. So, add a Close button, with on Click, set Open, false.",
+   "caps": "BUT THERE'S | *NO WAY OUT | SO ADD A | *CLOSE BUTTON | WITH *ONCLICK | *SETOPEN | *FALSE"
+  },
+  {
+   "text": "Click Close, and the popup is gone. Open is false again. State changes, the screen updates. Same pattern as always."
+  },
+  {
+   "text": "Next, an FAQ accordion. Click a question, and the answer opens.",
+   "section": "FAQ accordion"
+  },
+  {
+   "text": "Create Faq dot JSX. First, an array of questions. Each one has a q, for the question, and an a, for the answer.",
+   "caps": "CREATE | *FAQ.JSX | FIRST | AN *ARRAY | OF QUESTIONS | EACH ONE HAS A *Q | FOR THE QUESTION | AND AN *A | FOR THE ANSWER"
+  },
+  {
+   "text": "Now, which question is open? Only one at a time. So we store its number. Open Index, starting at null.",
+   "caps": "NOW WHICH QUESTION | IS *OPEN | ONLY *ONE AT A TIME | SO WE STORE | ITS *NUMBER | *OPENINDEX | STARTING AT *NULL"
+  },
+  {
+   "text": "Null means, nothing is open yet.",
+   "caps": "*NULL | MEANS | *NOTHING IS OPEN | YET"
+  },
+  {
+   "text": "In the return, we map over the array. Each question gets a div, with a key, and a button.",
+   "caps": "IN THE RETURN | WE *MAP | OVER THE ARRAY | EACH QUESTION | GETS A *KEY | AND A *BUTTON"
+  },
+  {
+   "text": "Above the return, a function, toggle. It calls set Open Index, with a small decision. If this one is already open, set null. Otherwise, its own number. The button calls it, on click.",
+   "caps": "ABOVE THE RETURN | A FUNCTION | *TOGGLE | IT CALLS | *SETOPENINDEX | A SMALL *DECISION | IF ALREADY OPEN | SET *NULL | OTHERWISE | ITS OWN *NUMBER | THE BUTTON CALLS IT | *ON CLICK"
+  },
+  {
+   "text": "That's a ternary. A question mark, and a colon. The condition, then this, or else that.",
+   "caps": "THAT'S A *TERNARY | A *QUESTION MARK | AND A *COLON | THE *CONDITION | THEN *THIS | OR ELSE *THAT"
+  },
+  {
+   "text": "Now, the answer. Open Index equals i, then two ampersands, then the paragraph. Only the open one shows.",
+   "caps": "NOW THE *ANSWER | *OPENINDEX === I | THEN *&& | THE PARAGRAPH | ONLY THE *OPEN ONE | SHOWS"
+  },
+  {
+   "text": "Notice the three equals signs. They compare two values. One equals sign would assign.",
+   "caps": "NOTICE THE | *THREE EQUALS SIGNS | THEY *COMPARE | ONE EQUALS SIGN | WOULD *ASSIGN"
+  },
+  {
+   "text": "Save. Click the first question, and the answer opens. Click the second, and the first one closes.",
+   "caps": "SAVE | CLICK THE *FIRST | THE ANSWER OPENS | CLICK THE *SECOND | THE FIRST *CLOSES"
+  },
+  {
+   "text": "Click it again, and it closes. Nothing is open."
+  },
+  {
+   "text": "One more touch. Show a plus when closed, and a minus when open. That's another ternary.",
+   "caps": "ONE MORE TOUCH | A *PLUS | WHEN CLOSED | A *MINUS | WHEN OPEN | ANOTHER *TERNARY"
+  },
+  {
+   "text": "Last build. Tabs. Click Home, About, or Contact, and the content changes.",
+   "section": "Tabs"
+  },
+  {
+   "text": "Create Tabs dot JSX. One state, called tab. Starting at the string, home.",
+   "caps": "CREATE | *TABS.JSX | *ONE STATE | CALLED *TAB | STARTING AT | THE STRING *HOME"
+  },
+  {
+   "text": "Add the names in an array, and map over them. Each button calls set Tab, with its own name.",
+   "caps": "ADD THE *NAMES | IN AN *ARRAY | AND *MAP OVER THEM | EACH BUTTON CALLS | *SETTAB | WITH ITS *OWN NAME"
+  },
+  {
+   "text": "Then, three lines. Tab, three equals signs, home, then two ampersands, and a paragraph. Same for about, and contact.",
+   "caps": "THEN *THREE LINES | *TAB === HOME | THEN *&& | AND A PARAGRAPH | SAME FOR *ABOUT | AND *CONTACT"
+  },
+  {
+   "text": "Only one of them is true at a time. So only one paragraph shows."
+  },
+  {
+   "text": "Save, and click About. The content swaps. Click Contact. It swaps again."
+  },
+  {
+   "text": "Want the active tab in bold? Add a tiny helper. It returns bold, when the tab matches. Another ternary.",
+   "caps": "WANT THE *ACTIVE TAB | IN *BOLD | ADD A *TINY HELPER | IT RETURNS BOLD | WHEN THE TAB *MATCHES | ANOTHER *TERNARY"
+  },
+  {
+   "text": "Now the active tab is bold. You always know where you are."
+  },
+  {
+   "text": "That's the whole idea. One piece of state, and a few conditions.",
+   "caps": "THAT'S THE *WHOLE IDEA | ONE PIECE OF *STATE | AND A FEW *CONDITIONS"
+  },
+  {
+   "text": "Before we finish, four mistakes almost every beginner makes.",
+   "section": "Common mistakes"
+  },
+  {
+   "text": "One. Using two ampersands with a number. If count is zero, React shows the zero on the screen. Compare it first, like count greater than zero.",
+   "caps": "ONE | *&& WITH A NUMBER | IF COUNT IS *ZERO | REACT SHOWS THE *0 | COMPARE IT FIRST | *COUNT > 0"
+  },
+  {
+   "text": "Two. Writing if, inside the curly braces. That's an error. Use two ampersands, or a ternary.",
+   "caps": "TWO | WRITING *IF | INSIDE THE CURLY BRACES | THAT'S AN *ERROR | USE *&& | OR A *TERNARY"
+  },
+  {
+   "text": "Three. One equals sign, instead of three. That assigns a value. It doesn't compare.",
+   "caps": "THREE | *ONE EQUALS SIGN | INSTEAD OF *THREE | THAT *ASSIGNS | IT DOESN'T *COMPARE"
+  },
+  {
+   "text": "Four. Forgetting the key when you map. React warns you. Give every item a unique key.",
+   "caps": "FOUR | FORGETTING THE *KEY | WHEN YOU *MAP | REACT *WARNS YOU | GIVE EVERY ITEM | A *UNIQUE KEY"
+  },
+  {
+   "text": "Let's recap. Conditional rendering means, show something only when a condition is true.",
+   "section": "Recap",
+   "caps": "LET'S *RECAP | *CONDITIONAL RENDERING | SHOW SOMETHING | ONLY WHEN A *CONDITION | IS TRUE"
+  },
+  {
+   "text": "Use two ampersands, to show or hide. Use a ternary, to pick one of two things.",
+   "caps": "USE *&& | TO *SHOW OR HIDE | USE A *TERNARY | TO *PICK ONE | OF TWO THINGS"
+  },
+  {
+   "text": "Keep the condition in state. Then a click can change it, and React redraws.",
+   "caps": "KEEP THE CONDITION | IN *STATE | THEN A *CLICK | CAN CHANGE IT | AND REACT *REDRAWS"
+  },
+  {
+   "text": "In the next episode, we'll build a responsive navbar. Links, a hamburger menu, and an active link.",
+   "caps": "IN THE *NEXT EPISODE | A *RESPONSIVE NAVBAR | *LINKS | A *HAMBURGER MENU | AND AN *ACTIVE LINK"
+  },
+  {
+   "text": "Subscribe so you don't miss it. See you there."
+  }
+ ]
+}
