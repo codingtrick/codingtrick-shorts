@@ -54,7 +54,7 @@
 - [x] 4. What is a queue (DSA #32) https://www.youtube.com/watch?v=_4Kg8BU6Yn0
 - [x] 5. Queue enqueue and dequeue (DSA #33) https://www.youtube.com/watch?v=8Us2kaAIhQs
 - [x] 6. Deque (DSA #34) https://www.youtube.com/watch?v=MMMsvjvxGXU
-- [ ] 7. Stack vs queue [race]
+- [x] 7. Stack vs queue [race] (DSA #35) https://www.youtube.com/watch?v=3TgPTS3Hj7o
 
 ## Chapter 6: Hash tables
 - long: planned | publish Mon 2026-12-21 18:00 IST
