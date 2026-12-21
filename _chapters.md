@@ -57,7 +57,7 @@
 - [x] 7. Stack vs queue [race] (DSA #35) https://www.youtube.com/watch?v=3TgPTS3Hj7o
 
 ## Chapter 6: Hash tables
-- long: planned | publish Mon 2026-12-21 18:00 IST
+- long: uploaded | https://www.youtube.com/watch?v=EBAPqcczExg | goes public Mon 2026-12-21 18:00 IST | title "Hash Tables Explained: Complete Beginner Guide | DSA Chapter 6"
 - [ ] 1. What is a hash table
 - [ ] 2. What is a hash function
 - [ ] 3. Hash collisions
@@ -66,5 +66,15 @@
 - [ ] 6. Set vs map
 - [ ] 7. Hash lookup vs linear search: why hash lookup is O(1) [race]
 
+## Chapter 7: Recursion
+- long: planned | publish Thu 2026-12-24 18:00 IST
+- [ ] 1. What is recursion
+- [ ] 2. Base case and recursive case
+- [ ] 3. Factorial with recursion
+- [ ] 4. The call stack: how recursion runs
+- [ ] 5. Fibonacci with recursion
+- [ ] 6. Stack overflow: a missing base case
+- [ ] 7. Fibonacci: naive recursion vs a loop [race]
+
 ## Later chapters (plan when reached, in this order)
-7 Recursion; 8 Searching (linear and binary); 9 Two pointers and sliding window; 10 Sorting basics (bubble, selection, insertion); 11 Merge sort and quick sort; 12 Trees and binary trees; 13 Binary search trees; 14 Heaps; 15 Graphs and BFS/DFS; 16 Dynamic programming; 17 Prefix sums and bit manipulation; 18 Tries and balanced trees (trie, AVL idea, segment tree intro); 19 Topological sort and shortest paths (Dijkstra, Bellman-Ford); 20 Union-Find and minimum spanning trees (Kruskal, Prim); 21 Greedy algorithms; 22 Backtracking; 23 Dynamic programming problems (memoization vs tabulation, knapsack, LCS, Kadane's algorithm); 24 Top interview patterns (monotonic stack, matrix traversal, LRU cache, two sum, valid parentheses).
+8 Searching (linear and binary); 9 Two pointers and sliding window; 10 Sorting basics (bubble, selection, insertion); 11 Merge sort and quick sort; 12 Trees and binary trees; 13 Binary search trees; 14 Heaps; 15 Graphs and BFS/DFS; 16 Dynamic programming; 17 Prefix sums and bit manipulation; 18 Tries and balanced trees (trie, AVL idea, segment tree intro); 19 Topological sort and shortest paths (Dijkstra, Bellman-Ford); 20 Union-Find and minimum spanning trees (Kruskal, Prim); 21 Greedy algorithms; 22 Backtracking; 23 Dynamic programming problems (memoization vs tabulation, knapsack, LCS, Kadane's algorithm); 24 Top interview patterns (monotonic stack, matrix traversal, LRU cache, two sum, valid parentheses).

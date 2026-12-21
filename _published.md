@@ -42,3 +42,4 @@
 2026-12-19 | Lesson 33 | Queue enqueue and dequeue | style inside-out | Queue Enqueue and Dequeue: Back In, Front Out | https://www.youtube.com/watch?v=8Us2kaAIhQs | IG: https://www.instagram.com/reel/DhHRzdNhinh/
 2026-12-20 | Lesson 34 | Deque | style inside-out | Deque: Add and Remove at Both Ends | https://www.youtube.com/watch?v=MMMsvjvxGXU | IG: https://www.instagram.com/reel/DhJ1pWCISU3/
 2026-12-20 | Lesson 35 | Stack vs queue [race] | style inside-out | Stack vs Queue: Who Returns the Newest Item Faster? | https://www.youtube.com/watch?v=3TgPTS3Hj7o | IG: https://www.instagram.com/reel/DhKuCUZMGAR/
+2026-12-21 | Chapter 06 | Hash tables | long video (9:27) | Hash Tables Explained: Complete Beginner Guide | DSA Chapter 6 | https://www.youtube.com/watch?v=EBAPqcczExg (private, goes public 2026-12-21 18:00 IST)
