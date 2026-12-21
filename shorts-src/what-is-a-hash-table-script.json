@@ -1,0 +1,75 @@
+{
+ "title": "Hash Table: Find Any Key in One Jump",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "lead": 0.4,
+ "outro": 1.2,
+ "gap": 0.2,
+ "music": "bed",
+ "handle": "@codingtrickes",
+ "sources": [
+  "CLRS, Introduction to Algorithms, chapter 11 Hash Tables: a hash function maps a key to a slot, collisions happen when two keys map to the same slot, searching takes expected O(1) time and O(n) in the worst case",
+  "Wikipedia, 'Hash table': a hash function computes an index into an array of buckets or slots; collisions are unavoidable and handled by chaining or open addressing; average O(1) lookup, worst case O(n)",
+  "GeeksforGeeks, 'Hashing | Set 1 (Introduction)': key-value pairs, hash function, collision",
+  "Arithmetic check: cat = 3 + 1 + 20 = 24, 24 mod 7 = 3; ant = 1 + 14 + 20 = 35, 35 mod 7 = 0; dog = 4 + 15 + 7 = 26, 26 mod 7 = 5 (same toy hash function as the Chapter 6 long video)",
+  "Simplifications: the letter-sum hash is a toy; real hash functions mix much better, and average O(1) assumes keys spread out"
+ ],
+ "lines": [
+  {
+   "text": "A hash table finds one name in a million without checking the others.",
+   "caps": "A *HASH TABLE FINDS | ONE *NAME IN A *MILLION | *WITHOUT CHECKING | THE *OTHERS"
+  },
+  {
+   "text": "Think of school lockers: your name tells you which locker is yours.",
+   "caps": "THINK OF *LOCKERS | YOUR *NAME TELLS YOU | WHICH *LOCKER | IS *YOURS"
+  },
+  {
+   "text": "A hash table stores key and value pairs, like cat and meow.",
+   "caps": "A HASH TABLE | STORES *KEY AND *VALUE | PAIRS, LIKE *CAT | AND *MEOW"
+  },
+  {
+   "text": "A hash function turns the key into a slot number.",
+   "caps": "A *HASH FUNCTION | TURNS THE *KEY | INTO A *SLOT | NUMBER"
+  },
+  {
+   "text": "Cat adds up to twenty-four. Divide by seven slots, the remainder is three.",
+   "caps": "*CAT ADDS UP TO | *24. DIVIDE BY | *SEVEN SLOTS | THE *REMAINDER | IS *THREE"
+  },
+  {
+   "text": "So cat goes in slot three. Ant lands in slot zero, and dog in slot five.",
+   "caps": "SO *CAT GOES IN | SLOT *THREE. | *ANT LANDS IN | SLOT *ZERO, | AND *DOG IN SLOT *FIVE"
+  },
+  {
+   "text": "Now look up cat. Same math, same slot three, and there is meow.",
+   "caps": "NOW *LOOK UP *CAT. | *SAME MATH, | SAME SLOT *THREE, | AND THERE IS *MEOW"
+  },
+  {
+   "text": "We never checked the other slots. One calculation, one jump.",
+   "caps": "WE *NEVER CHECKED | THE *OTHER SLOTS. | *ONE CALCULATION, | ONE *JUMP"
+  },
+  {
+   "text": "That is O of one on average, for ten items or ten million.",
+   "caps": "THAT IS *O(1) | ON *AVERAGE, | FOR *TEN ITEMS | OR TEN *MILLION"
+  },
+  {
+   "text": "Python dictionaries and Java hash maps are both built on this idea.",
+   "caps": "*PYTHON DICTIONARIES | AND *JAVA HASH MAPS | ARE BOTH *BUILT | ON THIS *IDEA"
+  },
+  {
+   "text": "Surprise: two keys can share a slot. That is a collision.",
+   "caps": "*SURPRISE: | TWO *KEYS CAN | SHARE A *SLOT. | THAT IS A *COLLISION"
+  },
+  {
+   "text": "Too many collisions slow a lookup toward O of n.",
+   "caps": "TOO MANY *COLLISIONS | SLOW A *LOOKUP | TOWARD *O(N)"
+  },
+  {
+   "text": "Recap: hash the key, jump to the slot. Follow for DSA in order, one idea a day.",
+   "caps": "*RECAP: *HASH | THE KEY, *JUMP | TO THE *SLOT. | *FOLLOW FOR DSA | IN *ORDER, | ONE *IDEA A DAY"
+  },
+  {
+   "text": "So remember the trick:",
+   "caps": "SO *REMEMBER | THE *TRICK"
+  }
+ ]
+}

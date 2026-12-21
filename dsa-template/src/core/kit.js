@@ -364,7 +364,7 @@ export function box(x, y, o = {}) {
   ctx.lineWidth = 9; ctx.strokeStyle = o.red ? C.red : mem ? C.cyan : C.ink; ctx.stroke();
   if (!mem) { rr(-58, -60, 50, 14, 7); ctx.fillStyle = o.hi ? '#FFE680' : '#FFFFFF'; ctx.globalAlpha = 0.9; ctx.fill(); ctx.globalAlpha = 1; }
   if (o.val != null) {
-    ctx.font = `900 ${String(o.val).length > 2 ? 56 : 72}px Inter`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = `900 ${o.fs ?? (String(o.val).length > 2 ? 56 : 72)}px Inter`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillStyle = mem ? C.white : C.ink; ctx.fillText(String(o.val), 0, 4);
   }
   if (o.idx != null && (o.idxA ?? 1) > 0) {
@@ -1711,3 +1711,17 @@ export function stqSplit(o = {}) {
 }
 /** steps needed to hand back item `goal` (0-based): a stack pops from the top, a queue dequeues from the front */
 export const goalPops = (who, goal) => (who === 'S' ? 5 - goal : goal + 1);
+
+// ═════════════════════════ HASH-TABLE KIT (what is a hash table) ═════════════════════════
+/** 7-slot hash table drawn as an array in memory view. Slot i is centred at HT.X(i), HT.Y. */
+export const HT = { X: (i) => 540 + (i - 3) * 142, Y: 900, S: 0.88 };
+/** o = { vals: [..7, null = empty], hi: slot index (yellow), red: [slot indexes], dim: (i) => bool, sc: (i) => pop 0..1, y } */
+export function hashTable(o = {}) {
+  const y = o.y ?? HT.Y;
+  for (let i = 0; i < 7; i++) {
+    const v = o.vals ? o.vals[i] : null, hi = o.hi === i, sc = o.sc ? o.sc(i) : 1;
+    ctx.save(); if (o.dim && o.dim(i)) ctx.globalAlpha = 0.35;
+    box(HT.X(i), y, { s: HT.S, mode: hi ? 'light' : 'mem', val: v, fs: v != null && String(v).length > 2 ? 44 : undefined, hi, red: !!(o.red && o.red.includes(i)), idx: i, idxHi: hi, sc });
+    ctx.restore();
+  }
+}
