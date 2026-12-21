@@ -44,3 +44,4 @@
 2026-12-20 | Lesson 35 | Stack vs queue [race] | style inside-out | Stack vs Queue: Who Returns the Newest Item Faster? | https://www.youtube.com/watch?v=3TgPTS3Hj7o | IG: https://www.instagram.com/reel/DhKuCUZMGAR/
 2026-12-21 | Chapter 06 | Hash tables | long video (9:27) | Hash Tables Explained: Complete Beginner Guide | DSA Chapter 6 | https://www.youtube.com/watch?v=EBAPqcczExg (private, goes public 2026-12-21 18:00 IST)
 2026-12-21 | Lesson 36 | What is a hash table | style inside-out | Hash Table: Find Any Key in One Jump | https://www.youtube.com/watch?v=KKoPy4KGJhw (no long-video link yet) | IG: https://www.instagram.com/reel/DhMbQFhMxLf/
+2026-12-21 | Lesson 37 | What is a hash function | style inside-out | Hash Function: Same Key, Same Number | https://www.youtube.com/watch?v=oEus3F6T2t0 | IG: https://www.instagram.com/reel/DhNSIHGyTDR/
