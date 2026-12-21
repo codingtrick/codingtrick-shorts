@@ -1725,3 +1725,43 @@ export function hashTable(o = {}) {
     ctx.restore();
   }
 }
+
+// ═════════════════════════ HASH FUNCTION KIT (what is a hash function) ═════════════════════════
+/** flat envelope with a name on it, centred at x, y; 300x200 at s = 1 */
+export function envelope(x, y, s, text, rot = 0) {
+  if (s <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); ctx.lineWidth = 9; ctx.strokeStyle = C.ink; ctx.lineJoin = 'round';
+  rr(-150, -90, 300, 200, 18); ctx.fillStyle = '#C9B48E'; ctx.fill();
+  rr(-150, -100, 300, 200, 18); ctx.fillStyle = '#F2DFB8'; ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-150, -100); ctx.lineTo(0, 0); ctx.lineTo(150, -100); ctx.stroke();
+  ctx.font = '900 56px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = C.ink; ctx.fillText(text, 0, 50);
+  ctx.restore();
+}
+/** the mail sorter machine (white body, blue top band, dark letter slot), 520x190 at s = 1 */
+export function sorter(x, y, s = 1, label = 'SORTER') {
+  if (s <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineWidth = 9; ctx.strokeStyle = C.ink;
+  rr(-260, -85, 520, 190, 28); ctx.fillStyle = '#D9D2C3'; ctx.fill();
+  rr(-260, -95, 520, 190, 28); ctx.fillStyle = C.white; ctx.fill(); ctx.stroke();
+  rr(-260, -95, 520, 70, [28, 28, 0, 0]); ctx.fillStyle = C.shirt; ctx.fill();
+  rr(-260, -95, 520, 190, 28); ctx.stroke();
+  rr(-150, -70, 300, 20, 10); ctx.fillStyle = C.ink; ctx.fill();
+  ctx.font = '900 54px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = C.ink; ctx.fillText(label, 0, 42);
+  ctx.restore();
+}
+export const binX = (i, n = 4, cx = 540, gap = 230) => cx + (i - (n - 1) / 2) * gap;
+/** a row of n open bins centred at y; the number under each. o = { hi: index (yellow), sc: (i) => pop 0..1 } */
+export function bins(y, n = 4, o = {}) {
+  for (let i = 0; i < n; i++) {
+    const sc = o.sc ? o.sc(i) : 1; if (sc <= 0) continue;
+    const hi = o.hi === i;
+    ctx.save(); ctx.translate(binX(i, n), y); ctx.scale(sc, sc); ctx.lineWidth = 9; ctx.strokeStyle = C.ink; ctx.lineJoin = 'round';
+    ctx.beginPath(); ctx.moveTo(-95, -70); ctx.lineTo(95, -70); ctx.lineTo(80, 80); ctx.lineTo(-80, 80); ctx.closePath();
+    ctx.fillStyle = hi ? C.yellow : '#C9B48E'; ctx.fill(); ctx.stroke();
+    rr(-80, 40, 160, 40, [0, 0, 14, 14]); ctx.fillStyle = hi ? '#E0B520' : '#A8946C'; ctx.fill();
+    ctx.beginPath(); ctx.moveTo(-80, 80); ctx.lineTo(80, 80); ctx.stroke();
+    circle(0, 132, 40, hi ? C.yellow : C.ink); ctx.font = '900 48px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = hi ? C.ink : C.white; ctx.fillText(String(i), 0, 135);
+    ctx.restore();
+  }
+}

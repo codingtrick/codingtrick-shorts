@@ -1,0 +1,79 @@
+{
+ "title": "Hash Function: Same Key, Same Number",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "lead": 0.4,
+ "outro": 1.2,
+ "gap": 0.2,
+ "music": "bed",
+ "handle": "@codingtrickes",
+ "sources": [
+  "CLRS, Introduction to Algorithms, section 11.3 Hash functions: a good hash function satisfies (approximately) the assumption of simple uniform hashing, and the division method computes h(k) = k mod m",
+  "Wikipedia, 'Hash function': a hash function is deterministic (the same input always gives the same hash value), should be fast to compute and should spread inputs uniformly",
+  "GeeksforGeeks, 'Hash Functions and Types of Hash functions': simple additive hashes are weak because strings with the same letters in a different order, such as anagrams, hash to the same value",
+  "Arithmetic check: cat = 3 + 1 + 20 = 24, 24 mod 7 = 3; ant = 1 + 14 + 20 = 35 and tan = 20 + 1 + 14 = 35, 35 mod 7 = 0 (both slot 0); position-weighted: ant = 1*1 + 14*2 + 20*3 = 89, 89 mod 7 = 5; tan = 20*1 + 1*2 + 14*3 = 64, 64 mod 7 = 1",
+  "Simplifications: the letter-sum hash and the position-weighted sum are toys for teaching; real hash functions (for example the ones in Python or Java) mix bits much better. Same key gives the same number within one run of a program; some languages, such as Python for strings, pick a fresh random seed on each start"
+ ],
+ "lines": [
+  {
+   "text": "A hash function turns any word into a number, and it must never change its mind.",
+   "caps": "A *HASH FUNCTION | TURNS ANY *WORD | INTO A *NUMBER, | AND IT *MUST | NEVER *CHANGE | ITS *MIND"
+  },
+  {
+   "text": "Think of a mail sorter: it reads a name and picks a bin.",
+   "caps": "*THINK OF A | MAIL *SORTER: | IT READS A *NAME | AND PICKS A *BIN"
+  },
+  {
+   "text": "A hash function reads a key and picks a slot number.",
+   "caps": "A *HASH FUNCTION | READS A *KEY | AND *PICKS A | *SLOT NUMBER"
+  },
+  {
+   "text": "Tiny example: add up each letter's place in the alphabet.",
+   "caps": "TINY *EXAMPLE: | *ADD UP EACH | LETTER'S *PLACE | IN THE *ALPHABET"
+  },
+  {
+   "text": "Cat is three plus one plus twenty, so twenty-four.",
+   "caps": "*CAT IS | 3 + 1 + *20 | SO *24"
+  },
+  {
+   "text": "Divide by seven, keep the remainder: slot three.",
+   "caps": "DIVIDE BY *SEVEN | KEEP THE *REMAINDER: | SLOT *THREE"
+  },
+  {
+   "text": "Run it again: same key, same number, every time.",
+   "caps": "*RUN IT AGAIN: | SAME *KEY, | SAME *NUMBER, | EVERY *TIME"
+  },
+  {
+   "text": "If it changed its mind, we would look in the wrong slot and never find our data.",
+   "caps": "IF IT *CHANGED | ITS *MIND, | WE WOULD *LOOK | IN THE *WRONG SLOT | AND NEVER *FIND | OUR DATA"
+  },
+  {
+   "text": "But this toy has a flaw. Ant adds up to thirty-five, and so does tan.",
+   "caps": "BUT THIS *TOY | HAS A *FLAW. | *ANT ADDS UP | TO *35, | AND SO DOES *TAN"
+  },
+  {
+   "text": "Same sum, same slot zero. That is a collision.",
+   "caps": "SAME *SUM, | SAME SLOT *ZERO. | THAT IS A *COLLISION"
+  },
+  {
+   "text": "Better ones weigh each letter by its position, so ant and tan land apart.",
+   "caps": "*BETTER ONES | *WEIGH EACH LETTER | BY ITS *POSITION, | SO ANT AND *TAN | LAND *APART"
+  },
+  {
+   "text": "A good hash function is fast, steady, and spreads keys evenly.",
+   "caps": "A *GOOD HASH FUNCTION | IS *FAST, | *STEADY, | AND SPREADS KEYS *EVENLY"
+  },
+  {
+   "text": "That keeps lookups at O of one on average.",
+   "caps": "THAT KEEPS *LOOKUPS | AT *O(1) | ON *AVERAGE"
+  },
+  {
+   "text": "Recap: same key, same number. Follow for DSA in order, one idea a day.",
+   "caps": "*RECAP: | SAME *KEY, | SAME *NUMBER. | *FOLLOW FOR DSA | IN *ORDER, | ONE *IDEA A DAY"
+  },
+  {
+   "text": "And never forget the golden rule:",
+   "caps": "AND NEVER *FORGET | THE *GOLDEN RULE"
+  }
+ ]
+}
