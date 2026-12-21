@@ -58,7 +58,7 @@
 
 ## Chapter 6: Hash tables
 - long: uploaded | https://www.youtube.com/watch?v=EBAPqcczExg | goes public Mon 2026-12-21 18:00 IST | title "Hash Tables Explained: Complete Beginner Guide | DSA Chapter 6"
-- [ ] 1. What is a hash table
+- [x] 1. What is a hash table (DSA #36) https://www.youtube.com/watch?v=KKoPy4KGJhw
 - [ ] 2. What is a hash function
 - [ ] 3. Hash collisions
 - [ ] 4. Chaining vs open addressing
