@@ -1,0 +1,280 @@
+{
+ "title": "Hash Tables Explained: Complete Beginner Guide | DSA Chapter 6",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "lead": 0.5,
+ "outro": 1.4,
+ "gap": 0.28,
+ "music": "bed",
+ "handle": "@codingtrickes",
+ "sources": [
+  "CLRS, Introduction to Algorithms, chapter 11 Hash Tables: hash functions, chaining, open addressing, load factor, expected O(1) operations and O(n) worst case",
+  "Wikipedia, Hash table: collisions, separate chaining, open addressing, linear probing, load factor and resizing",
+  "Python docs, Built-in Types (dict, set): keys must be hashable, lists are unhashable, insertion order preserved since Python 3.7; KeyError and dict.get",
+  "Java docs, HashMap: bucket-based chaining implementation and default load factor 0.75",
+  "GeeksforGeeks, Hashing | Set 1 (Introduction) and Two Sum problem with a hash map"
+ ],
+ "lines": [
+  {
+   "text": "Hash tables are one of the most useful data structures in programming, and they power things you use every day.",
+   "section": "Intro"
+  },
+  {
+   "text": "In the next ten minutes, you'll learn what a hash table is, how a hash function turns a key into an address, and why lookups can be so fast."
+  },
+  {
+   "text": "You'll also see what a collision is, two ways to fix it, and the mistakes beginners make most often."
+  },
+  {
+   "text": "No experience needed. Let's start with a search problem."
+  },
+  {
+   "text": "Imagine your phone has five thousand contacts, and you want the number for Priya.",
+   "section": "The search problem"
+  },
+  {
+   "text": "In a plain list, you might scan from the first contact to the last. That's linear search, and it gets slower as the list grows."
+  },
+  {
+   "text": "What if you could jump straight to Priya's entry, without checking the others? That's exactly what a hash table does."
+  },
+  {
+   "text": "A hash table stores data as key and value pairs. The key is what you look up, and the value is what you get back.",
+   "section": "What a hash table is"
+  },
+  {
+   "text": "Think of a school with numbered lockers. Each student's name tells you which locker to open, so you never search the whole hallway."
+  },
+  {
+   "text": "In Python, this idea is called a dictionary. Other languages call it a hash map, a map, or an object."
+  },
+  {
+   "text": "Inside, a hash table is just an array, but the key decides which box a value goes into."
+  },
+  {
+   "text": "The part that decides is called the hash function. It takes a key and turns it into a number.",
+   "section": "The hash function"
+  },
+  {
+   "text": "Then we squeeze that number into the table. If the table has seven slots, the index is the remainder after dividing by seven."
+  },
+  {
+   "text": "Here's a tiny hash function: add up the letters' positions in the alphabet. The word cat is three plus one plus twenty, which is twenty-four."
+  },
+  {
+   "text": "Twenty-four divided by seven leaves a remainder of three, so cat goes into slot three."
+  },
+  {
+   "text": "Real hash functions mix much better than this one, but the idea is the same: the same key always gives the same index."
+  },
+  {
+   "text": "Let's store some pets. We start with an empty table of seven slots, numbered zero to six.",
+   "section": "Storing a value"
+  },
+  {
+   "text": "The key cat hashes to slot three, so we put the value meow there."
+  },
+  {
+   "text": "The key ant adds up to thirty-five. The remainder after dividing by seven is zero, so ant goes to slot zero."
+  },
+  {
+   "text": "The key dog adds up to twenty-six, and the remainder is five, so dog goes to slot five."
+  },
+  {
+   "text": "Now we look up the key cat. We run the same hash function and get slot three.",
+   "section": "Looking up a value"
+  },
+  {
+   "text": "We open slot three and find meow. We didn't check slot zero or slot five at all."
+  },
+  {
+   "text": "That is the magic: one calculation and one jump, whether the table holds ten items or ten million."
+  },
+  {
+   "text": "Because the work doesn't grow with the size, lookup takes O of one time on average, which we call constant time."
+  },
+  {
+   "text": "But there's a catch. Now let's store the key bee. It adds up to twelve, and the remainder is five.",
+   "section": "Collisions"
+  },
+  {
+   "text": "Slot five already holds dog. Two different keys want the same slot. This is called a collision."
+  },
+  {
+   "text": "Collisions are unavoidable. A table has limited slots, but there are endless possible keys, so sooner or later two keys will share a slot."
+  },
+  {
+   "text": "A good hash table needs a plan for collisions. Let's look at the two most common plans."
+  },
+  {
+   "text": "The first plan is called chaining. Each slot holds a small list instead of a single value.",
+   "section": "Fix one: chaining"
+  },
+  {
+   "text": "Dog is already in slot five, so we add bee to the same list. Slot five now holds dog and bee."
+  },
+  {
+   "text": "To look up bee, we jump to slot five, then walk through its short list until we find the key bee."
+  },
+  {
+   "text": "Chaining is simple and works well, and Java's HashMap uses this idea. The lists stay short as long as the keys spread out."
+  },
+  {
+   "text": "The second plan is open addressing. Everything stays inside the array itself, so if a slot is taken, we look for another one.",
+   "section": "Fix two: open addressing"
+  },
+  {
+   "text": "The simplest version is linear probing. Bee wanted slot five, but dog is there, so we try slot six."
+  },
+  {
+   "text": "Slot six is empty, so bee lands there. To find bee later, we start at slot five, see dog, step to slot six, and find bee."
+  },
+  {
+   "text": "Python's dictionary uses a form of open addressing, with a smarter probe pattern than plain steps of one."
+  },
+  {
+   "text": "The fuller a table gets, the more collisions happen. We measure this with the load factor: items divided by slots.",
+   "section": "Load factor and resizing"
+  },
+  {
+   "text": "Our table has four items in seven slots, so the load factor is about point six."
+  },
+  {
+   "text": "When the load factor gets too high, the table grows. Many implementations use roughly point seven or point seven five as the limit."
+  },
+  {
+   "text": "Growing means making a bigger array, then moving every key to its new place with the hash function again. That step is called rehashing."
+  },
+  {
+   "text": "Rehashing costs O of n, but it happens rarely, so across many inserts the average cost per insert stays constant."
+  },
+  {
+   "text": "Let's put the numbers in one place. Looking up, inserting, and deleting a key all take O of one time on average.",
+   "section": "Time complexity"
+  },
+  {
+   "text": "But in the worst case, every key lands in the same slot, and the table behaves like one long list. Then each operation takes O of n."
+  },
+  {
+   "text": "That's why a good hash function, one that spreads keys evenly, matters so much."
+  },
+  {
+   "text": "A hash table uses O of n space, since it stores every key and value, plus some empty slots."
+  },
+  {
+   "text": "In Python, you create a dictionary with curly braces. Each entry is a key, a colon, and its value.",
+   "section": "Hash tables in Python"
+  },
+  {
+   "text": "For example, a pets dictionary can map cat to meow, and dog to woof."
+  },
+  {
+   "text": "To read a value, put the key in square brackets. To add or change one, assign to the key. Both are constant time on average."
+  },
+  {
+   "text": "To check whether a key exists, use the word in. If a key is missing, square brackets raise a KeyError, so use get when you're not sure."
+  },
+  {
+   "text": "There's also a set, which is a hash table that stores only keys. It's perfect for asking: have I seen this before?"
+  },
+  {
+   "text": "Mistake number one: using a changeable key. Python lists can't be keys, because their contents can change, and then the hash would change too. Use a tuple or a string instead.",
+   "section": "Common mistakes"
+  },
+  {
+   "text": "Mistake number two: expecting sorted order. A hash table is not sorted by key. A Python dictionary remembers the order you inserted keys, but it never sorts them."
+  },
+  {
+   "text": "Mistake number three: forgetting that a lookup can fail. Always handle a missing key, or you'll get a KeyError."
+  },
+  {
+   "text": "And a bonus mistake: assuming constant time is guaranteed. It's an average, and a poor hash function can slow things down to linear."
+  },
+  {
+   "text": "Hash tables are everywhere. Programming languages use them to find variables and object attributes.",
+   "section": "Where hash tables are used"
+  },
+  {
+   "text": "Caches use them to find saved results quickly, and websites use them to count visitors or check if a username is already taken."
+  },
+  {
+   "text": "Whenever you hear look it up by name, or have I seen this before, a hash table is probably behind it."
+  },
+  {
+   "text": "The big advantage is speed: lookup, insert, and delete in constant time on average, however much data you have.",
+   "section": "Advantages and disadvantages"
+  },
+  {
+   "text": "They're also flexible. Keys can be strings, numbers, or tuples, not just positions like in an array."
+  },
+  {
+   "text": "The downsides: they use extra memory because of empty slots, and they don't keep keys in sorted order."
+  },
+  {
+   "text": "The worst case is slow when there are many collisions, and resizing causes an occasional expensive step."
+  },
+  {
+   "text": "So use a hash table when you need fast lookup by key, counting, or checking for duplicates. If you need sorted data, another structure fits better."
+  },
+  {
+   "text": "Here's your first challenge. You're given the numbers two, seven, eleven, and fifteen, and a target of nine. Find two numbers that add up to nine.",
+   "section": "Challenge one: two sum"
+  },
+  {
+   "text": "Pause the video and try it. A hint: for each number, ask what partner it needs."
+  },
+  {
+   "text": "The slow way checks every pair, which takes O of n squared. With a hash table, we can do it in one pass."
+  },
+  {
+   "text": "Create an empty dictionary called seen. For each number, work out its partner: the target minus that number. If the partner is in seen, we have the answer. Otherwise, store the number with its index."
+  },
+  {
+   "text": "At two, the partner is seven. It's not in seen yet, so we store two at index zero."
+  },
+  {
+   "text": "At seven, the partner is two. And two is in seen, at index zero! So the answer is indexes zero and one."
+  },
+  {
+   "text": "We looked at each number once, and each lookup is constant time, so the total time is O of n, with O of n extra space for the dictionary."
+  },
+  {
+   "text": "Challenge two. In the list three, one, four, one, five, find the first value that appears twice.",
+   "section": "Challenge two: first duplicate"
+  },
+  {
+   "text": "Pause and think. A set can remember what you've already seen."
+  },
+  {
+   "text": "Start with an empty set. Look at three: it's not in the set, so add it. Then one: add it. Then four: add it."
+  },
+  {
+   "text": "Next comes one again. It's already in the set, so one is the first duplicate, and we stop."
+  },
+  {
+   "text": "Each check is constant time, so the whole thing takes O of n time and O of n space. Without a set, you'd compare every pair, which is O of n squared."
+  },
+  {
+   "text": "Let's recap. A hash table stores key and value pairs inside an array.",
+   "section": "Recap and what's next"
+  },
+  {
+   "text": "A hash function turns each key into an index, so we can jump straight to the right slot."
+  },
+  {
+   "text": "When two keys land in the same slot, that's a collision, and we fix it with chaining or open addressing."
+  },
+  {
+   "text": "On average, lookup, insert, and delete take constant time, but a poor hash function can slow them to O of n in the worst case."
+  },
+  {
+   "text": "Seven sixty-second Shorts follow this week, including what a hash function is, and hash collisions."
+  },
+  {
+   "text": "In the next chapter, we'll meet recursion, where a function solves a problem by calling itself."
+  },
+  {
+   "text": "If this helped, subscribe, and I'll see you in the next lesson."
+  }
+ ]
+}

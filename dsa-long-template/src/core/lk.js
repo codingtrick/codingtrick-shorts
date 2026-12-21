@@ -348,3 +348,104 @@ export function ring(cx, cy, R, vals, o = {}) {
     ctx.restore(); const [ix, iy] = at(i, R - 98); txt(String(i), ix, iy, 30, C.ink, { w: 800 });
   });
 }
+
+// ---------- chapter 6 additions (hash tables; same flat look) ----------
+/** text inside a key/value cell: small key on top, bigger value under it */
+function kvText(k, v, a = 1) {
+  if (k != null) txt(String(k), 0, -26, 30, C.shirt, { a, w: 900 });
+  if (v != null) txt(String(v), 0, k != null ? 18 : 0, String(v).length > 4 ? 40 : 46, C.ink, { a, w: 900 });
+}
+/** one slot of a hash table. o = { s, sc, hi, red, item: {k, v}, dot (red link dot), idx (show index disc), idxHi, empty (grey) } ; 150x150 at s = 1 */
+export function hslot(x, y, i, o = {}) {
+  const s = (o.s ?? 1) * (o.sc ?? 1); if (s <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  rr(-75, -67, 150, 150, 22); ctx.fillStyle = o.hi ? '#E0B520' : '#D9D2C3'; ctx.fill();
+  rr(-75, -75, 150, 150, 22); ctx.fillStyle = o.hi ? C.yellow : o.empty ? '#EFE9DB' : C.white; ctx.fill(); ctx.lineWidth = 9; ctx.strokeStyle = o.red ? C.red : C.ink; ctx.stroke();
+  if (o.item) kvText(o.item.k, o.item.v, o.item.a ?? 1);
+  if (o.dot) circle(0, 0, 18, C.red);
+  if (o.idx !== false) { ctx.save(); ctx.translate(0, 132); circle(0, 0, 40, o.idxHi ? C.yellow : C.ink); txt(String(i), 0, 3, 48, o.idxHi ? C.ink : C.white, {}); ctx.restore(); }
+  ctx.restore();
+}
+/** a key/value card (used in chains and floating keys). 150x110 at s = 1 */
+export function kvCard(x, y, k, v, o = {}) {
+  const s = (o.s ?? 1) * (o.sc ?? 1); if (s <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.globalAlpha = o.a ?? 1;
+  rr(-75, -50, 150, 110, 20); ctx.fillStyle = '#D9D2C3'; ctx.fill();
+  rr(-75, -58, 150, 110, 20); ctx.fillStyle = o.hi ? C.yellow : C.white; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = o.red ? C.red : C.ink; ctx.stroke();
+  kvText(k, v); ctx.restore();
+}
+export const HGAP = 165;
+/** a hash table: n slots in a dashed frame. items[i] = {k, v, sc, a} | null (open) or array of those (chain: dot + cards below).
+ *  o = { gap, s, name, fa, hi: {i: true}, red: {i: true}, idxHi: {i: true}, lp: link progress for chains } */
+export function htable(cx, y, n, items = [], o = {}) {
+  const gap = o.gap || HGAP, s = o.s || 1;
+  if (o.name !== null) K.arrayFrame(y, n, gap, o.name === undefined ? 'pets' : o.name, o.fa ?? 1, cx);
+  for (let i = 0; i < n; i++) {
+    const x = slotX(i, n, gap, cx), it = items[i], chain = Array.isArray(it);
+    hslot(x, y, i, { s, hi: o.hi?.[i], red: o.red?.[i], idxHi: o.idxHi?.[i], item: chain ? null : it, dot: chain && it.length > 0, empty: !it || (chain && !it.length), sc: o.sc ? o.sc(i) : 1 });
+    if (chain) it.forEach((c, j) => {
+      if ((c.sc ?? 1) <= 0) return;
+      const cy = y + 280 + j * 160;
+      const from = j === 0 ? y + 176 : cy - 160 + 54;
+      link(x, from, x, cy - 60, clamp((c.sc ?? 1) * (o.lp ?? 1)), C.red, 0, 8);
+      kvCard(x, cy, c.k, c.v, { sc: c.sc ?? 1, hi: c.hi, red: c.red });
+    });
+  }
+}
+/** letter tiles with alphabet numbers. k = how many numbers are shown (fractional pops) ; sum shown when sumA > 0 */
+export function letters(cx, y, word, nums, k = nums.length, sumA = 0, sumText = '') {
+  const n = word.length, gap = 230, x0 = cx - (n - 1) / 2 * gap;
+  [...word].forEach((ch, i) => {
+    const x = x0 + i * gap;
+    rr(x - 80, y - 92, 160, 184, 28); ctx.fillStyle = '#D9D2C3'; ctx.fill(); rr(x - 80, y - 100, 160, 184, 28); ctx.fillStyle = C.white; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = C.ink; ctx.stroke();
+    txt(ch, x, y - 38, 96, C.ink, {});
+    const a = eob(clamp(k - i)); if (a > 0) { circle(x, y + 36, 38 * a, C.shirt); txt(String(nums[i]), x, y + 38, 44, C.white, { sc: a }); }
+    if (i < n - 1) txt('+', x + gap / 2, y, 70, C.ink, { a: clamp(k - i) });
+  });
+  if (sumA > 0) { const p = eob(clamp(sumA)); chip(sumText, cx, y + 190, 64, C.yellow, C.ink, p); }
+}
+/** a hash-function machine: key goes in, number comes out. progress p (0..1) lights it up */
+export function machine(x, y, sc = 1, p = 1, label = 'HASH FUNCTION') {
+  if (sc <= 0) return; ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
+  rr(-200, -110, 400, 230, 36); ctx.fillStyle = '#D9D2C3'; ctx.fill();
+  rr(-200, -120, 400, 230, 36); ctx.fillStyle = C.shirt; ctx.fill(); ctx.lineWidth = 9; ctx.strokeStyle = C.ink; ctx.stroke();
+  rr(-150, -86, 300, 70, 18); ctx.fillStyle = C.navy; ctx.fill();
+  txt('hash( )', 0, -50, 46, C.cyan, { mono: true });
+  txt(label, 0, 56, label.length > 12 ? 40 : 46, C.white, {});
+  circle(-170, 80, 10 + 4 * Math.sin(p * 20), C.yellow); circle(170, 80, 10 + 4 * Math.cos(p * 20), C.yellow);
+  ctx.restore();
+}
+/** school locker row. n doors; open = index of the open door (or -1) ; k = doors shown */
+export function lockers(cx, y, n = 6, open = -1, k = n, names = []) {
+  const gap = 190, x0 = cx - (n - 1) / 2 * gap;
+  for (let i = 0; i < n; i++) {
+    const sc = eob(clamp(k - i)); if (sc <= 0) continue; const x = x0 + i * gap, isOpen = open === i;
+    ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
+    rr(-80, -150, 160, 300, 16); ctx.fillStyle = isOpen ? C.navy : C.shirt; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = C.ink; ctx.stroke();
+    if (isOpen) { rr(-50, -110, 100, 120, 10); ctx.fillStyle = C.yellow; ctx.fill(); txt('books', 0, -50, 30, C.ink, {}); rr(-84, -146, 36, 292, 8); ctx.fillStyle = C.xnavy; ctx.fill(); ctx.stroke(); }
+    else { for (let j = 0; j < 3; j++) line([[-44, -112 + j * 18], [44, -112 + j * 18]], C.ink, 6); circle(46, 20, 11, C.yellow); }
+    circle(0, 96, 34, C.white); ctx.lineWidth = 6; ctx.strokeStyle = C.ink; ctx.stroke(); txt(String(i), 0, 98, 42, C.ink, {});
+    if (names[i]) txt(names[i], 0, 196, 36, C.ink, {});
+    ctx.restore();
+  }
+}
+/** key -> value pair strip. wide pill: key chip (blue) , arrow , value chip (yellow). sc pops */
+export function pair(x, y, k, v, sc = 1, o = {}) {
+  if (sc <= 0) return; ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
+  rr(-330, -62, 660, 124, 62); ctx.fillStyle = '#D9D2C3'; ctx.fill(); rr(-330, -70, 660, 124, 62); ctx.fillStyle = C.white; ctx.fill(); ctx.lineWidth = 7; ctx.strokeStyle = o.red ? C.red : C.ink; ctx.stroke();
+  rr(-306, -52, 250, 88, 44); ctx.fillStyle = C.shirt; ctx.fill(); txt(String(k), -181, -8, String(k).length > 7 ? 38 : 50, C.white, {});
+  line([[-40, -8], [20, -8]], C.ink, 10); ctx.beginPath(); ctx.moveTo(40, -8); ctx.lineTo(10, -28); ctx.lineTo(10, 12); ctx.closePath(); ctx.fillStyle = C.ink; ctx.fill();
+  rr(56, -52, 250, 88, 44); ctx.fillStyle = o.vcol || C.yellow; ctx.fill(); txt(String(v), 181, -8, String(v).length > 7 ? 38 : 50, C.ink, {});
+  ctx.restore();
+}
+/** stack of small dots in 7 columns: how many keys per slot (collision picture) */
+export function dots(cx, y, counts, col = C.shirt, gap = 120) {
+  const n = counts.length;
+  counts.forEach((c, i) => { const x = slotX(i, n, gap, cx); rr(x - 40, y + 20, 80, 14, 7); ctx.fillStyle = C.ink; ctx.fill(); for (let j = 0; j < c; j++) { circle(x, y - j * 36, 17, col); ctx.lineWidth = 5; ctx.strokeStyle = C.ink; ctx.stroke(); } });
+}
+/** fullness gauge 0..1 with an optional limit tick */
+export function gauge(x, y, w, f, limit, col = C.leaf) {
+  rr(x, y - 30, w, 60, 30); ctx.fillStyle = C.white; ctx.fill(); ctx.lineWidth = 7; ctx.strokeStyle = C.ink; ctx.stroke();
+  const fw = Math.max(0, w * clamp(f)); if (fw > 8) { rr(x + 4, y - 26, Math.max(fw - 8, 52), 52, 26); ctx.fillStyle = f > (limit ?? 2) ? C.red : col; ctx.fill(); }
+  if (limit != null) { line([[x + w * limit, y - 52], [x + w * limit, y + 52]], C.ink, 8); }
+}
