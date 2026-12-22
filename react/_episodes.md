@@ -9,7 +9,7 @@
 ## Ep 3: Forms: input with live preview (controlled input), Login form with simple validation
 - uploaded | https://www.youtube.com/watch?v=Fs0ed5wdt7Q | public Fri 2026-12-18 18:00 IST
 ## Ep 4: Show and hide UI: conditional rendering, Modal, Accordion (FAQ), Tabs
-- planned | Sun 2026-12-20
+- planned | Tue 2026-12-22 (video already built and pushed, QA-fixed; only the YouTube upload is missing: Zapier upload was throttled)
 ## Ep 5: Responsive Navbar: links, hamburger menu toggle, active link
 - planned | Fri 2026-12-25
 ## Ep 6: Search bar + filter: filter a product list as you type (filter + includes)
