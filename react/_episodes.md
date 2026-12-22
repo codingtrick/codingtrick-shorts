@@ -11,40 +11,40 @@
 ## Ep 4: Show and hide UI: conditional rendering, Modal, Accordion (FAQ), Tabs
 - planned | Sun 2026-12-20
 ## Ep 5: Responsive Navbar: links, hamburger menu toggle, active link
-- planned | Tue 2026-12-22
-## Ep 6: Search bar + filter: filter a product list as you type (filter + includes)
 - planned | Fri 2026-12-25
-## Ep 7: Image carousel: next / previous buttons and dots
+## Ep 6: Search bar + filter: filter a product list as you type (filter + includes)
 - planned | Sun 2026-12-27
-## Ep 8: Mini project: Instagram-style profile card (everything so far)
+## Ep 7: Image carousel: next / previous buttons and dots
 - planned | Tue 2026-12-29
+## Ep 8: Mini project: Instagram-style profile card (everything so far)
+- planned | Fri 2027-01-01
 
 # Ep 9-22: keep building the SAME Instagram-style app from Ep 8, one feature per episode. End each episode with "next time we add ...".
 ## Ep 9: Instagram feed: load posts from an API with useEffect, loading and error states
-- planned | Fri 2027-01-01
-## Ep 10: Comments: add, delete and like a comment (todo-app pattern)
 - planned | Sun 2027-01-03
-## Ep 11: Like count shared between post and header (lifting state up)
+## Ep 10: Comments: add, delete and like a comment (todo-app pattern)
 - planned | Tue 2027-01-05
-## Ep 12: Custom hooks: useLike and usePosts
+## Ep 11: Like count shared between post and header (lifting state up)
 - planned | Fri 2027-01-08
-## Ep 13: Feed, Profile and Post pages with React Router
+## Ep 12: Custom hooks: useLike and usePosts
 - planned | Sun 2027-01-10
-## Ep 14: Saved posts that survive a reload (localStorage)
+## Ep 13: Feed, Profile and Post pages with React Router
 - planned | Tue 2027-01-12
-## Ep 15: Instagram Shop: simple shopping cart
+## Ep 14: Saved posts that survive a reload (localStorage)
 - planned | Fri 2027-01-15
-## Ep 16: Stories bar + auto-progress story viewer (timers with useEffect)
+## Ep 15: Instagram Shop: simple shopping cart
 - planned | Sun 2027-01-17
-## Ep 17: Explore grid + user search (filtering)
+## Ep 16: Stories bar + auto-progress story viewer (timers with useEffect)
 - planned | Tue 2027-01-19
-## Ep 18: Create post with image preview (file input, forms)
+## Ep 17: Explore grid + user search (filtering)
 - planned | Fri 2027-01-22
-## Ep 19: Notifications badge (Context)
+## Ep 18: Create post with image preview (file input, forms)
 - planned | Sun 2027-01-24
-## Ep 20: DM chat with auto-scroll (useRef)
+## Ep 19: Notifications badge (Context)
 - planned | Tue 2027-01-26
-## Ep 21: Reels: play/pause on scroll (video, scroll events)
+## Ep 20: DM chat with auto-scroll (useRef)
 - planned | Fri 2027-01-29
-## Ep 22: Finale: the full Insta clone together + deploy it live
+## Ep 21: Reels: play/pause on scroll (video, scroll events)
 - planned | Sun 2027-01-31
+## Ep 22: Finale: the full Insta clone together + deploy it live
+- planned | Tue 2027-02-02

@@ -241,7 +241,7 @@ export function scenes(E) {
         [19, { s: lt < bt ? F19a : FAQ[19], p: lt < bt ? 1 : lerp(prog(F19a, FAQ[19]), 1, ty(lt, bt, oc + 0.9)), hl: lt > oc + 0.9 }], T(20, 1, false, F20a), 21], { tabs: ['Faq.jsx'], cursor: true });
       chip('toggle(i)', BC, 255, 52, C.ink, C.yellow, pop(lt, tg));
       chip('already open?', BC - 170, 400, 40, C.shirt, C.white, pop(lt, al)); chip('set null', BC + 170, 400, 40, C.red, C.white, pop(lt, nl));
-      chip('otherwise', BC - 170, 520, 40, C.shirt, C.white, pop(lt, ot)); chip('set its own number', BC + 130, 520, 40, C.leaf, C.white, pop(lt, nu));
+      chip('otherwise', BC, 510, 40, C.shirt, C.white, pop(lt, ot)); chip('set its own number', BC, 595, 40, C.leaf, C.white, pop(lt, nu));
       chip('onClick={() => toggle(i)}', BC, 700, 40, C.pink, C.white, pop(lt, oc));
     };
   });
