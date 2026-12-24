@@ -76,5 +76,15 @@
 - [ ] 6. Stack overflow: a missing base case
 - [ ] 7. Fibonacci: naive recursion vs a loop [race]
 
+## Chapter 8: Searching (linear and binary)
+- long: planned | publish Mon 2026-12-28 18:00 IST
+- [ ] 1. What is searching
+- [ ] 2. Linear search step by step
+- [ ] 3. What is binary search
+- [ ] 4. Binary search step by step (low, mid, high)
+- [ ] 5. Why binary search needs sorted data
+- [ ] 6. Binary search off-by-one mistakes
+- [ ] 7. Binary search vs linear search [race]
+
 ## Later chapters (plan when reached, in this order)
-8 Searching (linear and binary); 9 Two pointers and sliding window; 10 Sorting basics (bubble, selection, insertion); 11 Merge sort and quick sort; 12 Trees and binary trees; 13 Binary search trees; 14 Heaps; 15 Graphs and BFS/DFS; 16 Dynamic programming; 17 Prefix sums and bit manipulation; 18 Tries and balanced trees (trie, AVL idea, segment tree intro); 19 Topological sort and shortest paths (Dijkstra, Bellman-Ford); 20 Union-Find and minimum spanning trees (Kruskal, Prim); 21 Greedy algorithms; 22 Backtracking; 23 Dynamic programming problems (memoization vs tabulation, knapsack, LCS, Kadane's algorithm); 24 Top interview patterns (monotonic stack, matrix traversal, LRU cache, two sum, valid parentheses).
+9 Two pointers and sliding window; 10 Sorting basics (bubble, selection, insertion); 11 Merge sort and quick sort; 12 Trees and binary trees; 13 Binary search trees; 14 Heaps; 15 Graphs and BFS/DFS; 16 Dynamic programming; 17 Prefix sums and bit manipulation; 18 Tries and balanced trees (trie, AVL idea, segment tree intro); 19 Topological sort and shortest paths (Dijkstra, Bellman-Ford); 20 Union-Find and minimum spanning trees (Kruskal, Prim); 21 Greedy algorithms; 22 Backtracking; 23 Dynamic programming problems (memoization vs tabulation, knapsack, LCS, Kadane's algorithm); 24 Top interview patterns (monotonic stack, matrix traversal, LRU cache, two sum, valid parentheses).
