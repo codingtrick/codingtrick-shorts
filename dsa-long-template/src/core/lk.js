@@ -449,3 +449,62 @@ export function gauge(x, y, w, f, limit, col = C.leaf) {
   const fw = Math.max(0, w * clamp(f)); if (fw > 8) { rr(x + 4, y - 26, Math.max(fw - 8, 52), 52, 26); ctx.fillStyle = f > (limit ?? 2) ? C.red : col; ctx.fill(); }
   if (limit != null) { line([[x + w * limit, y - 52], [x + w * limit, y + 52]], C.ink, 8); }
 }
+
+// ---------- chapter 7 additions (recursion; same flat look) ----------
+/** nesting doll. (x, y) = waist; 300 px tall at s = 1. o = { col, lift (top half raised, px), a } */
+export function doll(x, y, s = 1, o = {}) {
+  const a = o.a ?? 1; if (a <= 0 || s <= 0) return;
+  const col = o.col || C.red, lift = o.lift || 0;
+  ctx.save(); ctx.globalAlpha = clamp(a); ctx.translate(x, y); ctx.scale(s, s); ctx.lineWidth = 8 / Math.max(0.6, s); ctx.strokeStyle = C.ink; ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.moveTo(-78, 0); ctx.bezierCurveTo(-112, 70, -92, 140, -50, 150); ctx.lineTo(50, 150); ctx.bezierCurveTo(92, 140, 112, 70, 78, 0); ctx.closePath(); ctx.fillStyle = col; ctx.fill(); ctx.stroke();
+  circle(0, 78, 32, C.yellow); ctx.stroke(); circle(0, 78, 11, C.red);
+  ctx.save(); ctx.translate(0, -lift);
+  ctx.beginPath(); ctx.moveTo(-78, 0); ctx.bezierCurveTo(-96, -92, -70, -152, 0, -154); ctx.bezierCurveTo(70, -152, 96, -92, 78, 0); ctx.closePath(); ctx.fillStyle = col; ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(0, -72, 46, 52, 0, 0, TAU); ctx.fillStyle = C.skin; ctx.fill(); ctx.stroke();
+  circle(-17, -80, 6, C.ink); circle(17, -80, 6, C.ink); circle(-30, -62, 9, C.pink); circle(30, -62, 9, C.pink);
+  ctx.beginPath(); ctx.arc(0, -64, 14, 0.15 * Math.PI, 0.85 * Math.PI); ctx.lineWidth = 5; ctx.stroke();
+  ctx.restore(); ctx.restore();
+}
+/** one stack frame / call card. (x, y) = centre. o = { w, h, fs, sc, a, hi, red, done, col, mem, ret (value chip on the right) } */
+export function callBox(x, y, label, o = {}) {
+  const sc = o.sc ?? 1; if (sc <= 0) return;
+  const w = o.w || 480, h = o.h || 84, fs = o.fs || 38;
+  const bg = o.red ? C.red : o.hi ? C.yellow : o.done ? C.leaf : o.col || C.white;
+  const fg = bg === C.red || bg === C.leaf || bg === C.shirt ? C.white : C.ink;
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc); ctx.globalAlpha = clamp(o.a ?? 1);
+  const al = ctx.globalAlpha;
+  rr(-w / 2, -h / 2 + 7, w, h, 22); ctx.fillStyle = '#D9D2C3'; ctx.fill();
+  rr(-w / 2, -h / 2, w, h, 22); ctx.fillStyle = bg; ctx.fill(); ctx.lineWidth = 7; ctx.strokeStyle = C.ink; ctx.stroke();
+  const hasRet = o.ret != null && o.ret !== '';
+  txt(label, hasRet ? -w / 2 + 28 : 0, 3, fs, fg, { align: hasRet ? 'left' : 'center', a: al });
+  if (hasRet) { rr(w / 2 - 150, -h / 2 + 12, 130, h - 24, (h - 24) / 2); ctx.fillStyle = C.ink; ctx.fill(); txt('= ' + o.ret, w / 2 - 85, 3, fs * 0.95, C.yellow, { a: al }); }
+  ctx.restore();
+}
+/** nesting dolls row, big to small, left to right. k = dolls shown (fractional pops the next), open = how many have been opened */
+export function dollRow(cx, baseY, k = 5, open = 0, o = {}) {
+  const sc = [1, 0.78, 0.6, 0.46, 0.34], cols = [C.red, C.shirt, C.leaf, C.pink, C.yellow], gap = o.gap || 235;
+  const x0 = cx - 2 * gap;
+  sc.forEach((s, i) => {
+    const p = eob(clamp(k - i)); if (p <= 0) return;
+    doll(x0 + i * gap, baseY - 150 * s * p, s * p, { col: cols[i], lift: i < open ? 70 * s : 0, a: 1 });
+  });
+}
+/** fib(4) call tree. levels shown = lv (0..4, fractional); hi = set of node ids to highlight yellow; tags: node ids shown red/green */
+export const FIBT = [ // id, label, x offset, level, parent id
+  ['a', 'fib(4)', 0, 0, null], ['b', 'fib(3)', -230, 1, 'a'], ['c', 'fib(2)', 230, 1, 'a'],
+  ['d', 'fib(2)', -340, 2, 'b'], ['e', 'fib(1)', -120, 2, 'b'], ['f', 'fib(1)', 120, 2, 'c'], ['g', 'fib(0)', 340, 2, 'c'],
+  ['h', 'fib(1)', -440, 3, 'd'], ['i', 'fib(0)', -270, 3, 'd'],
+];
+export function fibTree(cx, y0, lv, o = {}) {
+  const gy = o.gy || 150, pos = {}; FIBT.forEach(([id, , dx, l]) => { pos[id] = [cx + dx, y0 + l * gy, l]; });
+  FIBT.forEach(([id, , , l, par]) => { if (!par) return; const p = clamp(lv - l + 1); if (p <= 0) return; const [x1, y1] = pos[par], [x2, y2] = pos[id];
+    line([[x1, y1 + 30], [x1 + (x2 - x1) * p, y1 + 30 + (y2 - y1 - 60) * p]], C.ink, 7); });
+  FIBT.forEach(([id, label, , l]) => { const p = eob(clamp(lv - l)); if (p <= 0) return;
+    callBox(pos[id][0], pos[id][1], label, { w: 150, h: 62, fs: 28, sc: p, hi: o.hi && o.hi.includes(id), red: o.red && o.red.includes(id), done: o.done && o.done.includes(id) }); });
+  return pos;
+}
+/** people waiting in a queue, front (left) to back. n shown; ask = index currently speaking (yellow) */
+export function queuePeople(cx, y, n = 4, o = {}) {
+  const gap = o.gap || 200, cols = [C.shirt, C.leaf, C.pink, C.red, C.cyan];
+  for (let i = 0; i < n; i++) { const p = eob(clamp((o.k ?? n) - i)); if (p <= 0) continue; person(slotX(i, n, gap, cx), y, o.names ? o.names[i] : '', o.hi === i ? C.yellow : cols[i % 5], 0.9 * p); }
+}

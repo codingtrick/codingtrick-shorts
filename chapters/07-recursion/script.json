@@ -1,0 +1,285 @@
+{
+ "title": "Recursion Explained: Complete Beginner Guide | DSA Chapter 7",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "lead": 0.5,
+ "outro": 1.4,
+ "gap": 0.28,
+ "music": "bed",
+ "handle": "@codingtrickes",
+ "sources": [
+  "CLRS, Introduction to Algorithms: recursion, divide and conquer, and the recurrence for Fibonacci",
+  "Python docs, sys.getrecursionlimit and RecursionError: default recursion limit is 1000 frames",
+  "Wikipedia, Recursion (computer science): base case, recursive case, tail calls and the call stack",
+  "Wikipedia, Fibonacci number and Factorial: definitions and base cases",
+  "GeeksforGeeks, Recursion in Python and Introduction to Recursion: factorial, Fibonacci and stack overflow"
+ ],
+ "lines": [
+  {
+   "text": "Recursion is a technique where a function solves a problem by calling itself, and it is the secret behind many famous algorithms.",
+   "section": "Intro"
+  },
+  {
+   "text": "In the next ten minutes, you'll learn what recursion is, the two parts every recursive function needs, and how the call stack keeps track of it all."
+  },
+  {
+   "text": "You'll also trace factorial and Fibonacci step by step, see what a stack overflow is, and learn the mistakes beginners make most often."
+  },
+  {
+   "text": "No experience needed. Let's start with a set of nesting dolls."
+  },
+  {
+   "text": "Picture a set of nesting dolls. You open the biggest doll and find a smaller one inside.",
+   "section": "What recursion is"
+  },
+  {
+   "text": "You keep opening, doll after doll, until you reach the tiniest doll, which has nothing inside."
+  },
+  {
+   "text": "Every doll is the same kind of problem, only smaller. That is the heart of recursion."
+  },
+  {
+   "text": "In recursion, a function solves a big problem by solving a smaller copy of the same problem, then using that answer."
+  },
+  {
+   "text": "In code, that simply means a function whose body contains a call to itself."
+  },
+  {
+   "text": "Here is another way to see it. You're standing in a long queue and want to know your position. You ask the person ahead, how many people are in front of you?"
+  },
+  {
+   "text": "That person asks the next one, and so on, until the first person says: nobody. Then each answer passes back, one plus one plus one, down the line."
+  },
+  {
+   "text": "Every recursive function needs two parts: a base case, and a recursive case.",
+   "section": "Base case and recursive case"
+  },
+  {
+   "text": "The base case is the smallest problem, the one we can answer right away without calling again. It's the tiniest doll, or the first person in the queue."
+  },
+  {
+   "text": "The recursive case is everything else. It makes the problem a little smaller and calls the same function again."
+  },
+  {
+   "text": "A handy way to think about it: first, find the smallest version of the problem, and answer it directly."
+  },
+  {
+   "text": "Second, trust that your function already works for a smaller input. Third, use that answer to solve the current one."
+  },
+  {
+   "text": "Without a base case, the function would call itself forever. So always ask: where does this stop?"
+  },
+  {
+   "text": "Let's write a countdown. The function countdown takes a number n.",
+   "section": "A first example: countdown"
+  },
+  {
+   "text": "The base case: if n is zero, print liftoff and stop."
+  },
+  {
+   "text": "The recursive case: otherwise, print n, then call countdown with n minus one."
+  },
+  {
+   "text": "Call countdown with three. It prints three, two, one, and then liftoff."
+  },
+  {
+   "text": "Each call handles just one number, then hands the rest of the job to a smaller call. That is the whole trick."
+  },
+  {
+   "text": "Now a classic: factorial. Five factorial means five times four times three times two times one, which is one hundred twenty.",
+   "section": "Factorial"
+  },
+  {
+   "text": "Notice that five factorial is just five times four factorial. The smaller problem is hiding inside the bigger one."
+  },
+  {
+   "text": "So the base case is: factorial of zero, or one, is one. The recursive case is: n times factorial of n minus one."
+  },
+  {
+   "text": "In Python, that's two short rules. If n is at most one, return one. Otherwise, return n times factorial of n minus one."
+  },
+  {
+   "text": "Let's trace factorial of three. We call factorial three, and it needs three times factorial two.",
+   "section": "Tracing factorial"
+  },
+  {
+   "text": "Remember, each call has to wait. Factorial three can't finish until factorial two finishes."
+  },
+  {
+   "text": "But factorial two isn't known yet, so it calls factorial one. That one hits the base case and returns one."
+  },
+  {
+   "text": "Now the answers flow back up. Factorial two returns two times one, which is two."
+  },
+  {
+   "text": "Then factorial three returns three times two, which is six. The calls went down, then the answers came back up."
+  },
+  {
+   "text": "But how does the computer remember all the waiting calls? It uses the call stack.",
+   "section": "The call stack"
+  },
+  {
+   "text": "Each call gets a box called a stack frame, which holds that call's own value of n, and where to return to."
+  },
+  {
+   "text": "A new call is pushed on top. When a call returns, its frame is popped off. It's the same stack you met in chapter five."
+  },
+  {
+   "text": "So while factorial one is running, factorial three and factorial two are paused underneath, waiting for their answers."
+  },
+  {
+   "text": "The memory for the call stack is limited. If a function keeps calling itself and never reaches the base case, the stack fills up.",
+   "section": "Stack overflow"
+  },
+  {
+   "text": "Think of a pile of plates that keeps growing taller, until it finally topples over."
+  },
+  {
+   "text": "Then the program crashes with a stack overflow. In Python, you'll see an error called RecursionError."
+  },
+  {
+   "text": "Python allows about one thousand nested calls by default, so even a correct function can fail if the depth is very large."
+  },
+  {
+   "text": "When you meet this crash, check two things: that a base case exists, and that every call moves closer to it."
+  },
+  {
+   "text": "Next, the Fibonacci numbers. Each number is the sum of the two before it: zero, one, one, two, three, five, eight.",
+   "section": "Fibonacci"
+  },
+  {
+   "text": "As a function, the base cases are: fib of zero is zero, and fib of one is one. Otherwise, fib of n is fib of n minus one, plus fib of n minus two."
+  },
+  {
+   "text": "Notice that this function calls itself twice. That makes a tree of calls, instead of a single chain."
+  },
+  {
+   "text": "To compute fib of four, we need fib three and fib two. Fib three needs fib two and fib one, and so on down to the base cases."
+  },
+  {
+   "text": "Look closely: fib two gets calculated twice. The same work is repeated again and again."
+  },
+  {
+   "text": "Fib of five has the tiny answer five, yet it makes fifteen calls. Fib of ten makes one hundred seventy-seven calls."
+  },
+  {
+   "text": "Let's count the cost. Factorial makes one call per step, so it makes n calls, which is O of n time.",
+   "section": "Time and space complexity"
+  },
+  {
+   "text": "The call stack also grows n frames deep, so factorial uses O of n extra space, even though it never creates a list."
+  },
+  {
+   "text": "Naive Fibonacci is much worse. Each call makes two more calls, so the work roughly doubles at every step. That is exponential time, about two to the power of n."
+  },
+  {
+   "text": "With this method, fib of fifty needs billions of calls. Later in the series, you'll learn memoization, which fixes this by saving answers."
+  },
+  {
+   "text": "Anything recursion can do, a loop can do too. A loop uses no extra stack frames, so it is often faster and safer.",
+   "section": "Recursion versus loops"
+  },
+  {
+   "text": "But some problems are naturally recursive: trees, graphs, and divide and conquer methods like merge sort. There, recursion is much clearer."
+  },
+  {
+   "text": "Here is factorial as a loop: start a result at one, then multiply it by every number from two up to n. No extra frames are needed."
+  },
+  {
+   "text": "Python does not optimize tail calls, so when the depth could be huge, a loop is the safer choice."
+  },
+  {
+   "text": "Mistake number one: forgetting the base case. The function never stops, and the program crashes.",
+   "section": "Common mistakes"
+  },
+  {
+   "text": "Mistake number two: not moving toward the base case. If you call factorial of n instead of n minus one, you go on forever."
+  },
+  {
+   "text": "Mistake number three: forgetting to return the result. In Python, the recursive call needs the word return in front of it, or you get None."
+  },
+  {
+   "text": "Mistake number four: using recursion where a simple loop is enough. Clever isn't always better."
+  },
+  {
+   "text": "And a bonus mistake: repeating work, like naive Fibonacci. Be careful whenever a function calls itself twice."
+  },
+  {
+   "text": "Recursion is everywhere. A file explorer uses it to open folders inside folders, inside folders.",
+   "section": "Where recursion is used"
+  },
+  {
+   "text": "Many famous algorithms use it: merge sort, quick sort, binary search, and walking through trees and graphs."
+  },
+  {
+   "text": "Programs also use it to read nested data, such as a menu with sub-menus, or lists that contain other lists."
+  },
+  {
+   "text": "Whenever a problem contains a smaller copy of itself, recursion is a natural fit."
+  },
+  {
+   "text": "The big advantage is clarity: recursive code is short and clean, and it matches the way the problem is described.",
+   "section": "Advantages and disadvantages"
+  },
+  {
+   "text": "It makes trees and divide and conquer problems much easier to write than with loops."
+  },
+  {
+   "text": "The downsides: every call uses stack memory, deep recursion can overflow, and each call has a small cost."
+  },
+  {
+   "text": "Naive versions can also repeat work. So use recursion when the problem is naturally nested, and a loop when it is simple."
+  },
+  {
+   "text": "Here's your first challenge. Write a function that adds the numbers from one up to n. For n equal to four, the answer is ten.",
+   "section": "Challenge one: sum to n"
+  },
+  {
+   "text": "Pause the video and try it. A hint: what is the base case, and how does sum to n relate to sum to n minus one?"
+  },
+  {
+   "text": "The base case: if n is zero, return zero. The recursive case: return n plus sum to n minus one."
+  },
+  {
+   "text": "For four, that's four plus sum to three. Sum to three is three plus sum to two, then two plus sum to one, then one plus sum to zero, which is zero."
+  },
+  {
+   "text": "The answers flow back: zero, one, three, six, ten. It takes O of n time, and the stack goes n frames deep."
+  },
+  {
+   "text": "Challenge two. Compute two to the power of three using recursion.",
+   "section": "Challenge two: power"
+  },
+  {
+   "text": "Pause and think. The base case is any number to the power zero, which is one."
+  },
+  {
+   "text": "Otherwise, the answer is the base times power of the base and exponent minus one. So two to the three is two times two to the two."
+  },
+  {
+   "text": "That continues down: two times two times two times one, which gives eight. Again, O of n time and O of n space."
+  },
+  {
+   "text": "Let's recap. Recursion means a function solves a problem by calling itself on a smaller version.",
+   "section": "Recap and what's next"
+  },
+  {
+   "text": "Every recursive function needs a base case to stop, and a recursive case that moves toward it."
+  },
+  {
+   "text": "The call stack keeps all the waiting calls, and a missing base case causes a stack overflow."
+  },
+  {
+   "text": "Factorial makes one call per step, but naive Fibonacci repeats work and grows about two to the power of n."
+  },
+  {
+   "text": "Seven sixty-second Shorts follow this week, including what is recursion, and stack overflow."
+  },
+  {
+   "text": "In the next chapter, we'll look at searching: linear search, and the much faster binary search."
+  },
+  {
+   "text": "If this helped, subscribe, and I'll see you in the next lesson."
+  }
+ ]
+}
