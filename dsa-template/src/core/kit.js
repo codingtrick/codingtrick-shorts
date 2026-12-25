@@ -1,6 +1,6 @@
 // Inside Out engine: the COMPONENT ZOO. Every reusable thing on screen lives here.
 // All functions draw immediately with the shared ctx, in 1080x1920 canvas pixels unless a scale is given.
-import { ctx, C, W, H, TAU, lerp, clamp, rnd, rr, circle, ell, line, fillAll, bigText } from './lib.js';
+import { ctx, C, W, H, TAU, lerp, clamp, eob, rnd, rr, circle, ell, line, fillAll, bigText } from './lib.js';
 
 // ═════════════════════════ PROPS ═════════════════════════
 /** a piece of gum (pill shape). s = scale (1 = 80x52 px) */
@@ -1763,5 +1763,30 @@ export function bins(y, n = 4, o = {}) {
     circle(0, 132, 40, hi ? C.yellow : C.ink); ctx.font = '900 48px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillStyle = hi ? C.ink : C.white; ctx.fillText(String(i), 0, 135);
     ctx.restore();
+  }
+}
+
+// ═════════════════════════ HASH COLLISION KIT (hash collisions) ═════════════════════════
+/** chaining layout: the 7-slot table sits high (y = CH.TY) and each slot's chain hangs below it */
+export const CH = { TY: 560, Y0: 800, GAP: 120, S: 0.95 };
+export const chainY = (j) => CH.Y0 + j * CH.GAP;
+/** short vertical arrow from (x, y0) down to (x, y1), drawn to progress p (0..1) */
+export function chainArrow(x, y0, y1, p = 1, col = C.cyan) {
+  if (p <= 0) return;
+  const y = lerp(y0, y1, p);
+  ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  line([[x, y0], [x, y - (p > 0.9 ? 18 : 0)]], C.ink, 20); line([[x, y0], [x, y - (p > 0.9 ? 18 : 0)]], col, 10);
+  if (p > 0.9) { ctx.beginPath(); ctx.moveTo(x, y + 4); ctx.lineTo(x - 22, y - 26); ctx.lineTo(x + 22, y - 26); ctx.closePath(); ctx.fillStyle = col; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = C.ink; ctx.stroke(); }
+  ctx.restore();
+}
+/** the chain under slot i: items = words, k = how many are shown (fractional = last one popping), hi = index lit yellow, red = [indexes] */
+export function chainDown(i, items, o = {}) {
+  const x = HT.X(i), k = o.k ?? items.length, col = o.col ?? C.cyan;
+  for (let j = 0; j < items.length; j++) {
+    const a = clamp(k - j); if (a <= 0) continue;
+    const sc = o.s ?? CH.S, yy = (n) => (o.y0 ?? CH.Y0) + n * (o.gap ?? CH.GAP), y = yy(j);
+    const yTop = j === 0 ? CH.TY + 150 : yy(j - 1) + 44 * sc;
+    chainArrow(x, yTop, y - 46 * sc, a, o.hiLink === j ? C.yellow : col);
+    wordChip(items[j], x, y, sc * eob(a), o.hi === j, !!(o.red && o.red.includes(j)));
   }
 }

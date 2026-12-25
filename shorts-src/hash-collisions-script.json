@@ -1,5 +1,5 @@
 {
- "title": "Hash Collisions: Two Keys, One Slot",
+ "title": "Hash Collision: Two Keys, One Slot",
  "voice": "am_michael",
  "speed": 1.1,
  "lead": 0.4,
@@ -8,69 +8,40 @@
  "music": "bed",
  "handle": "@codingtrickes",
  "sources": [
-  "CLRS, Introduction to Algorithms, section 11.2 Hash tables: a collision happens when two keys hash to the same slot; collisions are resolved by chaining (a linked list per slot), and section 11.4 open addressing (probe for another free slot)",
-  "Wikipedia, 'Hash collision' and 'Hash table': collisions are practically unavoidable when the number of possible keys exceeds the number of slots (pigeonhole principle); the birthday problem gives the odds",
-  "Wikipedia, 'Birthday problem': with 23 people the probability that two share a birthday is about 50.7 percent (365 days, uniform random birthdays)",
-  "GeeksforGeeks, 'Collision in Hashing': chaining and open addressing are the two standard collision-resolution techniques; average lookup stays O(1) when keys spread evenly (low load factor)",
-  "Arithmetic check: ant = 1 + 14 + 20 = 35 and tan = 20 + 1 + 14 = 35, 35 mod 7 = 0 so both want slot 0; pigeonhole: 8 keys into 7 slots forces at least two to share a slot",
-  "Simplifications: the letter-sum hash is a teaching toy; real tables use better hash functions and resize as they fill; the 23-key figure assumes keys land in slots uniformly at random"
+  "CLRS, Introduction to Algorithms, chapter 11 Hash Tables: a collision happens when two keys hash to the same slot; because the universe of keys is larger than the number of slots, at least two keys must collide; chaining puts all elements that hash to the same slot in a linked list; expected search time is Theta(1 + alpha), worst case Theta(n) when all keys land in one slot",
+  "Wikipedia, 'Hash table' (Collision resolution, Separate chaining): collisions are practically unavoidable when hashing a random subset of a large set of possible keys; with chaining each bucket holds a list of entries",
+  "GeeksforGeeks, 'Collision in Hashing': a collision occurs when two keys map to the same index; chaining and open addressing are the two standard fixes",
+  "Arithmetic check: ant = 1 + 14 + 20 = 35 and tan = 20 + 1 + 14 = 35; 35 mod 7 = 0, so both go to slot 0 (same toy hash as Lesson 37)",
+  "Simplifications: the letter-sum hash is a teaching toy (anagrams always collide); real hash functions mix better. Chaining is shown with a simple list per slot; real tables also resize when they fill up. Overwriting is what a table would do if it ignored collisions"
  ],
  "lines": [
-  {
-   "text": "Two keys, one slot. A hash collision can overwrite your data.",
-   "caps": "*TWO KEYS, | ONE *SLOT. | A HASH *COLLISION | CAN *OVERWRITE | YOUR DATA"
-  },
-  {
-   "text": "Picture a mail sorter dropping two letters into one bin.",
-   "caps": "*PICTURE A | MAIL *SORTER | DROPPING *TWO LETTERS | INTO ONE *BIN"
-  },
-  {
-   "text": "A hash table does the same: key in, slot number out.",
-   "caps": "A *HASH TABLE | DOES THE *SAME: | *KEY IN, | *SLOT NUMBER OUT"
-  },
-  {
-   "text": "Seven slots. Ant sums to thirty-five, remainder zero: slot zero.",
-   "caps": "*SEVEN SLOTS. | *ANT SUMS TO *35, | REMAINDER *ZERO: | SLOT *ZERO"
-  },
-  {
-   "text": "Now tan arrives. Same letters, same sum, same slot zero.",
-   "caps": "NOW *TAN ARRIVES. | SAME *LETTERS, | SAME *SUM, | SAME SLOT *ZERO"
-  },
-  {
-   "text": "Slot zero is taken. That clash is a collision.",
-   "caps": "SLOT ZERO IS *TAKEN. | THAT *CLASH | IS A *COLLISION"
-  },
-  {
-   "text": "With no plan, tan overwrites ant, and ant is gone.",
-   "caps": "WITH *NO PLAN, | *TAN OVERWRITES ANT, | AND ANT IS *GONE"
-  },
-  {
-   "text": "Collisions are unavoidable: eight keys in seven slots must share.",
-   "caps": "*COLLISIONS ARE | *UNAVOIDABLE: | *EIGHT KEYS | IN *SEVEN SLOTS | MUST *SHARE"
-  },
-  {
-   "text": "Surprise: in three hundred sixty-five slots, twenty-three random keys give even odds of a clash.",
-   "caps": "*SURPRISE: | *365 SLOTS, | *23 RANDOM KEYS | GIVE *EVEN ODDS | OF A CLASH"
-  },
-  {
-   "text": "So tables need a plan. Chaining keeps a small list inside each slot.",
-   "caps": "SO TABLES NEED A *PLAN. | *CHAINING KEEPS | A SMALL *LIST | INSIDE EACH *SLOT"
-  },
-  {
-   "text": "Open addressing walks on to the next free slot.",
-   "caps": "*OPEN ADDRESSING | WALKS ON TO | THE NEXT *FREE SLOT"
-  },
-  {
-   "text": "Both keep every key, and lookups stay O of one if keys spread out.",
-   "caps": "*BOTH KEEP EVERY *KEY, | LOOKUPS STAY *O(1) | IF KEYS *SPREAD OUT"
-  },
-  {
-   "text": "Recap: a collision is two keys in one slot. Follow for DSA in order, one idea a day.",
-   "caps": "*RECAP: | A *COLLISION IS | TWO KEYS, *ONE SLOT. | *FOLLOW FOR DSA | IN *ORDER, | ONE *IDEA A DAY"
-  },
-  {
-   "text": "And here is the catch every hash table faces:",
-   "caps": "AND HERE IS | THE *CATCH | EVERY *HASH TABLE | *FACES"
-  }
+  { "text": "A hash collision: two different keys land in one slot, and one can vanish.",
+    "caps": "A *HASH COLLISION: | TWO *DIFFERENT KEYS | LAND IN ONE *SLOT, | AND ONE CAN *VANISH" },
+  { "text": "Think of two students who are handed the same locker.",
+    "caps": "THINK OF TWO *STUDENTS | HANDED THE SAME *LOCKER" },
+  { "text": "Our table has seven slots, and ant hashes to slot zero.",
+    "caps": "*SEVEN SLOTS, | AND *ANT HASHES | TO SLOT *ZERO" },
+  { "text": "Tan has the same letters, so the same sum, thirty-five, and slot zero again.",
+    "caps": "*TAN HAS | THE SAME *LETTERS, | SAME SUM *THIRTY-FIVE, | SLOT *ZERO AGAIN" },
+  { "text": "If we just write tan there, ant is erased for good.",
+    "caps": "IF WE JUST *WRITE TAN | *ANT IS | ERASED FOR *GOOD" },
+  { "text": "Can we avoid this? No: eight keys, seven slots, so two must share.",
+    "caps": "CAN WE *AVOID THIS? | *NO: EIGHT KEYS, | SEVEN *SLOTS, | SO TWO MUST *SHARE" },
+  { "text": "The fix: each slot holds a small list instead of one value.",
+    "caps": "THE *FIX: EACH SLOT | HOLDS A SMALL *LIST" },
+  { "text": "That is called chaining, and ant and tan now sit together in slot zero.",
+    "caps": "THAT IS *CHAINING, | ANT AND TAN *TOGETHER | IN SLOT *ZERO" },
+  { "text": "To find tan, hash it, open slot zero, and walk down the chain.",
+    "caps": "TO *FIND TAN, | *HASH IT, | OPEN SLOT *ZERO, | *WALK THE CHAIN" },
+  { "text": "Collisions are not bugs, they are normal, and every table plans for them.",
+    "caps": "COLLISIONS ARE *NOT BUGS, | THEY ARE *NORMAL" },
+  { "text": "Short chains keep lookups at O of one on average.",
+    "caps": "SHORT *CHAINS KEEP | LOOKUPS AT *O OF ONE | ON *AVERAGE" },
+  { "text": "But if every key piles into one slot, lookup slows to O of n.",
+    "caps": "BUT IF *EVERY KEY | PILES INTO *ONE SLOT, | LOOKUP SLOWS TO *O OF N" },
+  { "text": "Recap: two keys, one slot, and a chain keeps both. Follow for DSA in order, one idea a day.",
+    "caps": "*RECAP: TWO KEYS, | ONE *SLOT, | A *CHAIN KEEPS BOTH. | *FOLLOW FOR DSA | IN *ORDER, | ONE *IDEA A DAY" },
+  { "text": "And the one thing every hash table fears is",
+    "caps": "AND THE *ONE THING | EVERY HASH TABLE *FEARS IS" }
  ]
 }
